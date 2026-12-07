@@ -95,6 +95,10 @@ def armar(r, bajar):
         im = bajar(blob)
         if im is None:
             avisos.append(f'No se pudo bajar el material «{k}».'); continue
+        if re.match(r'^x\d+$', k) and quitar_fondo(im)[1]:
+            # 23 nov: una imagen extra con fondo liso es un OBJETO recortado (pedido como «objeto»), no una foto de escena:
+            # si entrara como foto se vería el objeto en un recuadro negro o verde a pantalla completa. Se omite.
+            avisos.append(f'La imagen extra «{k}» es un objeto con fondo liso, no una foto de escena: no se usó como foto.'); continue
         if dest.endswith('.png') and k == 'cert':
             im = im.convert('RGBA')  # el certificado es una hoja: su propio papel no se recorta
         elif dest.endswith('.png'):
@@ -162,6 +166,13 @@ def armar(r, bajar):
                 E['pal'] = {**E['pal'], **col}
     # 23 nov: estilo pedido para ESTA versión en una corrección (v.estilo del panel): letra de títulos, fondo gráfico pastel, objetos ilustrados
     ver = st.get('ver')
+    if not isinstance(ver, dict):  # el panel no lo mandó: estilo guardado aquí para esta versión (pro/estilo-version.json)
+        try:
+            import json
+            EV = json.load(open(os.path.join(os.path.dirname(AQUI), 'pro', 'estilo-version.json'), encoding='utf-8'))
+            ver = EV.get(f"{os.environ.get('VSL_ID')}:{os.environ.get('VSL_N')}")
+        except Exception:
+            ver = None
     if isinstance(ver, dict):
         ver = {k: v for k, v in ver.items() if (k == 'letra' and v in ('Montserrat', 'Outfit', 'Sora', 'Fraunces', 'Manrope')) or (k == 'peso' and v in (600, 700, 800, 900))
                or (k == 'fondo' and v in ('pastel',)) or (k == 'ilus' and v is True)}
