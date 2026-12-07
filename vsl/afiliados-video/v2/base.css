@@ -1,0 +1,33 @@
+@font-face{font-family:Anton;src:url(../../fonts/Anton-Regular.ttf)}
+@font-face{font-family:Bebas;src:url(../../fonts/BebasNeue.ttf)}
+@font-face{font-family:Instrument;src:url(../../fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Unbounded;src:url(../../fonts/Unbounded.ttf);font-weight:200 900}
+@font-face{font-family:Outfit;src:url(../../fonts/Outfit.ttf);font-weight:100 900}
+@font-face{font-family:Manrope;src:url(../../fonts/Manrope.ttf);font-weight:200 800}
+@font-face{font-family:Sora;src:url(../../fonts/Sora.ttf);font-weight:100 900}
+@font-face{font-family:Space;src:url(../../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Rajdhani;src:url(../../fonts/rajdhani-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Bricolage;src:url(../../fonts/Bricolage.ttf);font-weight:200 800}
+@font-face{font-family:Syne;src:url(../../fonts/Syne.ttf);font-weight:400 800}
+@font-face{font-family:Marker;src:url(../../fonts/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;src:url(../../fonts/barlow-condensed-latin-800-normal.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;visibility:hidden}
+[data-a],[data-split] .w{will-change:transform,opacity}
+.abs{position:absolute}
+.w{display:inline-block;white-space:pre}
+/* notificación de venta (estilo celular, genérica) */
+.nt{width:620px;display:flex;gap:18px;align-items:center;padding:20px 24px;border-radius:30px;background:rgba(246,245,250,.96);color:#121016;box-shadow:0 24px 60px -18px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.6) inset;font-family:Outfit,sans-serif}
+.nt .ni{width:64px;height:64px;flex:none;border-radius:16px;background:linear-gradient(160deg,#FF7A3D,#F04E23);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(240,78,35,.8)}
+.nt .ni svg{width:34px;height:34px}
+.nt .nb{flex:1;min-width:0}
+.nt .nh{display:flex;justify-content:space-between;align-items:baseline}
+.nt .nh b{font:700 27px Outfit}
+.nt .nh em{font:500 20px Outfit;color:#8A8594;font-style:normal}
+.nt .nm{font:500 25px Outfit;color:#2B2833;margin-top:2px}
+.nt .nm strong{font-weight:800;color:#0E8F4E}
+.nt .np{font:500 20px Outfit;color:#7B7685;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt.osc{background:rgba(28,26,34,.92);color:#fff;box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08) inset}
+.nt.osc .nm{color:#E4E1EA}.nt.osc .nm strong{color:#5BF0A0}.nt.osc .np,.nt.osc .nh em{color:#9C97A8}
+.nota{position:absolute;right:34px;bottom:26px;font:500 17px Outfit;color:rgba(255,255,255,.45);letter-spacing:.02em}

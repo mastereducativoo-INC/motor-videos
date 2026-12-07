@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>V2 · Motion</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--ink:#15102E;--vio:#6B3BFF;--or:#FF6A2B;--mint:#1FE0A3;--yel:#FFD23F;--pink:#FF4F9A;--blue:#2F6BFF}
+body{background:var(--ink);color:#fff;font-family:Outfit}
+.sc{overflow:hidden}
+.bgw{position:absolute;inset:0}
+.ctr{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:40px}
+.T{font:800 150px/1 Unbounded;letter-spacing:-.04em;text-align:center;white-space:nowrap;text-transform:uppercase}
+.T.l{font-size:200px}.T.m{font-size:112px}.T.s{font-size:76px}.T.xs{font-size:54px}
+.t{font:600 46px/1.15 Outfit;text-align:center}
+.ink{color:var(--ink)}
+.shape{position:absolute;border-radius:50%}
+.ring{position:absolute;border-radius:50%;border:6px solid #fff}
+.plus{position:absolute;font:800 90px Unbounded;line-height:1}
+.cov{position:absolute;width:230px;height:230px;border-radius:30px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.45)}
+.cov img{width:100%;height:100%;display:block}
+.day{width:190px;height:250px;border-radius:34px;background:rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0}
+.day b{font:800 40px Unbounded}
+.coin{width:110px;height:110px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font:800 54px Unbounded;box-shadow:0 8px 0 #D9A400}
+.tag{width:520px;height:300px;border-radius:40px;display:flex;align-items:center;justify-content:center;font:800 170px Unbounded;letter-spacing:-.05em;position:relative;transform-origin:50% 0}
+.tag::before{content:"";position:absolute;left:50%;top:26px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--yel)}
+.node{width:340px;height:340px;border-radius:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:800 44px Unbounded;text-align:center;line-height:1.05}
+.node span{font:600 28px Outfit;opacity:.85}
+.node img{width:150px;height:150px;border-radius:26px}
+.node svg{width:120px;height:120px}
+.plusv{font:800 64px Unbounded;color:var(--mint);white-space:nowrap}
+.bar{height:26px;border-radius:13px}
+.env{width:420px;height:290px;border-radius:36px;background:#fff;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.env::before{content:"";position:absolute;left:-10%;right:-10%;top:-150px;height:300px;background:#FFE1EE;transform:rotate(0);border-radius:0 0 50% 50%}
+.env b{position:absolute;right:-18px;top:-18px;width:96px;height:96px;border-radius:50%;background:var(--or);color:#fff;font:800 44px Unbounded;display:grid;place-items:center}
+.phone{width:320px;border-radius:44px;overflow:hidden;border:10px solid var(--ink);box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.phone img{width:100%;display:block}
+.chk{width:170px;height:170px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 14px 0 rgba(0,0,0,.12)}
+.chk svg{width:90px;height:90px}
+.chk.on{background:var(--ink)}
+.btn{height:140px;padding:0 80px;border-radius:999px;background:var(--ink);color:#fff;font:800 56px Unbounded;display:flex;align-items:center;gap:24px;box-shadow:0 16px 0 rgba(0,0,0,.2)}
+.mcard{width:300px;border-radius:40px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 24px 0 rgba(0,0,0,.14)}
+.mcard img{width:100%;height:240px;object-fit:cover;display:block}
+.mcard p{font:800 30px Unbounded;padding:22px 24px;letter-spacing:-.03em}
+.bub{max-width:700px;padding:26px 34px;border-radius:40px;font:600 36px/1.25 Outfit;background:#fff;color:var(--ink)}
+.bub small{display:block;font:800 22px Unbounded;margin-bottom:8px;color:var(--blue)}
+.bub.yo{background:var(--ink);color:#fff;border-bottom-right-radius:10px}
+.bub.el{border-bottom-left-radius:10px}
+.rk{display:flex;align-items:center;gap:22px;height:96px}
+.rk i{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:800 42px Unbounded;font-style:normal}
+.rk .bar{height:96px;border-radius:48px;background:#fff;transform-origin:0 50%}
+.gift{width:300px;height:300px}
+.endlogo{width:220px;height:220px;border-radius:56px;background:url(cap/logo.png) center/cover;box-shadow:0 20px 0 rgba(0,0,0,.2)}
+.blk{padding:40px 60px;border-radius:50px;font:800 84px Unbounded;letter-spacing:-.04em}
+</style>
+<script>window.OPEN='gancho';window.MUSICA={f:'uplifting-bass',off:28,at:2.7,vol:.55};
+const CK=(c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+</script>
+<script src="base.js"></script>
+</head><body>
+
+<!-- 1 · GANCHO -->
+<section class="sc" data-k="gancho" data-a="@0" data-z="empresa.ini+.7">
+  <div class="bgw" style="background:var(--ink)"></div>
+  <script>for (let i = 0; i < 4; i++) document.write(`<div class="ring" style="left:${960 - 200}px;top:${400 - 200}px;width:400px;height:400px" data-ring="${0.3 + i * 0.28}"></div>`);</script>
+  <div class="ctr" style="top:340px"><div style="zoom:1.5" data-a="@0.3" data-z="gancho.1" data-fx="pop2|shrink" data-dur=".8" data-cue="venta">{venta:0:ahora}</div></div>
+  <div class="ctr" style="top:680px"><div class="T s" data-a="gancho.0" data-z="gancho.1" data-split data-wfx="drop" data-st=".1">¿Escuchas ese sonido?</div></div>
+  <div class="bgw" id="w-or" style="background:var(--or)" data-a="gancho.1" data-z="gancho.2" data-fx="none|fade" data-dout=".2"></div>
+  <div class="ctr" style="top:370px"><div class="T" style="font-size:165px" data-a="gancho.1" data-z="gancho.2" data-split data-wfx="pop2" data-st=".12" data-cue="pop:.8">¡Es una venta!</div></div>
+  <div class="ctr" style="top:150px"><div class="T s" data-a="gancho.2" data-split data-wfx="up" data-st=".07">Y con Master Educativo</div></div>
+  <div class="ctr" style="top:330px;gap:24px">
+    <script>['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((d, i) => document.write(`<div class="day" data-a="gancho.2+${i * .07}" data-fx="pop"><b>${d}</b><div class="coin" data-a="gancho.3+${i * .16}" data-fx="pop2" ${i % 2 === 0 ? `data-cue="venta:${i ? .3 : .5}"` : 'data-cue="pop:.4"'}>$</div></div>`));</script>
+  </div>
+  <div class="ctr" style="top:680px"><div class="T m" style="color:var(--yel)" data-a="gancho.3" data-split data-wfx="drop" data-st=".09">Todos los días</div></div>
+</section>
+
+<!-- 2 · EMPRESA -->
+<section class="sc" data-k="empresa" data-z="precio.ini+.7">
+  <div class="bgw wipe" style="background:var(--vio)" data-ox="50" data-oy="60"></div>
+  <div class="shape" style="left:-160px;top:-160px;width:520px;height:520px;background:var(--pink)" data-a="empresa.a" data-fx="pop" data-loop="float:20:5"></div>
+  <div class="shape" style="left:1600px;top:760px;width:440px;height:440px;background:var(--yel)" data-a="empresa.a+.1" data-fx="pop" data-loop="float:16:6"></div>
+  <div id="orb" data-a="empresa.a" data-z="empresa.1" data-fx="none|shrink">
+    <script>for (let i = 0; i < 12; i++) document.write(`<div class="cov" data-o="${i}"><img src="{cov:${(i * 3 + 1) % 31}}"></div>`);</script>
+  </div>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:6px">
+    <div class="T" style="font-size:260px" data-a="empresa.0" data-z="empresa.1" data-fx="pop2|shrink" data-count="0>200" data-fmt="+{}" data-cd="1.3" data-cue="golpe:.6">+200</div>
+    <div class="T s" data-a="empresa.0+.4" data-z="empresa.1" data-fx="up|shrink">cursos reales</div>
+  </div>
+  <div class="abs" style="left:240px;top:150px" data-a="empresa.1" data-fx="far" data-loop="float:10:4"><div class="phone" style="width:360px"><img src="cap/pg1.jpg"></div></div>
+  <div class="abs" style="left:760px;top:250px">
+    <div class="T m" style="text-align:left" data-a="empresa.1" data-split data-wfx="drop" data-st=".08">Páginas<br>que venden</div>
+  </div>
+  <div class="abs" style="left:760px;top:560px;display:flex;align-items:flex-end;gap:20px;height:200px">
+    <script>[60, 95, 80, 140, 120, 190].forEach((h, i) => document.write(`<div style="width:70px;height:${h}px;border-radius:18px;background:${i === 5 ? 'var(--yel)' : 'rgba(255,255,255,.85)'};transform-origin:50% 100%" data-a="empresa.1+${.3 + i * .06}" data-fx="wipeu"></div>`));</script>
+  </div>
+  <div class="abs" style="left:760px;top:820px"><div class="t" style="text-align:left;font-size:52px" data-a="empresa.2" data-fx="left">+ un equipo trabajando cada día <b style="color:var(--yel)">para que tú vendas</b></div></div>
+</section>
+
+<!-- 3 · PRECIO -->
+<section class="sc" data-k="precio" data-z="embudo.ini+.7">
+  <div class="bgw wipe" style="background:var(--yel)" data-ox="85" data-oy="20"></div>
+  <div class="ctr ink" style="top:90px"><div class="T s" data-a="precio.0" data-z="precio.3" data-split data-wfx="drop" data-st=".08">Tú eliges</div></div>
+  <div class="ctr" style="top:300px;gap:120px">
+    <div class="tag" style="background:var(--ink);color:#fff" data-a="precio.1" data-z="precio.3" data-fx="drop|left" data-loop="sway:4:2.2" data-cue="pop">$10</div>
+    <div class="tag" style="background:var(--or);color:#fff" data-a="precio.2+.1" data-z="precio.3" data-fx="drop|right" data-loop="sway:4:2.6" data-cue="pop">$24</div>
+  </div>
+  <div class="abs" style="left:250px;top:160px" data-a="precio.3" data-fx="spin">
+    <svg width="760" height="760" viewBox="0 0 760 760"><circle cx="380" cy="380" r="300" fill="none" stroke="rgba(21,16,46,.12)" stroke-width="120"/><circle id="donut" cx="380" cy="380" r="300" fill="none" stroke="var(--ink)" stroke-width="120" stroke-dasharray="1885" stroke-dashoffset="1885" transform="rotate(-90 380 380)"/></svg>
+  </div>
+  <div class="abs ink" style="left:250px;top:440px;width:760px;text-align:center"><div class="T" style="font-size:170px" data-a="precio.3+.15" data-fx="pop2" data-count="0>70" data-fmt="{}%" data-cd=".9" data-cue="monedas:.6">70%</div></div>
+  <div class="abs ink" style="left:1120px;top:390px"><div class="T m" style="text-align:left" data-a="precio.3+.3" data-split data-wfx="left" data-st=".1">es<br>para ti</div></div>
+</section>
+
+<!-- 4 · EMBUDO -->
+<section class="sc" data-k="embudo" data-z="seguimiento.ini+.7">
+  <div class="bgw wipe" style="background:var(--ink)" data-ox="10" data-oy="80"></div>
+  <div class="ctr" style="top:400px"><div class="T" style="color:var(--mint);font-size:92px" data-a="embudo.0" data-z="embudo.1" data-split data-wfx="pop2" data-st=".08" data-cue="riser@-.1:.6">Pero aquí viene lo mejor</div></div>
+  <div class="abs" style="left:0;right:0;top:0;bottom:0" data-a="embudo.1" data-z="embudo.4" data-fx="none|shrink">
+    <div class="abs bar" style="left:450px;top:410px;width:340px;background:rgba(255,255,255,.25)" data-a="embudo.2-.1" data-fx="wipe"></div>
+    <div class="abs bar" style="left:1130px;top:410px;width:340px;background:rgba(255,255,255,.25)" data-a="embudo.3-.1" data-fx="wipe"></div>
+    <div class="abs" style="left:110px;top:250px"><div class="node" style="background:var(--or)" data-a="embudo.1" data-fx="pop2" data-cue="pop:.6"><img src="{cov:0}">Curso<span>lo vendes tú</span></div></div>
+    <div class="abs" style="left:790px;top:250px"><div class="node" style="background:var(--vio)" data-a="embudo.2+.1" data-fx="pop2" data-cue="pop:.6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg>Extras<span>antes de pagar</span></div></div>
+    <div class="abs" style="left:1470px;top:250px"><div class="node" style="background:var(--pink)" data-a="embudo.3+.1" data-fx="pop2" data-cue="pop:.6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>Súper Pack<span>después</span></div></div>
+    <div class="abs plusv" style="left:150px;top:640px" data-a="embudo.1+.7" data-fx="drop" data-cue="venta:.55">+US$ 14.78</div>
+    <div class="abs plusv" style="left:850px;top:640px" data-a="embudo.2+1" data-fx="drop" data-cue="venta:.5">+US$ 3.15</div>
+    <div class="abs plusv" style="left:1460px;top:640px" data-a="embudo.3+.5" data-fx="drop" data-cue="venta:.55">+US$ 9.40</div>
+  </div>
+  <div class="ctr" style="top:180px"><div class="T m" data-a="embudo.4" data-split data-wfx="pop2" data-st=".08">Una sola venta</div></div>
+  <div class="ctr" style="top:360px;gap:0"><div class="bar" style="width:760px;height:120px;border-radius:60px;background:var(--or)" data-a="embudo.4+.2" data-fx="wipe"></div><div class="bar" style="width:170px;height:120px;border-radius:60px;background:var(--vio);margin-left:-30px" data-a="embudo.4+.5" data-fx="wipe"></div><div class="bar" style="width:480px;height:120px;border-radius:60px;background:var(--pink);margin-left:-30px" data-a="embudo.4+.8" data-fx="wipe"></div></div>
+  <div class="ctr" style="top:540px"><div class="T" style="color:var(--mint);font-size:180px" data-a="embudo.5" data-fx="pop2" data-count="14.78>27.33" data-dec="2" data-fmt="US$ {}" data-cd="1.2" data-cue="monedas:.7">US$ 27.33</div></div>
+  <div class="ctr" style="top:780px"><div class="t" data-a="embudo.5+.3" data-fx="up">te puede pagar mucho más</div></div>
+  <div class="nota" data-a="embudo.1" data-fx="fade">Montos de ejemplo</div>
+</section>
+
+<!-- 5 · SEGUIMIENTO -->
+<section class="sc" data-k="seguimiento" data-z="afiliarme.ini+.7">
+  <div class="bgw wipe" style="background:var(--pink)" data-ox="90" data-oy="90"></div>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:20px">
+    <div class="T" style="font-size:340px" data-a="seguimiento.0" data-z="seguimiento.1" data-fx="pop2|shrink" data-loop="sway:8:1.2">?</div>
+    <div class="T s" data-a="seguimiento.0+.1" data-z="seguimiento.1" data-split data-wfx="drop" data-st=".07">¿Y si no compra todo?</div>
+  </div>
+  <div class="abs" style="left:170px;top:300px" data-a="seguimiento.1" data-z="seguimiento.3" data-fx="far|left" data-loop="float:12:3" data-cue="whoosh:.5"><div class="env"><b data-count="0>3" data-ca="seguimiento.1+.4" data-cd=".8">3</b></div></div>
+  <div class="abs" style="left:170px;top:660px"><div class="T xs" style="text-align:left" data-a="seguimiento.1+.2" data-z="seguimiento.3" data-fx="up">Correos</div></div>
+  <div class="abs" style="left:680px;top:430px;width:500px;height:6px;background-image:radial-gradient(circle,#fff 3px,transparent 3.5px);background-size:24px 6px" data-a="seguimiento.2-.2" data-z="seguimiento.3" data-fx="wipe"></div>
+  <div class="abs" style="left:1250px;top:110px" data-a="seguimiento.2" data-z="seguimiento.3" data-fx="up2|right" data-loop="float:10:4"><div class="phone"><img src="cap/plat1.jpg"></div></div>
+  <div class="abs" style="left:1250px;top:860px"><div class="T xs" style="text-align:left" data-a="seguimiento.2+.3" data-z="seguimiento.3" data-fx="up">Su plataforma</div></div>
+  <div class="ctr" style="top:250px"><div class="T m" data-a="seguimiento.3" data-split data-wfx="drop" data-st=".08">Cada compra extra</div></div>
+  <div class="ctr" style="top:440px"><div class="T l" style="color:var(--ink)" data-a="seguimiento.4" data-split data-wfx="pop2" data-st=".1">te paga a ti</div></div>
+  <div class="ctr" style="top:760px"><div data-a="seguimiento.4+.2" data-fx="pop2" data-cue="venta:.6">{venta:10:ahora}</div></div>
+  <script>for (let i = 0; i < 10; i++) document.write(`<div class="abs coin" style="left:${120 + i * 180}px;top:-140px;width:80px;height:80px;font-size:38px" data-a="seguimiento.4+${(i * 7 % 10) * .05}" data-fx="none" data-loop="drift:0:${420 + (i % 3) * 80}">$</div>`);</script>
+</section>
+
+<!-- 6 · AFILIARME -->
+<section class="sc" data-k="afiliarme" data-z="material.ini+.7">
+  <div class="bgw wipe" style="background:var(--mint)" data-ox="50" data-oy="0"></div>
+  <div class="ctr ink" style="top:130px"><div class="T m" data-a="afiliarme.0" data-split data-wfx="drop" data-st=".08">Afíliate a los 5</div></div>
+  <div class="ctr" style="top:360px;gap:44px">
+    <script>for (let i = 0; i < 5; i++) document.write(`<div style="position:relative" data-a="afiliarme.1+${i * .08}" data-fx="pop2"><div class="chk"></div><div class="chk on" style="position:absolute;inset:0" data-a="afiliarme.2+${.45 + i * .11}" data-fx="pop2" data-cue="tick:.8">${CK('#1FE0A3')}</div></div>`);</script>
+  </div>
+  <div class="ctr ink" style="top:570px;gap:44px;font:700 28px Outfit"><script>['Curso', 'Extra 1', 'Extra 2', 'Súper Pack', 'Descuento'].forEach((n, i) => document.write(`<div style="width:170px;text-align:center" data-a="afiliarme.1+${i * .08}" data-fx="up">${n}</div>`));</script></div>
+  <div class="ctr" style="top:720px"><div class="btn" data-a="afiliarme.2-.1" data-fx="pop2" data-cue="click@.35">Un solo toque</div></div>
+  <div class="abs ring" style="left:1110px;top:760px;width:120px;height:120px;border-color:var(--ink);border-width:8px" data-a="afiliarme.2+.3" data-z="afiliarme.2+.9" data-fx="pop" data-dur=".4"></div>
+</section>
+
+<!-- 7 · MATERIAL -->
+<section class="sc" data-k="material" data-z="soporte.ini+.7">
+  <div class="bgw wipe" style="background:var(--or)" data-ox="0" data-oy="50"></div>
+  <div class="ctr" style="top:90px"><div class="T m" data-a="material.0" data-split data-wfx="drop" data-st=".08" data-cue="golpe:.5">Te damos todo</div></div>
+  <div class="ctr" style="top:330px;gap:30px;align-items:flex-start">
+    <div class="mcard" data-a="material.1" data-fx="drop" data-loop="sway:2:3" data-cue="pop:.6"><img src="cap/ad1.jpg"><p>Anuncios probados</p></div>
+    <div class="mcard" style="margin-top:60px" data-a="material.2" data-fx="drop" data-loop="sway:2:3.4" data-cue="pop:.6"><img src="cap/textos.jpg" style="object-position:top"><p>Textos listos</p></div>
+    <div class="mcard" data-a="material.3" data-fx="drop" data-loop="sway:2:2.8" data-cue="pop:.6"><img src="cap/ad3.jpg"><p>Imágenes</p></div>
+    <div class="mcard" style="margin-top:60px" data-a="material.4" data-fx="drop" data-loop="sway:2:3.2" data-cue="pop:.6"><img src="cap/ad4.jpg"><p>Videos ▶</p></div>
+    <div class="mcard" data-a="material.5" data-fx="drop" data-loop="sway:2:3.6" data-cue="pop:.6"><img src="cap/pg4.jpg" style="object-position:top"><p>Páginas pro</p></div>
+  </div>
+</section>
+
+<!-- 8 · SOPORTE -->
+<section class="sc" data-k="soporte" data-z="ranking.ini+.7">
+  <div class="bgw wipe" style="background:var(--blue)" data-ox="100" data-oy="10"></div>
+  <div class="abs" style="left:130px;top:250px">
+    <svg width="300" height="300" viewBox="0 0 24 24" data-a="soporte.0" data-fx="spin" data-loop="float:14:3"><path fill="#fff" d="M21.5 3.5L2.8 10.8c-.9.4-.9 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.6 1 .8 1.4.3l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.3c.2-.9-.7-1.6-1.5-1.3z"/></svg>
+    <div class="T s" style="text-align:left;margin-top:40px" data-a="soporte.0+.1" data-split data-wfx="drop" data-st=".08">Nunca<br>estás solo</div>
+  </div>
+  <div class="abs" style="left:900px;top:180px;width:860px;display:flex;flex-direction:column;gap:28px">
+    <div class="bub yo" style="align-self:flex-end" data-a="soporte.0+.5" data-fx="pop2" data-cue="pop:.6">¿Cómo saco mi link?</div>
+    <div class="bub el" data-a="soporte.1+.3" data-fx="pop2" data-cue="pop:.6"><small>Equipo</small>¡Te ayudo! Son 2 minutos 👇</div>
+    <div class="bub el" data-a="soporte.2+.3" data-fx="pop2" data-cue="pop:.6"><small style="color:var(--or)">Asistente</small>Para DJ usa los anuncios 1 y 3 🔥</div>
+  </div>
+</section>
+
+<!-- 9 · RANKING -->
+<section class="sc" data-k="ranking" data-z="cierre.ini+.7">
+  <div class="bgw wipe" style="background:var(--vio)" data-ox="0" data-oy="100"></div>
+  <div class="abs" style="left:160px;top:120px"><div class="T s" style="text-align:left" data-a="ranking.0" data-split data-wfx="drop" data-st=".07">Ranking</div></div>
+  <div class="abs" style="left:160px;top:290px;display:flex;flex-direction:column;gap:30px">
+    <script>[[1, 900, 'var(--yel)'], [2, 720, '#fff'], [3, 600, '#fff'], [4, 470, 'rgba(255,255,255,.7)']].forEach(([n, w, c], i) => document.write(`<div class="rk" data-a="ranking.0+${i * .08}" data-fx="left"><i>${n}</i><div class="bar" style="width:${w}px;background:${c}" data-a="ranking.0+${.15 + i * .08}" data-fx="wipe"></div></div>`));</script>
+  </div>
+  <div class="abs" style="left:1320px;top:220px" data-a="ranking.1" data-fx="pop2" data-loop="float:16:2" data-cue="pop">
+    <svg class="gift" viewBox="0 0 24 24" fill="var(--yel)" stroke="var(--ink)" stroke-width=".9" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8z"/><path fill="none" d="M12 8.5v12M12 8.5c-1.5-3.5-6-4-6-1.5S10 8.5 12 8.5zM12 8.5c1.5-3.5 6-4 6-1.5S14 8.5 12 8.5z"/></svg>
+  </div>
+  <div class="abs" style="left:1230px;top:560px;width:500px;text-align:center"><div class="T xs" data-a="ranking.1" data-fx="up">muy pronto</div><div class="T m" style="color:var(--yel)" data-a="ranking.2" data-fx="pop2" data-cue="golpe:.5">premios</div></div>
+  <script>for (let i = 0; i < 24; i++) document.write(`<div class="abs" style="left:${1180 + (i * 53) % 620}px;top:${120 + (i * 97) % 300}px;width:18px;height:30px;border-radius:5px;background:${['var(--yel)', 'var(--pink)', 'var(--mint)', '#fff'][i % 4]}" data-a="ranking.2+${(i % 6) * .04}" data-fx="pop" data-loop="drift:${(i % 5) * 20 - 40}:${160 + (i % 4) * 40} spin:${(i % 2 ? 1 : -1) * 260}"></div>`);</script>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="sc" data-k="cierre">
+  <div class="bgw wipe" style="background:var(--ink)" data-ox="50" data-oy="50"></div>
+  <div class="ctr" style="top:140px"><div class="T m" data-a="cierre.0" data-z="cierre.1" data-split data-wfx="drop" data-st=".07">Lo tenemos todo</div></div>
+  <div class="ctr" style="top:420px;gap:30px" data-a="cierre.0" data-z="cierre.1" data-fx="none|shrink">
+    <script>[['Cursos', 'var(--or)'], ['Páginas', 'var(--vio)'], ['Material', 'var(--pink)'], ['Soporte', 'var(--blue)']].forEach(([n, c], i) => document.write(`<div class="blk" style="background:${c};font-size:52px;padding:26px 36px;display:flex;gap:16px;align-items:center" data-a="cierre.0+${.3 + i * .22}" data-fx="pop2" data-cue="tick:.7">${n}<span style="width:56px;height:56px;display:inline-block">${CK('#fff')}</span></div>`));</script>
+  </div>
+  <div class="ctr" style="top:180px;flex-direction:column;gap:30px">
+    <div class="blk" style="background:var(--or)" data-a="cierre.1" data-z="cierre.z+.35" data-fx="far|shrink" data-cue="whoosh:.5">Elige tu curso</div>
+    <div class="blk" style="background:var(--vio)" data-a="cierre.2" data-z="cierre.z+.35" data-fx="farl|shrink" data-cue="whoosh:.5">Comparte tu link</div>
+    <div class="blk ink" style="background:var(--yel)" data-a="cierre.3" data-z="cierre.z+.35" data-fx="far|shrink" data-cue="whoosh:.5">Escucha ese sonido</div>
+  </div>
+  <div class="abs" style="left:90px;top:120px" data-a="cierre.z+.1" data-fx="pop2" data-cue="venta:.9">{venta:0:ahora}</div>
+  <div class="abs" style="left:1200px;top:90px" data-a="cierre.z+.4" data-fx="pop2" data-cue="venta:.55">{venta:2:ahora}</div>
+  <div class="abs" style="left:110px;top:820px" data-a="cierre.z+.65" data-fx="pop2" data-cue="venta:.45">{venta:6:ahora}</div>
+  <div class="abs" style="left:1190px;top:850px" data-a="cierre.z+.85" data-fx="pop2">{venta:9:ahora}</div>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:28px">
+    <div class="endlogo" data-a="cierre.z+.35" data-fx="pop2"></div>
+    <div class="T s" data-a="cierre.z+.5" data-fx="up">Centro de afiliados</div>
+    <div class="t" style="color:var(--yel)" data-a="cierre.z+.65" data-fx="up">mastereducativo.com/afiliados</div>
+  </div>
+</section>
+
+<script>
+window.HOOK = (t) => {
+  // barrido circular de color al entrar a cada escena
+  document.querySelectorAll('.bgw.wipe').forEach((w) => {
+    const k = w.closest('.sc').dataset.k, p = eio(P(t, S[k].ini, 0.55));
+    w.style.clipPath = `circle(${(p * 150).toFixed(2)}% at ${w.dataset.ox}% ${w.dataset.oy}%)`;
+  });
+  // ondas del sonido
+  document.querySelectorAll('[data-ring]').forEach((r) => {
+    const a = +r.dataset.ring, p = P(t, a, 1.3), q = (t > a && t < S.gancho.p[1]) ? p : 0;
+    r.style.opacity = q > 0 ? (1 - q) * 0.8 : 0; r.style.transform = `scale(${0.6 + q * 2.6})`;
+  });
+  // portadas en órbita
+  const n = 12, base = (t - S.empresa.ini) * 0.35, e = eo5(P(t, S.empresa.ini, 0.9));
+  document.querySelectorAll('#orb .cov').forEach((c, i) => {
+    const ang = base + (i / n) * Math.PI * 2, rx = 760 * e, ry = 330 * e;
+    c.style.transform = `translate(${960 - 115 + Math.cos(ang) * rx}px,${520 - 115 + Math.sin(ang) * ry}px) rotate(${Math.sin(ang) * 8}deg) scale(${0.75 + 0.25 * (Math.sin(ang) + 1) / 2})`;
+    c.style.zIndex = Math.round(Math.sin(ang) * 10) + 10;
+  });
+  // anillo del 70 %
+  const d = document.getElementById('donut'); if (d) d.setAttribute('stroke-dashoffset', (1885 * (1 - 0.7 * eo(P(t, S.precio.p[3] + 0.15, 0.9)))).toFixed(1));
+  // cliente que recorre el embudo
+  const dot = document.getElementById('dot'); if (dot) {
+    const xs = [280, 960, 1640], ts = [S.embudo.p[1] + .4, S.embudo.p[2] + .5, S.embudo.p[3] + .3];
+    let x = xs[0]; for (let i = 1; i < 3; i++) x = lerp(x, xs[i], eio(P(t, ts[i] - .5, .5)));
+    dot.style.transform = `translate(${x - 35}px,${388 + 0}px)`; dot.style.opacity = t > ts[0] - .2 && t < S.embudo.p[4] ? 1 : 0;
+  }
+};
+</script>
+</body></html>

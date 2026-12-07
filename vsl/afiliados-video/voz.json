@@ -1,0 +1,230 @@
+[
+ {
+  "k": "intro",
+  "t": "Bienvenido al Centro de Afiliados de Máster Educativo. En un minuto te muestro cómo ganar dinero recomendando nuestros cursos.",
+  "d": 6.558,
+  "p": [
+   {
+    "t": "Bienvenido al Centro de Afiliados de Máster Educativo.",
+    "a": 0.0,
+    "d": 2.97
+   },
+   {
+    "t": "En un minuto te muestro cómo ganar dinero recomendando nuestros cursos.",
+    "a": 2.97,
+    "d": 3.588
+   }
+  ]
+ },
+ {
+  "k": "catalogo",
+  "t": "Aquí tienes más de doscientos cursos. Cada uno se vende a diez o a veinticuatro dólares, tú eliges, y el setenta por ciento es para ti.",
+  "d": 6.863,
+  "p": [
+   {
+    "t": "Aquí tienes más de doscientos cursos.",
+    "a": 0.0,
+    "d": 2.0
+   },
+   {
+    "t": "Cada uno se vende a diez o a veinticuatro dólares, tú eliges,",
+    "a": 2.0,
+    "d": 3.16
+   },
+   {
+    "t": "y el setenta por ciento es para ti.",
+    "a": 5.16,
+    "d": 1.703
+   }
+  ]
+ },
+ {
+  "k": "calculadora",
+  "t": "Abres un curso y ves tu calculadora de ganancias. Tú le vendes el curso a un cliente, y nosotros nos encargamos de ofrecerle lo demás: productos extra antes de pagar, y un Súper Pack después de su compra.",
+  "d": 10.248,
+  "p": [
+   {
+    "t": "Abres un curso y ves tu calculadora de ganancias.",
+    "a": 0.0,
+    "d": 2.74
+   },
+   {
+    "t": "Tú le vendes el curso a un cliente,",
+    "a": 2.74,
+    "d": 1.73
+   },
+   {
+    "t": "y nosotros nos encargamos de ofrecerle lo demás:",
+    "a": 4.47,
+    "d": 2.52
+   },
+   {
+    "t": "productos extra antes de pagar,",
+    "a": 6.99,
+    "d": 1.56
+   },
+   {
+    "t": "y un Súper Pack después de su compra.",
+    "a": 8.55,
+    "d": 1.698
+   }
+  ]
+ },
+ {
+  "k": "seguimiento",
+  "t": "Si no los compra en ese momento, le seguimos escribiendo por correo, y dentro de su plataforma de alumno también se los ofrecemos. Cada compra extra, te paga a ti.",
+  "d": 8.307,
+  "p": [
+   {
+    "t": "Si no los compra en ese momento,",
+    "a": 0.0,
+    "d": 1.24
+   },
+   {
+    "t": "le seguimos escribiendo por correo,",
+    "a": 1.24,
+    "d": 2.09
+   },
+   {
+    "t": "y dentro de su plataforma de alumno también se los ofrecemos.",
+    "a": 3.33,
+    "d": 3.31
+   },
+   {
+    "t": "Cada compra extra, te paga a ti.",
+    "a": 6.64,
+    "d": 1.667
+   }
+  ]
+ },
+ {
+  "k": "afiliarme",
+  "t": "Por eso, afíliate a todos los productos del curso: el curso, los extras y el Súper Pack. Es un toque en cada uno.",
+  "d": 5.854,
+  "p": [
+   {
+    "t": "Por eso, afíliate a todos los productos del curso:",
+    "a": 0.0,
+    "d": 2.5
+   },
+   {
+    "t": "el curso, los extras y el Súper Pack.",
+    "a": 2.5,
+    "d": 2.2
+   },
+   {
+    "t": "Es un toque en cada uno.",
+    "a": 4.7,
+    "d": 1.154
+   }
+  ]
+ },
+ {
+  "k": "material",
+  "t": "Mira las páginas de venta por dentro, y usa nuestro material: cientos de anuncios que ya probamos, textos listos para copiar, e imágenes y videos para descargar.",
+  "d": 8.043,
+  "p": [
+   {
+    "t": "Mira las páginas de venta por dentro,",
+    "a": 0.0,
+    "d": 1.67
+   },
+   {
+    "t": "y usa nuestro material:",
+    "a": 1.67,
+    "d": 1.4
+   },
+   {
+    "t": "cientos de anuncios que ya probamos,",
+    "a": 3.07,
+    "d": 1.7
+   },
+   {
+    "t": "textos listos para copiar,",
+    "a": 4.77,
+    "d": 1.46
+   },
+   {
+    "t": "e imágenes y videos para descargar.",
+    "a": 6.23,
+    "d": 1.813
+   }
+  ]
+ },
+ {
+  "k": "telegram",
+  "t": "¿Tienes dudas? En el grupo de Telegram te atiende una persona del equipo, y un asistente que conoce muy bien la empresa. Pide lo que necesites.",
+  "d": 6.921,
+  "p": [
+   {
+    "t": "¿Tienes dudas?",
+    "a": 0.0,
+    "d": 0.68
+   },
+   {
+    "t": "En el grupo de Telegram te atiende una persona del equipo,",
+    "a": 0.68,
+    "d": 2.66
+   },
+   {
+    "t": "y un asistente que conoce muy bien la empresa.",
+    "a": 3.34,
+    "d": 2.54
+   },
+   {
+    "t": "Pide lo que necesites.",
+    "a": 5.88,
+    "d": 1.041
+   }
+  ]
+ },
+ {
+  "k": "top",
+  "t": "Los que más venden aparecen en el ranking, y muy pronto habrá premios y sorpresas para ellos.",
+  "d": 4.617,
+  "p": [
+   {
+    "t": "Los que más venden aparecen en el ranking,",
+    "a": 0.0,
+    "d": 2.05
+   },
+   {
+    "t": "y muy pronto habrá premios y sorpresas para ellos.",
+    "a": 2.05,
+    "d": 2.567
+   }
+  ]
+ },
+ {
+  "k": "cierre",
+  "t": "Somos de las pocas empresas con cursos reales, soporte de verdad, y todo listo para que vendas. Instala el Centro de Afiliados en tu celular, elige tu curso, y empieza hoy.",
+  "d": 9.833,
+  "p": [
+   {
+    "t": "Somos de las pocas empresas con cursos reales, soporte de verdad,",
+    "a": 0.0,
+    "d": 3.35
+   },
+   {
+    "t": "y todo listo para que vendas.",
+    "a": 3.35,
+    "d": 2.49
+   },
+   {
+    "t": "Instala el Centro de Afiliados en tu celular,",
+    "a": 5.84,
+    "d": 2.26
+   },
+   {
+    "t": "elige tu curso,",
+    "a": 8.1,
+    "d": 0.92
+   },
+   {
+    "t": "y empieza hoy.",
+    "a": 9.02,
+    "d": 0.813
+   }
+  ]
+ }
+]

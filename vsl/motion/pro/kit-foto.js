@@ -4,7 +4,8 @@
 // estilos de otros cursos… no quiero seguir repitiendo las mismas correcciones»).
 // Sobre cualquiera de los 9 diseños pone el NICHO con FOTOS reales del Laboratorio (no dibujos):
 //   · fondo: la foto hiperrealista del diseño (kf0–kf8) con movimiento lento de cámara y un velo para que el texto se lea
-//   · firma del nicho encima del fondo: ondas de voz y reflectores (canto), burbujas suaves (bebés), fórmulas de gis (matemáticas)
+//   · firma del nicho encima del fondo: ondas de voz y reflectores (canto), burbujas suaves (bebés), fórmulas de gis (matemáticas),
+//     átomo y ondas (física), ruta con pines (airbnb), círculos que respiran y pétalos (yoga facial), letras cirílicas y nieve (ruso)
 //   · objetos reales del nicho (ko1–ko8, recortados) que flotan en las orillas de cada escena, sin tapar ningún texto ni imagen
 //   · ráfaga del nicho en los momentos clave (notas musicales, corazones, símbolos matemáticos)
 //   · transiciones propias del nicho, paleta, letras y vocabulario del nicho (la música la elige temas.kit_de)
@@ -46,6 +47,11 @@ const svg = (w, h, inner, vb) => `<svg width="${w}" height="${h}" viewBox="${vb 
 const EMB = {
   microfono: (h, col) => svg(h * .62, h, `<rect x="18" y="4" width="26" height="46" rx="13" fill="${col}"/><path d="M10 34c0 14 10 24 21 24s21-10 21-24" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/><path d="M31 58v14M19 74h24" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`, '0 0 62 80'),
   biberon: (h, col) => svg(h * .5, h, `<path d="M16 2h8l2 8h-12z" fill="${col}"/><rect x="9" y="10" width="22" height="8" rx="3" fill="${col}"/><rect x="7" y="18" width="26" height="58" rx="10" fill="none" stroke="${col}" stroke-width="5"/><path d="M12 44h16M12 54h12M12 64h16" stroke="${col}" stroke-width="3.4" stroke-linecap="round"/>`, '0 0 40 80'),
+  // 7 dic 2026: Física, Airbnb, Yoga facial y Ruso
+  atomo: (h, col) => svg(h, h, `<g fill="none" stroke="${col}" stroke-width="4.5"><ellipse cx="40" cy="40" rx="34" ry="13"/><ellipse cx="40" cy="40" rx="34" ry="13" transform="rotate(60 40 40)"/><ellipse cx="40" cy="40" rx="34" ry="13" transform="rotate(-60 40 40)"/></g><circle cx="40" cy="40" r="7" fill="${col}"/>`, '0 0 80 80'),
+  casa: (h, col) => svg(h, h, `<path d="M8 38L40 10l32 28" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34v38h48V34" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="50" r="7" fill="none" stroke="${col}" stroke-width="5"/><path d="M40 57v10" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`, '0 0 80 80'),
+  loto: (h, col) => svg(h * 1.2, h, `<g fill="none" stroke="${col}" stroke-width="4.5" stroke-linejoin="round"><path d="M48 70C36 56 36 30 48 12c12 18 12 44 0 58z"/><path d="M46 70C30 66 18 50 18 30c16 4 26 20 28 40z"/><path d="M50 70c16-4 28-20 28-40-16 4-26 20-28 40z"/><path d="M44 72C26 74 10 66 4 54c14-4 30 4 40 18zM52 72c18 2 34-6 40-18-14-4-30 4-40 18z"/></g>`, '0 0 96 80'),
+  cupula: (h, col) => svg(h * .8, h, `<path d="M32 4v8" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M32 12c-14 10-22 18-22 28 0 8 10 12 22 12s22-4 22-12c0-10-8-18-22-28z" fill="${col}"/><rect x="14" y="52" width="36" height="24" rx="2" fill="none" stroke="${col}" stroke-width="4.5"/><path d="M26 76V64a6 6 0 0112 0v12" fill="none" stroke="${col}" stroke-width="4"/>`, '0 0 64 80'),
   compas: (h, col) => svg(h * .8, h, `<circle cx="32" cy="10" r="7" fill="${col}"/><path d="M29 16L8 76M35 16l21 60" stroke="${col}" stroke-width="5.5" stroke-linecap="round"/><path d="M14 56c10 6 26 6 36 0" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`, '0 0 64 80'),
 };
 X.KIT = {nicho: NICHO, v, foto: true, icono: (h, col) => (EMB[K.emblema] || EMB.compas)(h, col)};
@@ -145,6 +151,73 @@ const FIRMA = {
       fx.forEach((q) => { const ph = ((t * .28 + q.f) % 3) / 3; q.e.style.opacity = ph < .2 ? ph / .2 : ph < .75 ? 1 : 1 - (ph - .75) / .25; q.e.style.clipPath = ph < .2 ? `inset(0 ${(100 - ph / .2 * 100).toFixed(0)}% 0 0)` : 'none'; });
     };
   },
+  // ---------------- 7 dic 2026 (Christian: «se me están quedando frenados… porque no tiene el kit de diseño»): 4 nichos nuevos ----------------
+  campos: (L) => { // física: un átomo con electrones que giran, una onda de osciloscopio, vectores que flotan y fórmulas que aparecen y se borran
+    const lc = CLARO ? rgba(P.a, .2) : rgba('#ffffff', .08);
+    capa(L, '', `inset:0;background-image:radial-gradient(${lc} 2px,transparent 2.5px);background-size:64px 64px;opacity:.9`);
+    capa(L, '', `inset:0;background:radial-gradient(1200px 760px at 50% 46%,${rgba(P.bg, CLARO ? .55 : .45)},transparent 72%)`);
+    const ax = v % 2 ? 140 : 1440, ay = v % 3 ? 70 : 640;
+    const atomo = capa(L, svg(380, 380, `<g fill="none" stroke-width="4">${[0, 60, 120].map((g, j) => `<ellipse cx="190" cy="190" rx="170" ry="62" stroke="${j === 1 ? P.c : P.a}" opacity=".55" transform="rotate(${g} 190 190)"/>`).join('')}</g><circle cx="190" cy="190" r="22" fill="${P.a}" opacity=".85"/>${[0, 1, 2].map((j) => `<circle class="el${j}" r="11" fill="${j === 1 ? P.a : P.c}" stroke="#fff" stroke-width="3"/>`).join('')}`, '0 0 380 380'), `left:${ax}px;top:${ay}px;opacity:${CLARO ? .7 : .62}`);
+    const els = [0, 1, 2].map((j) => atomo.querySelector('.el' + j));
+    const osc = capa(L, svg(1920, 200, [0, 1].map((j) => `<path class="ow${j}" fill="none" stroke="${j ? P.c : P.a}" stroke-width="${4 - j}" stroke-linecap="round" opacity="${.5 - j * .15}"/>`).join('')), 'left:0;top:880px');
+    const ow = osc.querySelectorAll('path');
+    const flecha = (col) => svg(120, 40, `<path d="M4 20H100" stroke="${col}" stroke-width="5" stroke-linecap="round"/><path d="M88 6l26 14-26 14z" fill="${col}"/>`, '0 0 120 40');
+    const vec = Array.from({length: 8}, (_, j) => ({e: capa(L, flecha(rgba(j % 2 ? P.c : P.a, .5)), `left:${j % 2 ? 1720 + r() * 120 : 30 + r() * 120}px;top:0`), y0: r() * 1200, vel: 18 + r() * 20, f: r() * 6, g: -40 + r() * 80}));
+    const F = ['F = m · a', 'E = mc²', 'v = d / t', 'λ = c / f', 'W = F · d', 'p = m · v', 'V = I · R', 'g = 9.8 m/s²', 'Eₖ = ½ mv²'];
+    const lug = [[330, 60], [1200, 70], [360, 980], [1180, 990]];
+    const fx = lug.map(([x, y], j) => ({e: capa(L, `<span style="font-family:${LET.fk},cursive;font-weight:700;font-size:42px;color:${CLARO ? rgba(P.ink, .3) : rgba('#ffffff', .32)};white-space:nowrap">${F[(j + v * 2) % F.length]}</span>`, `left:${x}px;top:${y}px`), f: j * 1.7}));
+    return (t) => {
+      els.forEach((e, j) => { const g = [0, 60, 120][j] * Math.PI / 180, a = t * (1.6 + j * .35) + j * 2.1, x = 170 * Math.cos(a), y = 62 * Math.sin(a);
+        e.setAttribute('cx', (190 + x * Math.cos(g) - y * Math.sin(g)).toFixed(1)); e.setAttribute('cy', (190 + x * Math.sin(g) + y * Math.cos(g)).toFixed(1)); });
+      ow.forEach((pp, j) => { let d = ''; for (let x = 0; x <= 1920; x += 20) { const y = 100 + Math.sin(x / (90 + j * 60) - t * (3 + j)) * (54 - j * 18) * (.6 + .4 * Math.sin(x / 700 + t * .5)); d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); } pp.setAttribute('d', d); });
+      vec.forEach((q) => { const y = ((q.y0 - t * q.vel) % 1300 + 1300) % 1300 - 120; q.e.style.transform = `translate(${Math.sin(t * .6 + q.f) * 18}px,${y}px) rotate(${q.g + Math.sin(t * .8 + q.f) * 14}deg)`; });
+      fx.forEach((q) => { const ph = ((t * .28 + q.f) % 3) / 3; q.e.style.opacity = ph < .2 ? ph / .2 : ph < .75 ? 1 : 1 - (ph - .75) / .25; q.e.style.clipPath = ph < .2 ? `inset(0 ${(100 - ph / .2 * 100).toFixed(0)}% 0 0)` : 'none'; });
+    };
+  },
+  viajes: (L) => { // airbnb: una ruta punteada que se dibuja entre pines de ubicación que caen y rebotan, estrellas de reseña y casitas que flotan
+    const pin = (s, col) => svg(s * .75, s, `<path d="M24 62C12 44 2 34 2 22a22 22 0 0144 0c0 12-10 22-22 40z" fill="${col}"/><circle cx="24" cy="22" r="8" fill="#ffffff"/>`, '0 0 48 64');
+    const ruta = capa(L, svg(1920, 1080, `<path class="rt" d="M80 1000C30 700 130 380 80 110S900 30 1840 110 1790 700 1840 1000" fill="none" stroke="${rgba(P.a, CLARO ? .45 : .5)}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 22" pathLength="1000"/>`), 'inset:0');
+    const rt = ruta.querySelector('.rt');
+    const PTS = [[80, 1000], [80, 110], [1840, 110], [1840, 1000]];  // en las orillas: nunca encima de los textos
+    const pins = PTS.map(([x, y], j) => ({e: capa(L, pin(64, j % 2 ? P.c : P.a), `left:${x - 24}px;top:${y - 64}px;filter:drop-shadow(0 10px 10px ${rgba('#000000', .25)})`), f: j * 1.3}));
+    const est = (s, col) => svg(s, s, `<path d="M12 2l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.3 6.1 20l1.7-6.7L2.5 8.9l6.9-.5z" fill="${col}"/>`, '0 0 24 24');
+    const casa = (s, col) => svg(s, s, `<path d="M4 22L24 6l20 16v20H4z" fill="${col}"/><rect x="19" y="28" width="10" height="14" rx="2" fill="#ffffff" opacity=".85"/>`, '0 0 48 48');
+    const fl = Array.from({length: 12}, (_, j) => ({e: capa(L, j % 3 ? est(26 + r() * 20, rgba(j % 2 ? P.c : '#f4c542', .7)) : casa(40 + r() * 20, rgba(P.a, .45)), `left:${j % 2 ? 1700 + r() * 180 : 20 + r() * 180}px;top:0`), y0: r() * 1200, vel: 16 + r() * 18, f: r() * 6}));
+    return (t) => {
+      const f = (t % 9) / 9, k = f < .7 ? f / .7 : 1; rt.style.strokeDashoffset = String(1000 - 1000 * k); rt.style.opacity = f < .9 ? 1 : 1 - (f - .9) / .1;
+      pins.forEach((q, j) => { const lleg = Math.max(0, Math.min(1, (f * 9 - j * 1.6) / .5)); const b = lleg < 1 ? -120 * (1 - lleg) * (1 - lleg) : Math.sin(t * 2 + q.f) * 5; q.e.style.transform = `translateY(${b.toFixed(1)}px)`; q.e.style.opacity = f < .92 ? Math.min(1, lleg * 2) : 1 - (f - .92) / .08; });
+      fl.forEach((q) => { const y = ((q.y0 - t * q.vel) % 1300 + 1300) % 1300 - 120; q.e.style.transform = `translate(${Math.sin(t * .6 + q.f) * 18}px,${y}px) rotate(${Math.sin(t * .8 + q.f) * 12}deg)`; });
+    };
+  },
+  respira: (L) => { // yoga facial: círculos que respiran (inhala, exhala), pétalos que caen despacio y destellos suaves de luz
+    const rc = capa(L, '', `left:${v % 2 ? 1380 : -180}px;top:${v % 3 ? 560 : -160}px;width:720px;height:720px`);
+    const aros = [0, 1, 2, 3].map((j) => { const e = $(`<div style="position:absolute;left:50%;top:50%;width:${200 + j * 150}px;height:${200 + j * 150}px;margin:${-(100 + j * 75)}px 0 0 ${-(100 + j * 75)}px;border-radius:50%;border:${j ? 3 : 0}px solid ${rgba(j % 2 ? P.c : P.a, .35)};background:${j ? 'transparent' : `radial-gradient(circle,${rgba(P.a, .35)},${rgba(P.a, 0)} 70%)`}"></div>`); rc.appendChild(e); return e; });
+    const petalo = (s, col) => svg(s, s, `<path d="M12 2C6 8 6 16 12 22c6-6 6-14 0-20z" fill="${col}"/>`, '0 0 24 24');
+    const pet = Array.from({length: 16}, (_, j) => ({e: capa(L, petalo(26 + r() * 26, rgba(j % 3 ? P.a : P.c, .55)), `left:${r() * 1880}px;top:0`), y0: r() * 1200, vel: 14 + r() * 16, f: r() * 6, g: r() * 360}));
+    const luz = Array.from({length: 10}, (_, j) => ({e: capa(L, '', `left:${r() * 1860}px;top:${r() * 1020}px;width:${30 + r() * 60}px;height:${30 + r() * 60}px;border-radius:50%;background:radial-gradient(circle,${rgba('#ffffff', CLARO ? .7 : .35)},transparent 70%)`), f: r() * 6}));
+    return (t) => {
+      const res = .5 - .5 * Math.cos(t * 2 * Math.PI / 8);  // un ciclo de respiración cada 8 s
+      aros.forEach((e, j) => { e.style.transform = `scale(${.82 + .22 * res + j * .02 * Math.sin(t + j)})`; e.style.opacity = .55 + .45 * res; });
+      pet.forEach((q) => { const y = ((q.y0 + t * q.vel) % 1300 + 1300) % 1300 - 120; q.e.style.transform = `translate(${Math.sin(t * .5 + q.f) * 40}px,${y}px) rotate(${q.g + t * 20}deg)`; });
+      luz.forEach((q) => { q.e.style.opacity = (.35 + .65 * Math.abs(Math.sin(t * .6 + q.f))).toFixed(2); });
+    };
+  },
+  cirilico: (L) => { // ruso: letras del alfabeto cirílico que flotan, palabras en ruso que aparecen y se borran, y nieve suave que cae
+    const AB = ['А', 'Б', 'В', 'Г', 'Д', 'Ж', 'З', 'И', 'Л', 'П', 'Ф', 'Ц', 'Ч', 'Ш', 'Щ', 'Ы', 'Э', 'Ю', 'Я'];
+    const cols = [P.a, P.c, CLARO ? P.ink : '#ffffff'];
+    const le = Array.from({length: 16}, (_, j) => { const s = 54 + r() * 50;
+      return {e: capa(L, `<span style="font:800 ${Math.round(s)}px Rubik,Montserrat,serif;color:${rgba(cols[j % 3], CLARO ? .28 : .3)}">${AB[(j + v * 3) % AB.length]}</span>`, `left:${j % 2 ? 1700 + r() * 160 : 30 + r() * 160}px;top:0`), y0: r() * 1200, vel: 16 + r() * 20, f: r() * 6}; });
+    const W = [['Привет', 'hola'], ['Спасибо', 'gracias'], ['Да', 'sí'], ['Мир', 'mundo'], ['Друг', 'amigo'], ['Россия', 'Rusia'], ['Учиться', 'aprender'], ['Хорошо', 'bien']];
+    const lug = [[60, 30], [1480, 30], [60, 1020], [1480, 1020]];  // esquinas: nunca encima de los títulos
+    const pal = lug.map(([x, y], j) => { const [ru, es] = W[(j + v * 2) % W.length];
+      return {e: capa(L, `<span style="font:700 46px Playfair,Rubik,serif;color:${CLARO ? rgba(P.ink, .32) : rgba('#ffffff', .34)};white-space:nowrap">${ru} <small style="font:600 26px ${LET.fk},cursive;opacity:.8">· ${es}</small></span>`, `left:${x}px;top:${y}px`), f: j * 1.8}; });
+    const nieve = Array.from({length: CLARO ? 26 : 40}, () => ({e: capa(L, '', `left:${r() * 1920}px;top:0;width:${4 + r() * 8}px;height:${4 + r() * 8}px;border-radius:50%;background:${CLARO ? rgba(P.b, .9) : rgba('#ffffff', .75)}`), y0: r() * 1200, vel: 30 + r() * 40, f: r() * 6}));
+    return (t) => {
+      le.forEach((q) => { const y = ((q.y0 - t * q.vel) % 1300 + 1300) % 1300 - 120; q.e.style.transform = `translate(${Math.sin(t * .6 + q.f) * 20}px,${y}px) rotate(${Math.sin(t * .7 + q.f) * 14}deg)`; });
+      pal.forEach((q) => { const ph = ((t * .26 + q.f) % 3) / 3; q.e.style.opacity = ph < .2 ? ph / .2 : ph < .75 ? 1 : 1 - (ph - .75) / .25; q.e.style.clipPath = ph < .2 ? `inset(0 ${(100 - ph / .2 * 100).toFixed(0)}% 0 0)` : 'none'; });
+      nieve.forEach((q) => { const y = ((q.y0 + t * q.vel) % 1200 + 1200) % 1200 - 60; q.e.style.transform = `translate(${Math.sin(t * .8 + q.f) * 26}px,${y}px)`; });
+    };
+  },
 };
 X.alMontar.push(({bg: B}) => {
   const L = $('<div class="kbg"></div>'); B.appendChild(L); L.style.background = P.bg;
@@ -169,7 +242,8 @@ const PAL = (K.vocab || []).map(([re, nv]) => [new RegExp(re, 'gi'), nv]);
 const vocab = (raiz) => { if (!PAL.length) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { let t = n.nodeValue; if (!t || t.length < 4) continue; PAL.forEach(([re, nv]) => { t = t.replace(re, (m) => (m === m.toUpperCase() ? nv.toUpperCase() : nv)); }); if (t !== n.nodeValue) n.nodeValue = t; } };
 const objetos = () => Array.from({length: 8}, (_, j) => (VER.ilus ? 'ki' : 'ko') + (j + 1)).filter((k) => IM[k] && IM[k].ok);  // ilus: solo las ilustraciones 3D (nunca se mezclan con fotos)  // se miden al armar cada escena (las imágenes cargan después)
-const SIMB = {ondas: ['♪', '♫', '♬', '♩'], burbujas: ['♥', '★', '♥', '✿'], formulas: ['+', '×', '=', 'π', '√', '÷', '∑'], mates: ['+', '×', '=', 'π', '√', '÷', '%', '∑', '★']}[K.firma] || ['★'];
+const SIMB = {ondas: ['♪', '♫', '♬', '♩'], burbujas: ['♥', '★', '♥', '✿'], formulas: ['+', '×', '=', 'π', '√', '÷', '∑'], mates: ['+', '×', '=', 'π', '√', '÷', '%', '∑', '★'],
+  campos: ['λ', 'Ω', 'Δ', '∞', 'π', '★'], viajes: ['★', '♥', '★', '✦'], respira: ['✿', '❀', '✦', '♥'], cirilico: ['Я', 'Ж', 'Д', 'Ф', 'Щ', '★']}[K.firma] || ['★'];
 function rafaga(c, x, y, at) { const {cam, tl} = c;
   for (let j = 0; j < 14; j++) { const e = $(`<i class="kel" style="position:absolute;left:${x}px;top:${y}px;font-style:normal;font-family:${LET.fk},serif;font-weight:700;font-size:${34 + r() * 40}px;color:${[P.a, P.c, P.ink][j % 3]};z-index:3;pointer-events:none">${SIMB[j % SIMB.length]}</i>`);
     cam.appendChild(e); const ang = -Math.PI / 2 + (r() - .5) * 2.2, d = 180 + r() * 260;
@@ -188,6 +262,9 @@ X.alEscena.push((c) => {
     Object.assign(e.style, {background: `${rgba(CLARO ? '#ffffff' : P.sup, .55)}`, backgroundImage: `linear-gradient(${rgba(P.a, .7)} 6px,transparent 6px),linear-gradient(90deg,${rgba(P.a, .7)} 6px,transparent 6px),linear-gradient(${gl} 2px,transparent 2px),linear-gradient(90deg,${gl} 2px,transparent 2px)`,
       backgroundSize: '100% 100%,100% 100%,53px 53px,53px 53px', backgroundPosition: '0 50%,50% 0,0 0,0 0', backgroundRepeat: 'no-repeat,no-repeat,repeat,repeat', borderColor: P.a});
     const sh = e.nextElementSibling; if (sh && /rgba\(0, 0, 0/.test(sh.style.background || '')) sh.style.background = `linear-gradient(180deg,${P.bg} 0%,transparent 22%)`; });
+  // 1c) 7 dic: en los nichos nuevos (física, airbnb, yoga facial, ruso) el tablero en perspectiva del diseño Tablero se quita (era de ajedrez)
+  if (['campos', 'viajes', 'respira', 'cirilico'].includes(K.firma)) [...cam.querySelectorAll('div')].forEach((e) => { if (e.children.length !== 64 || getComputedStyle(e).display !== 'grid') return;
+    e.style.display = 'none'; const sh = e.nextElementSibling; if (sh && !sh.children.length && !String(sh.textContent || '').trim()) sh.style.display = 'none'; });
   // 2) objetos reales del nicho en las orillas, solo donde no tapan nada (se mide con la escena ya armada)
   const OBJ = objetos();
   if (OBJ.length) {
@@ -244,4 +321,27 @@ X.TRX.cuadricula = ({M, el, t, FX}) => { // matemáticas: la escena nueva se dib
   M.fromTo(g, {opacity: 0}, {opacity: 1, duration: .16, ease: 'none'}, t - .3); M.to(g, {opacity: 0, duration: .2, ease: 'none'}, t + .08);
   M.fromTo(el, {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .4, ease: 'power2.inOut'}, t - .14); M.set(el, {clipPath: 'none'}, t + .28);
   return {on: t - .14, off: t + .1}; };
+// 7 dic 2026: transiciones de Física, Airbnb, Yoga facial y Ruso
+X.TRX.orbita = ({M, el, t, FX}) => { // física: un anillo de órbita con su electrón gira y abre la escena nueva desde el centro
+  const o = una('orb', FX, `<div class="abs" style="left:960px;top:500px;width:440px;height:440px;margin:-220px 0 0 -220px;z-index:5;opacity:0">${svg(440, 440, `<ellipse cx="220" cy="220" rx="200" ry="74" fill="none" stroke="${P.a}" stroke-width="7"/><ellipse cx="220" cy="220" rx="200" ry="74" fill="none" stroke="${P.c}" stroke-width="5" transform="rotate(60 220 220)"/><circle cx="420" cy="220" r="16" fill="${P.c}" stroke="#fff" stroke-width="4"/><circle cx="220" cy="220" r="26" fill="${P.a}"/>`, '0 0 440 440')}</div>`);
+  M.fromTo(o, {opacity: 0, scale: .3, rotation: -120}, {opacity: 1, scale: 1, rotation: 0, duration: .26, ease: 'power2.out'}, t - .36);
+  M.to(o, {scale: 7, rotation: 160, opacity: 0, duration: .42, ease: 'power2.in'}, t - .12);
+  M.fromTo(el, {clipPath: 'circle(0% at 50% 46%)'}, {clipPath: 'circle(80% at 50% 46%)', duration: .46, ease: 'power2.inOut'}, t - .14); M.set(el, {clipPath: 'none'}, t + .34);
+  return {on: t - .14, off: t + .34}; };
+X.TRX.pin = ({M, el, t, FX}) => { // airbnb: cae un pin de ubicación, rebota y la escena nueva se abre desde ese punto
+  const p = una('pin', FX, `<div class="abs" style="left:960px;top:540px;width:120px;height:160px;margin:-160px 0 0 -60px;z-index:5;opacity:0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35))">${svg(120, 160, `<path d="M60 156C30 112 4 86 4 56a56 56 0 01112 0c0 30-26 56-56 100z" fill="${P.a}"/><circle cx="60" cy="56" r="20" fill="#ffffff"/>`, '0 0 120 160')}</div>`);
+  M.fromTo(p, {y: -700, opacity: 1}, {y: 0, duration: .3, ease: 'bounce.out'}, t - .5);
+  M.fromTo(el, {clipPath: 'circle(0% at 50% 50%)'}, {clipPath: 'circle(80% at 50% 50%)', duration: .42, ease: 'power2.inOut'}, t - .16); M.set(el, {clipPath: 'none'}, t + .28);
+  M.to(p, {opacity: 0, scale: .4, duration: .2, ease: 'power1.in'}, t - .1);
+  return {on: t - .16, off: t + .28}; };
+X.TRX.petalo = ({M, t, FX}) => { // yoga facial: una cortina suave de pétalos cruza y deja la escena nueva
+  const pe = (x, y, s, g, col) => `<i style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${g}deg)">${svg(s, s, `<path d="M12 2C6 8 6 16 12 22c6-6 6-14 0-20z" fill="${col}"/>`, '0 0 24 24')}</i>`;
+  const e = una('pet', FX, `<div class="abs" style="left:0;top:0;width:2900px;height:1080px;z-index:5;transform:translateX(-2900px)"><div style="position:absolute;inset:0 0 0 420px;background:linear-gradient(90deg,${CLARO ? '#ffffff' : P.sup},${P.bg})"></div>${Array.from({length: 22}, (_, j) => pe(60 + (j * 97) % 380, (j * 151) % 1040, 60 + (j % 4) * 26, j * 37, rgba(j % 3 ? P.a : P.c, .9))).join('')}</div>`);
+  M.fromTo(e, {x: -2900}, {x: -420, duration: .4, ease: 'power2.in'}, t - .4); M.to(e, {x: 2100, duration: .46, ease: 'power2.out'}, t + .02); M.set(e, {x: -2900}, t + .55);
+  return {on: t - .02, off: t + .02}; };
+X.TRX.nieve = ({M, t, FX}) => { // ruso: una ventisca blanca con letras cirílicas barre la pantalla
+  const AB = ['Я', 'Ж', 'Д', 'Ф', 'Щ', 'Б', 'Ю', 'Л'];
+  const e = una('nie', FX, `<div class="abs" style="left:-2700px;top:-300px;width:2500px;height:1680px;z-index:5;transform:skewX(-10deg);background:${CLARO ? '#ffffff' : '#eef3fb'};overflow:hidden;box-shadow:0 0 0 30px ${P.a}">${Array.from({length: 46}, (_, j) => j % 3 ? `<i style="position:absolute;left:${(j * 53) % 2400}px;top:${(j * 137) % 1600}px;width:${10 + (j % 5) * 6}px;height:${10 + (j % 5) * 6}px;border-radius:50%;background:${rgba(P.b, .9)}"></i>` : `<b style="position:absolute;left:${(j * 53) % 2400}px;top:${(j * 137) % 1600}px;font:900 ${90 + (j % 4) * 30}px Rubik,serif;color:${rgba(P.a, .5)}">${AB[j % AB.length]}</b>`).join('')}</div>`);
+  M.fromTo(e, {x: 0}, {x: 2600, duration: .34, ease: 'power3.in'}, t - .34); M.to(e, {x: 5200, duration: .38, ease: 'power3.out'}, t + .02); M.set(e, {x: 0}, t + .48);
+  return {on: t - .02, off: t + .02}; };
 })();

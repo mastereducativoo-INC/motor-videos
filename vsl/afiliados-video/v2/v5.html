@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>V5 · Collage</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--pap:#F1EADB;--red:#E8402F;--blu:#2747F5;--blk:#111;--yel:#FFE14D}
+body{background:var(--pap);color:var(--blk);font-family:Syne}
+#world{position:absolute;inset:0}
+#paper{position:absolute;inset:-40px;background:radial-gradient(rgba(17,17,17,.07) 1.2px,transparent 1.6px) 0 0/16px 16px,var(--pap)}
+#flash{position:absolute;inset:0;background:#fff;z-index:60;opacity:0}
+.sc{overflow:visible}
+.ctr{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
+.B{font:800 210px/.88 Barlow;text-transform:uppercase;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.B.m{font-size:150px}.B.s{font-size:110px}.B.xl{font-size:300px}
+.mk{font:400 64px/1.1 Marker;color:var(--red)}
+.mk.b{color:var(--blu)}
+.slab{padding:10px 46px 0;background:var(--red);color:#fff;box-shadow:12px 12px 0 var(--blk)}
+.slab.b{background:var(--blu)}.slab.k{background:var(--blk)}.slab.y{background:var(--yel);color:var(--blk)}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;left:-14px;right:-14px;top:44%;height:46%;background:var(--yel);z-index:-1;transform:skew(-6deg)}
+.stk{position:absolute;padding:10px;background:#fff;box-shadow:0 14px 26px -8px rgba(0,0,0,.35)}
+.stk img{display:block}
+.tape{position:absolute;width:130px;height:40px;background:rgba(255,236,170,.75);top:-18px;left:50%;margin-left:-65px;transform:rotate(-4deg)}
+.pol{background:#fff;padding:16px 16px 70px;box-shadow:0 18px 34px -10px rgba(0,0,0,.4);position:relative}
+.pol img{display:block;width:100%}
+.pol p{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:400 34px Marker;white-space:nowrap}
+.nsk{position:absolute;padding:8px;background:#fff;border-radius:38px;box-shadow:0 16px 30px -8px rgba(0,0,0,.35)}
+.nsk .nt{box-shadow:none}
+.dot{width:330px;height:330px;border-radius:50%;display:grid;place-items:center;font:800 190px Barlow;color:#fff;box-shadow:10px 10px 0 var(--blk)}
+.box{width:170px;height:170px;border:9px solid var(--blk);border-radius:14px;position:relative;background:#fff}
+.box svg{position:absolute;left:-30px;top:-50px;width:240px;height:240px}
+.lbl{font:800 40px Barlow;text-transform:uppercase;text-align:center;margin-top:14px}
+.full{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.full img{width:100%;height:100%;object-fit:cover}
+.bub{max-width:640px;padding:22px 28px;border-radius:30px;font:600 36px/1.25 Syne;background:#fff;border:4px solid var(--blk)}
+.bub small{display:block;font:400 30px Marker;color:var(--blu)}
+.bub.yo{background:var(--blu);color:#fff;border-color:var(--blu)}
+.pod{display:flex;align-items:flex-end;gap:24px}
+.pod div{width:250px;display:flex;justify-content:center;padding-top:20px;font:800 140px Barlow;color:#fff;border:6px solid var(--blk);border-bottom:none}
+.endlogo{width:230px;height:230px;border-radius:50px;background:url(cap/logo.png) center/cover;border:10px solid #fff;box-shadow:0 18px 30px -8px rgba(0,0,0,.4)}
+svg.dr{position:absolute;overflow:visible}
+svg.dr path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>window.OPEN='gancho';window.MUSICA={f:'rock-the-game',off:0,at:2.75,vol:.5};</script>
+<script src="base.js"></script>
+</head><body>
+<div id="world"><div id="paper"></div>
+
+<!-- 1 · GANCHO -->
+<section class="sc" data-k="gancho" data-a="@0">
+  <div class="full" style="background:var(--blk)" data-a="@0" data-z="gancho.1" data-fx="none|cut" data-dout=".05"></div>
+  <div class="ctr" style="top:330px"><div class="nsk" style="position:relative;zoom:1.35" data-a="@0.3" data-z="gancho.1" data-fx="stamp|cut" data-dout=".05" data-cue="venta">{venta:0:ahora}</div></div>
+  <svg class="dr" style="left:520px;top:250px" width="880" height="330"><path data-draw="@0.7" data-z="gancho.1" stroke="var(--red)" pathLength="1" d="M40 160 C40 40 420 10 760 40 C900 60 880 260 640 300 C420 330 60 320 30 200 C20 140 90 80 200 60"/></svg>
+  <div class="ctr" style="top:650px"><div class="mk" style="color:var(--yel);font-size:80px" data-a="gancho.0" data-z="gancho.1" data-split data-wfx="pop" data-st=".1" data-dout=".05" data-fx="none|cut">¿Escuchas ese sonido?</div></div>
+  <div class="ctr" style="top:330px"><div class="B xl slab" style="transform-origin:50% 50%" data-a="gancho.1" data-z="gancho.2" data-fx="stamp|cut" data-dout=".05" data-cue="golpe">Es una venta</div></div>
+  <div class="ctr" style="top:70px"><div class="B s" data-a="gancho.2" data-fx="stamp" data-dur=".3">Y con Master Educativo</div></div>
+  <script>[[130, 250, -6], [700, 230, 4], [1270, 260, -3], [170, 520, 5], [740, 560, -4], [1300, 530, 3]].forEach(([x, y, r], i) => document.write(`<div class="nsk" style="left:${x}px;top:${y}px;rotate:${r}deg" data-a="gancho.2+${.15 + i * .2}" data-fx="stamp" data-dur=".3" ${i % 2 === 0 ? `data-cue="venta:${i ? .32 : .45}"` : ''}>{venta:${i + 1}:ahora}</div>`));</script>
+  <div class="ctr" style="top:820px"><div class="B m" data-a="gancho.3" data-fx="stamp" data-dur=".3" data-cue="golpe:.5"><span class="hl">Todos los días</span></div></div>
+</section>
+
+<!-- 2 · EMPRESA -->
+<section class="sc" data-k="empresa">
+  <script>for (let i = 0; i < 22; i++) { const x = (i * 379) % 1700 - 40, y = ((i * 211) % 760) - 40, r = ((i * 37) % 30) - 15; document.write(`<div class="stk" style="left:${x}px;top:${y}px;rotate:${r}deg" data-a="empresa.ini+${(i * .045).toFixed(3)}" data-z="empresa.1" data-fx="stamp|cut" data-dur=".25" data-dout=".05" ${i % 4 === 0 ? 'data-cue="pop:.35"' : ''}><img src="{cov:${(i * 5) % 31}}" style="width:250px;height:250px"></div>`); }</script>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:20px">
+    <div class="B xl slab" data-a="empresa.0" data-z="empresa.1" data-fx="stamp|cut" data-dout=".05" data-count="0>200" data-fmt="+{}" data-cd="1" data-cue="golpe:.7">+200</div>
+    <div class="B s slab k" data-a="empresa.0+.35" data-z="empresa.1" data-fx="stamp|cut" data-dout=".05">cursos reales</div>
+  </div>
+  <div class="abs" style="left:1150px;top:90px;width:480px;rotate:4deg" data-a="empresa.1" data-fx="stamp" data-dur=".3" data-cue="golpe:.5"><div class="pol" style="height:880px;overflow:hidden;padding-bottom:16px"><div class="tape"></div><img id="v5pg" src="cap/venta_alto.jpg"></div></div>
+  <div class="abs" style="left:150px;top:220px"><div class="B m" style="text-align:left" data-a="empresa.1" data-split data-wfx="stamp" data-st=".12" data-dur=".3">Páginas<br>que <span class="hl">venden</span></div></div>
+  <svg class="dr" style="left:760px;top:420px" width="400" height="200"><path data-draw="empresa.1+.5" stroke="var(--red)" pathLength="1" d="M20 160 C120 40 250 40 360 90 M300 50 L362 92 L300 130"/></svg>
+  <div class="abs" style="left:150px;top:640px;width:900px"><div class="mk b" style="font-size:62px" data-a="empresa.2" data-split data-wfx="pop" data-st=".06">+ un equipo trabajando cada día para que tú vendas</div></div>
+</section>
+
+<!-- 3 · PRECIO -->
+<section class="sc" data-k="precio">
+  <div class="ctr" style="top:90px"><div class="mk" style="font-size:96px" data-a="precio.0" data-z="precio.3" data-fx="pop|cut" data-dout=".05">Tú eliges:</div></div>
+  <div class="ctr" style="top:330px;gap:80px">
+    <div class="dot" style="background:var(--blu)" data-a="precio.1" data-z="precio.3" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.6">$10</div>
+    <div class="mk" style="font-size:120px" data-a="precio.2-.15" data-z="precio.3" data-fx="pop|cut" data-dout=".05">o</div>
+    <div class="dot" style="background:var(--red)" data-a="precio.2+.1" data-z="precio.3" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.6">$24</div>
+  </div>
+  <div class="ctr" style="top:180px;flex-direction:column;gap:0">
+    <div class="B" style="font-size:480px" data-a="precio.3" data-fx="stamp" data-dur=".3" data-cue="golpe monedas@.3:.5"><span class="hl">70%</span></div>
+    <div class="B m slab" style="margin-top:20px" data-a="precio.3+.3" data-fx="stamp" data-dur=".3">para ti</div>
+  </div>
+  <svg class="dr" style="left:1380px;top:640px" width="300" height="300"><path data-draw="precio.3+.5" stroke="var(--blu)" pathLength="1" d="M260 260 C200 160 120 120 30 110 M80 60 L28 110 L84 150"/></svg>
+</section>
+
+<!-- 4 · EMBUDO -->
+<section class="sc" data-k="embudo">
+  <div class="full" style="background:var(--blk)" data-a="embudo.ini" data-z="embudo.1" data-fx="none|cut" data-dout=".05"></div>
+  <div class="ctr" style="top:380px"><div class="B" style="color:var(--yel);font-size:190px" data-a="embudo.0" data-z="embudo.1" data-split data-wfx="stamp" data-st=".1" data-dur=".25" data-cue="riser@-.1:.6">Pero aquí viene lo mejor</div></div>
+  <div class="abs" style="left:120px;top:200px;width:430px;rotate:-4deg" data-a="embudo.1" data-z="embudo.4" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.5"><div class="pol"><div class="tape"></div><img src="{cov:0}"><p>tu curso</p></div></div>
+  <div class="abs" style="left:745px;top:250px;width:430px;rotate:3deg" data-a="embudo.2+.1" data-z="embudo.4" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.4"><div class="pol"><div class="tape"></div><img src="cap/plat1.jpg" style="height:398px;object-fit:cover;object-position:top"><p>extras · antes de pagar</p></div></div>
+  <div class="abs" style="left:1370px;top:200px;width:430px;rotate:-3deg" data-a="embudo.3+.1" data-z="embudo.4" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.4"><div class="pol"><div class="tape"></div><img src="cap/pg4.jpg" style="height:398px;object-fit:cover;object-position:top"><p>súper pack · después</p></div></div>
+  <svg class="dr" style="left:540px;top:150px" width="240" height="120"><path data-draw="embudo.2-.1" data-z="embudo.4" stroke="var(--red)" pathLength="1" d="M10 90 C70 10 150 10 220 60 M170 30 L222 62 L176 96"/></svg>
+  <svg class="dr" style="left:1160px;top:150px" width="240" height="120"><path data-draw="embudo.3-.1" data-z="embudo.4" stroke="var(--red)" pathLength="1" d="M10 90 C70 10 150 10 220 60 M170 30 L222 62 L176 96"/></svg>
+  <div class="abs mk" style="left:200px;top:820px;font-size:76px;color:#0E8F4E" data-a="embudo.1+.7" data-z="embudo.4" data-fx="pop|cut" data-dout=".05" data-cue="venta:.55">+US$ 14.78</div>
+  <div class="abs mk" style="left:840px;top:870px;font-size:76px;color:#0E8F4E" data-a="embudo.2+1" data-z="embudo.4" data-fx="pop|cut" data-dout=".05" data-cue="venta:.5">+US$ 3.15</div>
+  <div class="abs mk" style="left:1460px;top:820px;font-size:76px;color:#0E8F4E" data-a="embudo.3+.4" data-z="embudo.4" data-fx="pop|cut" data-dout=".05" data-cue="venta:.55">+US$ 9.40</div>
+  <div class="ctr" style="top:200px"><div class="B m" data-a="embudo.4" data-fx="stamp" data-dur=".3" data-cue="golpe:.6">Una sola venta</div></div>
+  <div class="ctr" style="top:420px"><div class="B xl slab" style="font-size:250px" data-a="embudo.5" data-fx="stamp" data-dur=".3" data-count="14.78>27.33" data-dec="2" data-fmt="US$ {}" data-cd="1.1" data-cue="monedas:.7">US$ 27.33</div></div>
+  <div class="ctr" style="top:780px"><div class="mk" style="font-size:72px" data-a="embudo.5+.4" data-fx="pop">¡te puede pagar mucho más!</div></div>
+  <div class="nota" style="color:rgba(0,0,0,.45)" data-a="embudo.1" data-fx="fade">Montos de ejemplo</div>
+</section>
+
+<!-- 5 · SEGUIMIENTO -->
+<section class="sc" data-k="seguimiento">
+  <div class="ctr" style="top:330px"><div class="B" data-a="seguimiento.0" data-z="seguimiento.1" data-split data-wfx="stamp" data-st=".1" data-dur=".25" data-fx="none|cut">¿Y si no compra todo?</div></div>
+  <script>[['Tu curso de DJ te espera', 120, 180, -5], ['Último día del Súper Pack', 260, 420, 4], ['Te dejamos una guía de regalo', 90, 660, -2]].forEach(([s, x, y, r], i) => document.write(`<div class="nsk" style="left:${x}px;top:${y}px;rotate:${r}deg;border-radius:28px" data-a="seguimiento.1+${i * .22}" data-z="seguimiento.3" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="pop:.5"><div class="nt" style="width:700px"><div class="ni" style="background:url(cap/logo.png) center/cover"></div><div class="nb"><div class="nh"><b>Correo · Master Educativo</b><em>9:4${i}</em></div><div class="nm">${s}</div></div></div></div>`));</script>
+  <div class="abs" style="left:1160px;top:90px;width:430px;rotate:5deg" data-a="seguimiento.2" data-z="seguimiento.3" data-fx="stamp|cut" data-dur=".3" data-dout=".05" data-cue="golpe:.4"><div class="pol"><div class="tape"></div><img src="cap/plat2.jpg" style="height:720px;object-fit:cover;object-position:top"><p>su plataforma</p></div></div>
+  <div class="ctr" style="top:170px"><div class="B m" data-a="seguimiento.3" data-fx="stamp" data-dur=".3" data-cue="golpe:.5">Cada compra extra</div></div>
+  <div class="ctr" style="top:380px"><div class="B xl slab b" style="font-size:250px" data-a="seguimiento.4" data-fx="stamp" data-dur=".3">te paga a ti</div></div>
+  <div class="ctr" style="top:760px"><div class="nsk" style="position:relative;rotate:-3deg" data-a="seguimiento.4+.25" data-fx="stamp" data-dur=".3" data-cue="venta:.6">{venta:10:ahora}</div></div>
+</section>
+
+<!-- 6 · AFILIARME -->
+<section class="sc" data-k="afiliarme">
+  <div class="ctr" style="top:110px"><div class="B m" data-a="afiliarme.0" data-split data-wfx="stamp" data-st=".09" data-dur=".25">Afíliate a <span class="hl">los 5</span></div></div>
+  <div class="ctr" style="top:380px;gap:70px">
+    <script>['Curso', 'Extra 1', 'Extra 2', 'Súper Pack', 'Descuento'].forEach((n, i) => document.write(`<div data-a="afiliarme.1+${i * .08}" data-fx="stamp" data-dur=".25"><div class="box" style="rotate:${(i % 2 ? 3 : -3)}deg"><svg viewBox="0 0 240 240"><path data-draw="afiliarme.2+${.4 + i * .12}" data-cue="tick:.8" stroke="var(--red)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M50 120 L105 180 L210 40"/></svg></div><div class="lbl">${n}</div></div>`));</script>
+  </div>
+  <div class="ctr" style="top:760px"><div class="B s slab" style="rotate:-3deg" data-a="afiliarme.2" data-fx="stamp" data-dur=".3" data-cue="golpe:.5">Un solo toque</div></div>
+</section>
+
+<!-- 7 · MATERIAL: cortes rápidos -->
+<section class="sc" data-k="material">
+  <script>[['cap/ad1.jpg', 'Te damos todo', 'k'], ['cap/ad0.jpg', 'Anuncios probados', ''], ['cap/textos.jpg', 'Textos listos', 'b'], ['cap/ad3.jpg', 'Imágenes', 'y'], ['cap/ad4.jpg', 'Videos', ''], ['cap/venta_alto.jpg', 'Páginas pro', 'b']].forEach(([img, w, c], i) => document.write(
+    `<div class="full" data-a="material.${i}" data-z="${i < 5 ? 'material.' + (i + 1) : 'material.fin'}" data-fx="none|cut" data-dout=".05" data-cue="${i ? 'whoosh:.45' : 'golpe:.6'}"><img src="${img}" style="object-position:${i === 2 || i === 5 ? 'top' : 'center'};filter:saturate(1.1)"><div class="ctr" style="top:400px"><div class="B slab ${c}" style="font-size:190px;rotate:${i % 2 ? 2 : -2}deg" data-a="material.${i}+.05" data-fx="stamp" data-dur=".25">${w}</div></div></div>`));</script>
+</section>
+
+<!-- 8 · SOPORTE -->
+<section class="sc" data-k="soporte">
+  <div class="abs" style="left:140px;top:250px"><div class="B m" style="text-align:left" data-a="soporte.0" data-split data-wfx="stamp" data-st=".1" data-dur=".25">Nunca<br>estás <span class="hl">solo</span></div></div>
+  <div class="abs mk b" style="left:150px;top:620px;font-size:60px" data-a="soporte.1" data-fx="pop">Telegram, todos los días</div>
+  <div class="abs" style="left:960px;top:170px;width:820px;display:flex;flex-direction:column;gap:26px">
+    <div class="bub yo" style="align-self:flex-end;rotate:2deg" data-a="soporte.0+.5" data-fx="stamp" data-dur=".25" data-cue="pop:.6">¿Cómo saco mi link?</div>
+    <div class="bub" style="rotate:-2deg" data-a="soporte.1+.3" data-fx="stamp" data-dur=".25" data-cue="pop:.6"><small>el equipo</small>¡Te ayudo! Son 2 minutos 👇</div>
+    <div class="bub" style="rotate:1deg" data-a="soporte.2+.3" data-fx="stamp" data-dur=".25" data-cue="pop:.6"><small style="color:var(--red)">el asistente</small>Para DJ usa los anuncios 1 y 3 🔥</div>
+  </div>
+</section>
+
+<!-- 9 · RANKING -->
+<section class="sc" data-k="ranking">
+  <div class="ctr" style="top:90px"><div class="B s" data-a="ranking.0" data-z="ranking.1" data-fx="stamp|cut" data-dur=".25" data-dout=".05">Los que más venden</div></div>
+  <div class="ctr" style="top:280px;height:560px;align-items:flex-end" data-a="ranking.0" data-z="ranking.1+.3" data-fx="none|cut" data-dout=".05">
+    <div class="pod"><div style="height:300px;background:var(--blu)" data-a="ranking.0+.2" data-fx="wipeu">2</div><div style="height:480px;background:var(--red)" data-a="ranking.0+.05" data-fx="wipeu" data-cue="golpe:.5">1</div><div style="height:220px;background:var(--blk)" data-a="ranking.0+.35" data-fx="wipeu">3</div></div>
+  </div>
+  <svg class="dr" style="left:870px;top:205px" width="180" height="135" viewBox="0 0 240 180"><path data-draw="ranking.0+.5" data-z="ranking.1+.3" stroke="var(--blk)" pathLength="1" d="M30 150 L20 40 L80 100 L120 20 L160 100 L220 40 L210 150 Z"/></svg>
+  <div class="ctr" style="top:270px;flex-direction:column;gap:10px">
+    <div class="mk" style="font-size:110px" data-a="ranking.1+.25" data-fx="pop">muy pronto…</div>
+    <div class="B xl slab y" style="rotate:-3deg" data-a="ranking.2" data-fx="stamp" data-dur=".3" data-cue="golpe:.6">Premios</div>
+  </div>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="sc" data-k="cierre">
+  <div class="ctr" style="top:380px"><div class="B" data-a="cierre.0" data-z="cierre.1" data-split data-wfx="stamp" data-st=".1" data-dur=".25" data-fx="none|cut">Lo tenemos <span class="hl">todo</span></div></div>
+  <div class="full" style="background:var(--red)" data-a="cierre.1" data-z="cierre.2" data-fx="none|cut" data-dout=".05" data-cue="golpe:.5"><div class="B" style="color:#fff;font-size:230px">Elige tu curso</div></div>
+  <div class="full" style="background:var(--blu)" data-a="cierre.2" data-z="cierre.3" data-fx="none|cut" data-dout=".05" data-cue="golpe:.5"><div class="B" style="color:#fff;font-size:230px">Comparte tu link</div></div>
+  <div class="full" style="background:var(--blk)" data-a="cierre.3" data-z="cierre.z+.15" data-fx="none|cut" data-dout=".05" data-cue="golpe:.5"><div class="B" style="color:var(--yel);font-size:190px;line-height:1">Y escucha<br>ese sonido</div></div>
+  <script>[[90, 110, -6], [1180, 90, 5], [80, 790, 4], [1190, 800, -4]].forEach(([x, y, r], i) => document.write(`<div class="nsk" style="left:${x}px;top:${y}px;rotate:${r}deg" data-a="cierre.z+${.15 + i * .25}" data-fx="stamp" data-dur=".25" ${i < 3 ? `data-cue="venta:${[.9, .55, .4][i]}"` : ''}>{venta:${[0, 2, 6, 9][i]}:ahora}</div>`));</script>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:20px">
+    <div class="endlogo" data-a="cierre.z+.35" data-fx="stamp" data-dur=".3"></div>
+    <div class="B s" data-a="cierre.z+.5" data-fx="stamp" data-dur=".3">Centro de afiliados</div>
+    <div class="mk b" style="font-size:54px" data-a="cierre.z+.65" data-fx="pop">mastereducativo.com/afiliados</div>
+  </div>
+</section>
+</div>
+<div id="flash"></div>
+<script>
+let DR = null, HITS = null;
+window.HOOK = (t) => {
+  if (!DR) { DR = [...document.querySelectorAll('[data-draw]')].map((e) => ({e, a: tm(e.dataset.draw), z: e.dataset.z ? tm(e.dataset.z) : null})); HITS = CUES.filter((c) => c.s === 'golpe').map((c) => c.t); }
+  // trazos a mano que se dibujan
+  DR.forEach(({e, a, z}) => { const p = eo(P(t, a, .45)); e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1 - p; e.style.opacity = p > 0 && (z == null || t < z) ? 1 : 0; });
+  // sacudida con cada golpe
+  let sh = 0; HITS.forEach((h) => { const d = t - h; if (d >= 0 && d < .35) sh = Math.max(sh, (1 - d / .35)); });
+  const w = document.getElementById('world'); w.style.transform = sh ? `translate(${Math.sin(t * 95) * 14 * sh}px,${Math.cos(t * 83) * 10 * sh}px) scale(${1 + .03 * sh})` : '';
+  // destello blanco en los cortes de escena
+  let fl = 0; ORDER.forEach((k, i) => { if (i) { const d = t - S[k].ini; if (d >= 0 && d < .1) fl = 1 - d / .1; } });
+  document.getElementById('flash').style.opacity = (fl * .85).toFixed(3);
+  const pg = document.getElementById('v5pg'); if (pg) pg.style.transform = `translateY(${-eio(P(t, S.empresa.p[1] + .3, 3.2)) * 1150}px)`;
+};
+// el palomazo de cada casilla suena al dibujarse
+window.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('[data-draw][data-cue]').forEach((e) => cue(tm(e.dataset.draw), 'tick', .8)); });
+</script>
+</body></html>

@@ -1,0 +1,314 @@
+[
+ {
+  "k": "gancho",
+  "t": "¿Escuchas ese sonido? Es una venta. Y con Máster Educativo, puedes escucharlo todos los días.",
+  "d": 4.683,
+  "p": [
+   {
+    "t": "¿Escuchas ese sonido?",
+    "a": 0.0,
+    "d": 1.1
+   },
+   {
+    "t": "Es una venta.",
+    "a": 1.1,
+    "d": 0.85
+   },
+   {
+    "t": "Y con Máster Educativo,",
+    "a": 1.95,
+    "d": 1.51
+   },
+   {
+    "t": "puedes escucharlo todos los días.",
+    "a": 3.46,
+    "d": 1.223
+   }
+  ]
+ },
+ {
+  "k": "historia",
+  "t": "Son las seis de la mañana. Tu celular suena. Venta efectuada. Otra. Y otra más. Así se siente vender con Máster Educativo.",
+  "d": 6.046,
+  "p": [
+   {
+    "t": "Son las seis de la mañana.",
+    "a": 0.0,
+    "d": 1.09
+   },
+   {
+    "t": "Tu celular suena.",
+    "a": 1.09,
+    "d": 1.44
+   },
+   {
+    "t": "Venta efectuada.",
+    "a": 2.53,
+    "d": 0.71
+   },
+   {
+    "t": "Otra.",
+    "a": 3.24,
+    "d": 0.75
+   },
+   {
+    "t": "Y otra más.",
+    "a": 3.99,
+    "d": 1.01
+   },
+   {
+    "t": "Así se siente vender con Máster Educativo.",
+    "a": 5.0,
+    "d": 1.046
+   }
+  ]
+ },
+ {
+  "k": "empresa",
+  "t": "Tenemos más de doscientos cursos reales, con páginas que venden, y un equipo que trabaja todos los días para que tú vendas.",
+  "d": 5.619,
+  "p": [
+   {
+    "t": "Tenemos más de doscientos cursos reales,",
+    "a": 0.0,
+    "d": 1.9
+   },
+   {
+    "t": "con páginas que venden,",
+    "a": 1.9,
+    "d": 1.24
+   },
+   {
+    "t": "y un equipo que trabaja todos los días para que tú vendas.",
+    "a": 3.14,
+    "d": 2.479
+   }
+  ]
+ },
+ {
+  "k": "precio",
+  "t": "Tú eliges: lo vendes a diez, o a veinticuatro dólares. Y el setenta por ciento es para ti.",
+  "d": 4.489,
+  "p": [
+   {
+    "t": "Tú eliges:",
+    "a": 0.0,
+    "d": 0.604
+   },
+   {
+    "t": "lo vendes a diez,",
+    "a": 0.604,
+    "d": 0.958
+   },
+   {
+    "t": "o a veinticuatro dólares.",
+    "a": 1.562,
+    "d": 1.298
+   },
+   {
+    "t": "Y el setenta por ciento es para ti.",
+    "a": 2.86,
+    "d": 1.629
+   }
+  ]
+ },
+ {
+  "k": "embudo",
+  "t": "Pero aquí viene lo mejor. Tú solo vendes el curso. Nosotros le ofrecemos al cliente productos extra antes de pagar, y un Súper Pack después. Una sola venta te puede pagar mucho más.",
+  "d": 9.097,
+  "p": [
+   {
+    "t": "Pero aquí viene lo mejor.",
+    "a": 0.0,
+    "d": 1.22
+   },
+   {
+    "t": "Tú solo vendes el curso.",
+    "a": 1.22,
+    "d": 1.43
+   },
+   {
+    "t": "Nosotros le ofrecemos al cliente productos extra antes de pagar,",
+    "a": 2.65,
+    "d": 3.07
+   },
+   {
+    "t": "y un Súper Pack después.",
+    "a": 5.72,
+    "d": 1.46
+   },
+   {
+    "t": "Una sola venta",
+    "a": 7.18,
+    "d": 0.81
+   },
+   {
+    "t": "te puede pagar mucho más.",
+    "a": 7.99,
+    "d": 1.107
+   }
+  ]
+ },
+ {
+  "k": "seguimiento",
+  "t": "¿Y si no compra todo? Le seguimos escribiendo por correo, y en su plataforma de alumno se lo volvemos a ofrecer. Cada compra extra, te paga a ti.",
+  "d": 7.113,
+  "p": [
+   {
+    "t": "¿Y si no compra todo?",
+    "a": 0.0,
+    "d": 0.98
+   },
+   {
+    "t": "Le seguimos escribiendo por correo,",
+    "a": 0.98,
+    "d": 1.79
+   },
+   {
+    "t": "y en su plataforma de alumno se lo volvemos a ofrecer.",
+    "a": 2.77,
+    "d": 2.74
+   },
+   {
+    "t": "Cada compra extra,",
+    "a": 5.51,
+    "d": 1.11
+   },
+   {
+    "t": "te paga a ti.",
+    "a": 6.62,
+    "d": 0.493
+   }
+  ]
+ },
+ {
+  "k": "afiliarme",
+  "t": "Por eso, afíliate a todos los productos de cada curso. Es un solo toque.",
+  "d": 3.66,
+  "p": [
+   {
+    "t": "Por eso,",
+    "a": 0.0,
+    "d": 0.97
+   },
+   {
+    "t": "afíliate a todos los productos de cada curso.",
+    "a": 0.97,
+    "d": 2.36
+   },
+   {
+    "t": "Es un solo toque.",
+    "a": 3.33,
+    "d": 0.33
+   }
+  ]
+ },
+ {
+  "k": "material",
+  "t": "Te damos todo: anuncios que ya probamos, textos listos, imágenes, videos, y páginas profesionales.",
+  "d": 4.917,
+  "p": [
+   {
+    "t": "Te damos todo:",
+    "a": 0.0,
+    "d": 0.77
+   },
+   {
+    "t": "anuncios que ya probamos,",
+    "a": 0.77,
+    "d": 1.24
+   },
+   {
+    "t": "textos listos,",
+    "a": 2.01,
+    "d": 0.56
+   },
+   {
+    "t": "imágenes,",
+    "a": 2.57,
+    "d": 1.25
+   },
+   {
+    "t": "videos,",
+    "a": 3.82,
+    "d": 0.41
+   },
+   {
+    "t": "y páginas profesionales.",
+    "a": 4.23,
+    "d": 0.687
+   }
+  ]
+ },
+ {
+  "k": "soporte",
+  "t": "Y nunca estás solo. En Telegram te atiende nuestro equipo, y un asistente que conoce la empresa.",
+  "d": 4.638,
+  "p": [
+   {
+    "t": "Y nunca estás solo.",
+    "a": 0.0,
+    "d": 1.11
+   },
+   {
+    "t": "En Telegram te atiende nuestro equipo,",
+    "a": 1.11,
+    "d": 1.79
+   },
+   {
+    "t": "y un asistente que conoce la empresa.",
+    "a": 2.9,
+    "d": 1.738
+   }
+  ]
+ },
+ {
+  "k": "ranking",
+  "t": "Los que más venden aparecen en el ranking, y muy pronto, tendrán premios.",
+  "d": 3.426,
+  "p": [
+   {
+    "t": "Los que más venden aparecen en el ranking,",
+    "a": 0.0,
+    "d": 1.9
+   },
+   {
+    "t": "y muy pronto,",
+    "a": 1.9,
+    "d": 0.73
+   },
+   {
+    "t": "tendrán premios.",
+    "a": 2.63,
+    "d": 0.796
+   }
+  ]
+ },
+ {
+  "k": "cierre",
+  "t": "Somos de las pocas empresas que lo tienen todo. Elige tu curso, comparte tu link, y empieza a escuchar ese sonido.",
+  "d": 5.897,
+  "p": [
+   {
+    "t": "Somos de las pocas empresas que lo tienen todo.",
+    "a": 0.0,
+    "d": 2.36
+   },
+   {
+    "t": "Elige tu curso,",
+    "a": 2.36,
+    "d": 0.87
+   },
+   {
+    "t": "comparte tu link,",
+    "a": 3.23,
+    "d": 1.04
+   },
+   {
+    "t": "y empieza a escuchar ese sonido.",
+    "a": 4.27,
+    "d": 1.627
+   }
+  ]
+ }
+]

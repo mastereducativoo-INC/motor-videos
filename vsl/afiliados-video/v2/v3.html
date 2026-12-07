@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>V3 · Pantalla bloqueada</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:#060A1F;color:#fff;font-family:Outfit}
+#sky{position:absolute;inset:0}
+#sun{position:absolute;left:50%;width:1400px;height:1400px;margin-left:-700px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.55),rgba(255,120,80,.18) 40%,transparent 68%)}
+.sc{overflow:visible}
+.ctr{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:36px}
+.Hd{font:700 92px/1.02 Sora;letter-spacing:-.04em;text-align:center}
+.Hd.s{font-size:70px}.Hd.l{font-size:128px}
+.sub{font:400 40px Outfit;color:rgba(255,255,255,.78);text-align:center}
+/* teléfono */
+#cam{position:absolute;inset:0;transform-origin:50% 22%}
+#phone{position:absolute;left:700px;top:40px;width:520px;height:1080px;border-radius:78px;padding:16px;background:linear-gradient(150deg,#3A3A44,#101016 45%,#26262E);box-shadow:0 0 0 2px rgba(255,255,255,.12),0 80px 160px -40px rgba(0,0,0,.9)}
+#scr{position:relative;width:488px;height:1060px;border-radius:64px;overflow:hidden;background:linear-gradient(170deg,#1B2350,#3B1F5E 55%,#7A3460)}
+#isl{position:absolute;left:50%;top:18px;width:150px;height:44px;margin-left:-75px;border-radius:24px;background:#000;z-index:5}
+.clk{position:absolute;left:0;right:0;top:120px;text-align:center;font:200 170px/1 Outfit;letter-spacing:-.02em}
+.dte{position:absolute;left:0;right:0;top:92px;text-align:center;font:500 30px Outfit;color:rgba(255,255,255,.85)}
+.ps{position:absolute;left:24px;top:0;width:440px}
+.ps .nt{width:440px;zoom:.72;border-radius:34px}
+.bn{position:absolute;left:50%;top:40px;width:760px;margin-left:-380px;z-index:30}
+.bn .nt{width:760px;zoom:1.05}
+/* widgets */
+.wg{border-radius:46px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 30px 80px -30px rgba(0,0,0,.6);padding:34px;position:relative;overflow:hidden}
+.wg .lb{font:600 26px Outfit;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:10px}
+.wg .big{font:700 150px/1 Sora;letter-spacing:-.05em}
+.fan{position:absolute;width:250px;height:250px;border-radius:30px;overflow:hidden;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform-origin:50% 120%}
+.fan img{width:100%;height:100%;display:block}
+.av{width:86px;height:86px;border-radius:50%;border:4px solid rgba(255,255,255,.9);margin-left:-20px;display:grid;place-items:center;font:700 34px Sora}
+.on{width:22px;height:22px;border-radius:50%;background:#38E58A;box-shadow:0 0 0 6px rgba(56,229,138,.25)}
+.ringw svg{display:block}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);font:500 40px Outfit}
+.tog:last-child{border:none}
+.sw{width:118px;height:70px;border-radius:35px;background:rgba(255,255,255,.22);position:relative}
+.sw i{position:absolute;left:5px;top:5px;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.ml{display:flex;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.ml .ic{width:70px;height:70px;border-radius:18px;background:url(cap/logo.png) center/cover;flex:none}
+.ml b{display:block;font:600 32px Outfit}.ml span{font:400 26px Outfit;color:rgba(255,255,255,.7)}
+.ph{width:320px;height:320px;border-radius:30px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph p{position:absolute;left:14px;bottom:14px;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.55);font:600 24px Outfit}
+.bub{max-width:640px;padding:22px 30px;border-radius:34px;font:500 34px/1.25 Outfit}
+.bub small{display:block;font:700 22px Outfit;margin-bottom:6px;color:#7FD0FF}
+.bub.yo{background:#2E8BF0;border-bottom-right-radius:10px;align-self:flex-end}
+.bub.el{background:rgba(255,255,255,.16);border-bottom-left-radius:10px}
+.lr{display:flex;align-items:center;gap:22px;padding:16px 0;font:600 38px Outfit}
+.lr i{font-style:normal;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font:700 30px Sora}
+.lr .bar{height:22px;border-radius:11px;background:linear-gradient(90deg,#FFD36B,#FF8A4C);transform-origin:0 50%}
+.endlogo{width:200px;height:200px;border-radius:48px;background:url(cap/logo.png) center/cover;box-shadow:0 20px 60px -10px rgba(0,0,0,.5)}
+</style>
+<script>window.OPEN='historia';window.MUSICA={f:'house-fest',off:31,at:3.0,vol:.5};
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';</script>
+<script src="base.js"></script>
+</head><body>
+<div id="sky"><div id="sun"></div></div>
+<div id="flow" style="position:absolute;inset:0"><script>for (let i = 0; i < 12; i++) document.write(`<div class="fl" style="position:absolute;left:${[60, 1380, 420, 1100, 160, 1500, 700, 1250, 40, 900, 1560, 380][i]}px;top:0;opacity:.13;zoom:.75">{venta:${i}:ahora:osc}</div>`);</script></div>
+
+<!-- 1 · HISTORIA: pantalla bloqueada a las 6:00 -->
+<section class="sc" data-k="historia" data-a="@0" data-z="empresa.ini+.5">
+ <div id="cam">
+  <div id="phone" data-a="@0" data-fx="fade" data-dur=".6"><div id="scr">
+    <div id="isl"></div>
+    <div class="dte" data-a="@0.3" data-fx="fade">sábado, 22 de noviembre</div>
+    <div class="clk" data-a="@0.2" data-fx="blur" data-dur=".9">6:00</div>
+    <div id="pst" style="position:absolute;left:0;top:330px;width:488px">
+      <div class="ps" data-a="historia.1+.15" data-fx="down" data-cue="venta">{venta:0:ahora:osc}</div>
+      <div class="ps" data-a="historia.2+.1" data-fx="down" data-cue="venta:.8">{venta:1:ahora:osc}</div>
+      <div class="ps" data-a="historia.3" data-fx="down" data-cue="venta:.8">{venta:2:ahora:osc}</div>
+      <div class="ps" data-a="historia.4" data-fx="down" data-cue="venta:.7">{venta:3:ahora:osc}</div>
+      <div class="ps" data-a="historia.4+.45" data-fx="down" data-cue="venta:.5">{venta:5:ahora:osc}</div>
+      <div class="ps" data-a="historia.4+.8" data-fx="down">{venta:6:ahora:osc}</div>
+      <div class="ps" data-a="historia.5" data-fx="down" data-cue="venta:.35">{venta:8:ahora:osc}</div>
+      <div class="ps" data-a="historia.5+.4" data-fx="down">{venta:9:ahora:osc}</div>
+    </div>
+  </div></div>
+ </div>
+ <div class="abs" style="left:900px;top:330px;width:900px">
+   <div class="Hd l" style="text-align:left" data-a="historia.5" data-split data-wfx="blur" data-st=".09">Así se siente vender</div>
+   <div class="Hd" style="text-align:left;color:#FFD36B;margin-top:18px" data-a="historia.5+1" data-fx="up">con Master Educativo.</div>
+ </div>
+</section>
+
+<!-- 2 · EMPRESA -->
+<section class="sc" data-k="empresa">
+  <div class="abs" style="left:140px;top:110px"><div class="wg" style="width:900px;height:860px" data-a="empresa.0" data-fx="pop2">
+    <div class="lb">📚 Catálogo</div>
+    <div class="big" style="margin-top:14px" data-count="0>200" data-fmt="+{}" data-ca="empresa.0+.2" data-cd="1.2">+200</div>
+    <div class="sub" style="text-align:left">cursos reales</div>
+    <script>for (let i = 0; i < 7; i++) document.write(`<div class="fan" style="left:${330}px;top:${430}px" data-fan="${i}"><img src="{cov:${[0, 7, 2, 11, 5, 9, 3][i]}}"></div>`);</script>
+  </div></div>
+  <div class="abs" style="left:1090px;top:110px"><div class="wg" style="width:690px;height:520px;padding:0" data-a="empresa.1" data-fx="pop2" data-cue="pop:.5">
+    <img id="v3pg" src="cap/venta_alto.jpg" style="width:100%;display:block">
+    <div class="abs" style="left:24px;top:24px;padding:12px 22px;border-radius:999px;background:rgba(0,0,0,.6);font:600 28px Outfit">🛒 Páginas que venden</div>
+  </div></div>
+  <div class="abs" style="left:1090px;top:670px"><div class="wg" style="width:690px;height:300px" data-a="empresa.2" data-fx="pop2" data-cue="pop:.5">
+    <div class="lb"><span class="on"></span> Equipo · activo ahora</div>
+    <div style="display:flex;margin:30px 0 0 20px">
+      <div class="av" style="background:#FF8A4C">M</div><div class="av" style="background:#6B5BFF">E</div><div class="av" style="background:#1FB88A">J</div><div class="av" style="background:#E84C8A">A</div><div class="av" style="background:#333">+8</div>
+    </div>
+    <div class="sub" style="text-align:left;font-size:30px;margin-top:20px">trabajando para que tú vendas</div>
+  </div></div>
+</section>
+
+<!-- 3 · PRECIO -->
+<section class="sc" data-k="precio">
+  <div class="ctr" style="top:110px"><div class="Hd" data-a="precio.0" data-fx="blur">Tú eliges</div></div>
+  <div class="abs" style="left:220px;top:300px"><div class="wg" style="width:440px;height:440px;text-align:center" data-a="precio.1" data-fx="pop2" data-cue="pop">
+    <div class="lb" style="justify-content:center">Precio 1</div><div class="big" style="font-size:190px;margin-top:40px">$10</div></div></div>
+  <div class="abs" style="left:700px;top:300px"><div class="wg" style="width:440px;height:440px;text-align:center" data-a="precio.2+.1" data-fx="pop2" data-cue="pop">
+    <div class="lb" style="justify-content:center">Precio 2</div><div class="big" style="font-size:190px;margin-top:40px;color:#FFD36B">$24</div></div></div>
+  <div class="abs" style="left:1180px;top:300px"><div class="wg ringw" style="width:520px;height:440px;display:flex;align-items:center;gap:20px" data-a="precio.3" data-fx="pop2" data-cue="monedas:.6">
+    <svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="118" fill="none" stroke="rgba(56,229,138,.22)" stroke-width="44"/><circle id="ring70" cx="150" cy="150" r="118" fill="none" stroke="#38E58A" stroke-width="44" stroke-linecap="round" stroke-dasharray="741" stroke-dashoffset="741" transform="rotate(-90 150 150)"/></svg>
+    <div><div class="big" style="font-size:110px" data-count="0>70" data-fmt="{}%" data-ca="precio.3+.1" data-cd=".9">70%</div><div class="sub" style="text-align:left">para ti</div></div></div></div>
+  <div class="ctr" style="top:800px"><div class="sub" data-a="precio.1" data-fx="up">Tú decides a cuánto venderlo</div></div>
+</section>
+
+<!-- 4 · EMBUDO -->
+<section class="sc" data-k="embudo">
+  <div class="ctr" style="top:420px"><div class="Hd l" data-a="embudo.0" data-z="embudo.1" data-split data-wfx="blur" data-st=".08" data-cue="riser@-.1:.6">Pero aquí viene lo mejor</div></div>
+  <div class="abs" style="left:160px;top:560px"><div class="wg" style="width:1600px;height:420px" data-a="embudo.1" data-z="embudo.4" data-fx="pop2|shrink">
+    <div class="lb">Una compra de tu cliente</div>
+    <div style="display:flex;align-items:center;gap:26px;margin-top:40px">
+      <div style="text-align:center" data-a="embudo.1+.1" data-fx="pop2"><img src="{cov:0}" style="width:190px;height:190px;border-radius:30px"><div style="font:600 32px Outfit;margin-top:12px">Tu curso</div></div>
+      <div style="flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.35)" data-a="embudo.2-.1" data-fx="wipe"></div>
+      <div style="text-align:center" data-a="embudo.2+.1" data-fx="pop2"><div style="width:190px;height:190px;border-radius:30px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:96px">🎁</div><div style="font:600 32px Outfit;margin-top:12px">Extras · antes de pagar</div></div>
+      <div style="flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.35)" data-a="embudo.3-.1" data-fx="wipe"></div>
+      <div style="text-align:center" data-a="embudo.3+.1" data-fx="pop2"><div style="width:190px;height:190px;border-radius:30px;background:linear-gradient(140deg,#FFD36B,#FF8A4C);display:grid;place-items:center;font-size:96px">📦</div><div style="font:600 32px Outfit;margin-top:12px">Súper Pack · después</div></div>
+    </div>
+  </div></div>
+  <div class="bnw"><div class="bn" data-a="embudo.1+.6" data-z="embudo.4" data-fx="down" data-cue="venta:.6">{venta:0:ahora}</div></div>
+  <div class="bnw"><div class="bn" data-a="embudo.2+1.1" data-z="embudo.4" data-fx="down" data-cue="venta:.5">{venta:4:ahora}</div></div>
+  <div class="bnw"><div class="bn" data-a="embudo.3+.4" data-z="embudo.4" data-fx="down" data-cue="venta:.6">{venta:6:ahora}</div></div>
+  <div class="ctr" style="top:250px"><div class="wg" style="width:820px;text-align:center;padding:50px" data-a="embudo.4" data-fx="pop2" data-cue="pop:.5">
+    <div class="lb" style="justify-content:center">💰 Una sola venta</div>
+    <div class="big" style="font-size:170px;margin-top:20px;color:#38E58A" data-count="14.78>27.33" data-dec="2" data-fmt="US$ {}" data-ca="embudo.5" data-cd="1.2" data-cue="monedas:.7">US$ 27.33</div>
+    <div class="sub" style="margin-top:14px" data-a="embudo.5" data-fx="up">te puede pagar mucho más</div>
+  </div></div>
+  <div class="nota" data-a="embudo.1" data-fx="fade">Montos de ejemplo</div>
+</section>
+
+<!-- 5 · SEGUIMIENTO -->
+<section class="sc" data-k="seguimiento">
+  <div class="ctr" style="top:430px"><div class="Hd l" data-a="seguimiento.0" data-z="seguimiento.1" data-split data-wfx="blur" data-st=".08">¿Y si no compra todo?</div></div>
+  <div class="abs" style="left:150px;top:150px"><div class="wg" style="width:960px" data-a="seguimiento.1" data-z="seguimiento.3" data-fx="pop2|shrink" data-cue="pop:.5">
+    <div class="lb">✉️ Correo · 3 nuevos</div>
+    <div style="margin-top:16px">
+      <div class="ml" data-a="seguimiento.1+.3" data-fx="left"><div class="ic"></div><div><b>Tu curso de DJ te espera</b><span>Tienes 2 extras con precio de alumno</span></div></div>
+      <div class="ml" data-a="seguimiento.1+.5" data-fx="left"><div class="ic"></div><div><b>Último día del Súper Pack</b><span>Todo el material, a mitad de precio</span></div></div>
+      <div class="ml" data-a="seguimiento.1+.7" data-fx="left" style="border:none"><div class="ic"></div><div><b>¿Ya viste tu primera clase?</b><span>Te dejamos una guía de regalo</span></div></div>
+    </div>
+  </div></div>
+  <div class="abs" style="left:1170px;top:150px"><div class="wg" style="width:600px;height:780px;padding:0;display:flex;justify-content:center;align-items:flex-start" data-a="seguimiento.2" data-z="seguimiento.3" data-fx="pop2|shrink" data-cue="pop:.5">
+    <img src="cap/plat1.jpg" style="width:360px;margin-top:40px;border-radius:30px">
+    <div class="abs" style="left:24px;top:24px;padding:12px 22px;border-radius:999px;background:rgba(0,0,0,.6);font:600 26px Outfit">🎓 Su plataforma de alumno</div>
+  </div></div>
+  <div class="ctr" style="top:330px;flex-direction:column;gap:10px">
+    <div class="Hd" data-a="seguimiento.3" data-fx="blur">Cada compra extra</div>
+    <div class="Hd l" style="color:#FFD36B" data-a="seguimiento.4" data-fx="pop2">te paga a ti</div>
+  </div>
+  <div class="bnw"><div class="bn" data-a="seguimiento.4+.15" data-fx="down" data-cue="venta:.6">{venta:10:ahora}</div></div>
+</section>
+
+<!-- 6 · AFILIARME -->
+<section class="sc" data-k="afiliarme">
+  <div class="abs" style="left:170px;top:330px;width:700px">
+    <div class="Hd" style="text-align:left" data-a="afiliarme.0" data-split data-wfx="blur" data-st=".08">Afíliate a todo</div>
+    <div class="sub" style="text-align:left;margin-top:20px" data-a="afiliarme.2" data-fx="up">Es un solo toque.</div>
+  </div>
+  <div class="abs" style="left:980px;top:150px"><div class="wg" style="width:760px;padding:20px 44px" data-a="afiliarme.1" data-fx="pop2" data-cue="pop:.5">
+    <script>['Curso', 'Extra 1', 'Extra 2', 'Súper Pack', 'Descuento'].forEach((n, i) => document.write(`<div class="tog">${n}<div class="sw" data-sw="${i}"><i></i></div></div>`));</script>
+  </div></div>
+</section>
+
+<!-- 7 · MATERIAL -->
+<section class="sc" data-k="material">
+  <div class="ctr" style="top:100px"><div class="Hd" data-a="material.0" data-fx="blur" data-cue="pop:.5">Te damos todo</div></div>
+  <div class="ctr" style="top:300px;gap:30px">
+    <div class="ph" data-a="material.1" data-fx="pop2" data-cue="pop:.5"><img src="cap/ad1.jpg"><p>Anuncios probados</p></div>
+    <div class="ph" data-a="material.2" data-fx="pop2" data-cue="pop:.5"><img src="cap/textos.jpg"><p>Textos listos</p></div>
+    <div class="ph" data-a="material.3" data-fx="pop2" data-cue="pop:.5"><img src="cap/ad3.jpg"><p>Imágenes</p></div>
+    <div class="ph" data-a="material.4" data-fx="pop2" data-cue="pop:.5"><img src="cap/ad0.jpg"><p>▶ Videos</p></div>
+    <div class="ph" data-a="material.5" data-fx="pop2" data-cue="pop:.5"><img src="cap/pg1.jpg"><p>Páginas</p></div>
+  </div>
+  <div class="ctr" style="top:700px"><div class="sub" data-a="material.1" data-fx="up">Todo probado, listo para usar</div></div>
+</section>
+
+<!-- 8 · SOPORTE -->
+<section class="sc" data-k="soporte">
+  <div class="abs" style="left:170px;top:360px;width:700px">
+    <div class="Hd" style="text-align:left" data-a="soporte.0" data-split data-wfx="blur" data-st=".08">Nunca estás solo</div>
+    <div class="sub" style="text-align:left;margin-top:20px" data-a="soporte.1" data-fx="up">Telegram, todos los días</div>
+  </div>
+  <div class="abs" style="left:960px;top:170px"><div class="wg" style="width:800px;display:flex;flex-direction:column;gap:22px" data-a="soporte.0+.2" data-fx="pop2">
+    <div class="lb">💬 Afiliados Master Educativo</div>
+    <div class="bub yo" data-a="soporte.0+.5" data-fx="pop2" data-cue="pop:.6">¿Cómo saco mi link?</div>
+    <div class="bub el" data-a="soporte.1+.3" data-fx="pop2" data-cue="pop:.6"><small>Equipo</small>Te lo explico en 2 minutos 👇</div>
+    <div class="bub el" data-a="soporte.2+.3" data-fx="pop2" data-cue="pop:.6"><small style="color:#FFD36B">Asistente</small>Para DJ usa los anuncios 1 y 3.</div>
+  </div></div>
+</section>
+
+<!-- 9 · RANKING -->
+<section class="sc" data-k="ranking">
+  <div class="abs" style="left:170px;top:150px"><div class="wg" style="width:900px" data-a="ranking.0" data-fx="pop2" data-cue="pop:.5">
+    <div class="lb">🏆 Los que más venden</div>
+    <script>[[1, 520], [2, 420], [3, 340], [4, 250]].forEach(([n, w], i) => document.write(`<div class="lr"><i>${n}</i><div class="bar" style="width:${w}px" data-a="ranking.0+${.2 + i * .1}" data-fx="wipe"></div></div>`));</script>
+  </div></div>
+  <div class="abs" style="left:1130px;top:150px"><div class="wg" style="width:620px;height:560px;text-align:center;background:linear-gradient(150deg,rgba(255,211,107,.4),rgba(255,138,76,.25))" data-a="ranking.1" data-fx="pop2" data-cue="pop">
+    <div style="font-size:200px;line-height:1.2" data-a="ranking.1+.1" data-fx="pop2" data-loop="float:10:1.6">🎁</div>
+    <div class="sub" style="color:#fff">muy pronto</div>
+    <div class="Hd" data-a="ranking.2" data-fx="pop2" data-cue="golpe:.4">Premios</div>
+  </div></div>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="sc" data-k="cierre">
+  <div class="ctr" style="top:380px"><div class="Hd l" data-a="cierre.0" data-z="cierre.1" data-split data-wfx="blur" data-st=".07">Lo tenemos todo.</div></div>
+  <div class="abs" style="left:170px;top:240px;display:flex;flex-direction:column;gap:30px">
+    <div class="Hd l" style="text-align:left" data-a="cierre.1" data-z="cierre.z+.3" data-fx="left">Elige tu curso.</div>
+    <div class="Hd l" style="text-align:left" data-a="cierre.2" data-z="cierre.z+.3" data-fx="left">Comparte tu link.</div>
+    <div class="Hd l" style="text-align:left;color:#FFD36B" data-a="cierre.3" data-z="cierre.z+.3" data-fx="left">Escucha ese sonido.</div>
+  </div>
+  <div class="bnw"><div class="bn" data-a="cierre.z" data-fx="down" data-cue="venta:.9">{venta:0:ahora}</div></div>
+  <div class="bnw"><div class="bn" data-a="cierre.z+.35" data-fx="down" data-cue="venta:.55">{venta:2:ahora}</div></div>
+  <div class="bnw"><div class="bn" data-a="cierre.z+.65" data-fx="down" data-cue="venta:.4">{venta:6:ahora}</div></div>
+  <div class="ctr" style="top:560px;flex-direction:column;gap:24px">
+    <div class="endlogo" data-a="cierre.z+.4" data-fx="pop2"></div>
+    <div class="Hd s" data-a="cierre.z+.55" data-fx="up">Centro de afiliados</div>
+    <div class="sub" style="color:#FFD36B" data-a="cierre.z+.7" data-fx="up">mastereducativo.com/afiliados</div>
+  </div>
+</section>
+
+<script>
+const mix = (a, b, x) => a.map((v, i) => Math.round(v + (b[i] - v) * x));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const PAL = [['#050819', '#0C1336', '#1B1F55'], ['#0E1240', '#2A1D63', '#5B2A78'], ['#24145A', '#7A2F78', '#E0605A'], ['#3A1A5E', '#C24B6A', '#FFA25C']].map((p) => p.map(hex));
+window.HOOK = (t) => {
+  const fo = P(t, S.empresa.ini, .8) * (1 - P(t, S.cierre.p[1], .5));
+  document.getElementById('flow').style.opacity = fo;
+  document.querySelectorAll('#flow .fl').forEach((e, i) => { const y = ((i * 263 + 1600 - t * 90) % 1700) - 200; e.style.transform = `translateY(${y / .75}px)`; });
+  // amanecer: el cielo se aclara a lo largo del video
+  const u = cl(t / TOTAL) * (PAL.length - 1), i = Math.min(PAL.length - 2, Math.floor(u)), f = eio(u - i);
+  const c = PAL[i].map((x, j) => mix(x, PAL[i + 1][j], f));
+  document.getElementById('sky').style.background = `linear-gradient(180deg,rgb(${c[0]}) 0%,rgb(${c[1]}) 55%,rgb(${c[2]}) 100%)`;
+  document.getElementById('sun').style.top = (1300 - 520 * cl(t / TOTAL)) + 'px';
+  // cámara: de muy cerca del teléfono hacia afuera; luego el teléfono se va a la izquierda
+  const h = S.historia, zo = eio(P(t, 0, h.p[1] - 0.2)), sl = eio(P(t, h.p[5] - .1, .9));
+  document.getElementById('cam').style.transform = `translateX(${-470 * sl}px) scale(${(1.55 - 0.4 * zo) * (1 - 0.2 * sl)})` + (t > h.p[1] && t < h.p[1] + .6 ? ` translateX(${Math.sin(t * 90) * 5}px)` : '');
+  // notificaciones del teléfono: cada nueva empuja a las anteriores hacia abajo
+  const ps = [...document.querySelectorAll('.ps')], ats = ps.map((e) => +e.dataset.a0);
+  ps.forEach((e, k) => { let off = 0; ats.forEach((a, j) => { if (j > k) off += 128 * eo5(P(t, a, .4)); }); e.parentElement === document.getElementById('pst') && (e.style.top = off + 'px'); });
+  // avisos grandes arriba: se apilan igual
+  const bns = [...document.querySelectorAll('.bnw')];
+  bns.forEach((w) => { const sc = w.closest('.sc'), mine = +w.firstElementChild.dataset.a0; let off = 0;
+    sc.querySelectorAll('.bnw > .bn').forEach((o) => { const a = +o.dataset.a0; if (a > mine) off += 150 * eo5(P(t, a, .4)); }); w.style.transform = `translateY(${off}px)`; w.style.position = 'absolute'; w.style.inset = '0'; w.style.pointerEvents = 'none'; });
+  // abanico de portadas
+  document.querySelectorAll('[data-fan]').forEach((e) => { const i = +e.dataset.fan, p = eo5(P(t, S.empresa.p[0] + .3 + i * .05, .8)), r = (i - 3) * 11 * p;
+    e.style.transform = `translate(${(i - 3) * 60 * p}px,${-20 * p}px) rotate(${r}deg)`; e.style.opacity = p > 0 ? 1 : 0; });
+  const pg = document.getElementById('v3pg'); if (pg) pg.style.transform = `translateY(${-eio(P(t, S.empresa.p[1] + .3, 3.2)) * 1100}px)`;
+  const r = document.getElementById('ring70'); if (r) r.setAttribute('stroke-dashoffset', (741 * (1 - .7 * eo(P(t, S.precio.p[3] + .1, .9)))).toFixed(1));
+  // interruptores que se encienden uno por uno
+  document.querySelectorAll('[data-sw]').forEach((e) => { const i = +e.dataset.sw, p = eo5(P(t, S.afiliarme.p[2] + .1 + i * .13, .25));
+    e.style.background = p > .5 ? '#34C759' : 'rgba(255,255,255,.22)'; e.firstElementChild.style.transform = `translateX(${48 * p}px)`; });
+};
+window.ANTES = () => {
+  // guarda el momento de entrada para apilar avisos
+  setTimeout(() => {}, 0);
+};
+</script>
+<script>
+// registra el momento de aparición y los toques de los interruptores
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.ps,.bn').forEach((e) => { e.dataset.a0 = tm(e.getAttribute('data-a') || '@0', 0); });
+  for (let i = 0; i < 5; i++) cue(S.afiliarme.p[2] + .1 + i * .13, 'tick', .8);
+});
+</script>
+</body></html>

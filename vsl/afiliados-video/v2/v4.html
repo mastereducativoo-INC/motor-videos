@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>V4 · Panel en vivo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--cy:#3BE8FF;--gr:#3DFF9A;--am:#FFB547;--tx:#E6F6FF;--mu:#6E8AA6;--pn:rgba(10,24,44,.82);--ln:rgba(59,232,255,.28)}
+body{background:#040912;color:var(--tx);font-family:Space}
+#grid{position:absolute;inset:0;background:linear-gradient(rgba(59,232,255,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(59,232,255,.05) 1px,transparent 1px) 0 0/60px 60px,radial-gradient(70% 60% at 50% 45%,#0B1E36,#040912 70%)}
+#scan{position:absolute;left:0;right:0;height:180px;background:linear-gradient(180deg,transparent,rgba(59,232,255,.06),transparent)}
+#globe{position:absolute;left:0;top:0}
+.top{position:absolute;left:40px;right:40px;top:26px;height:50px;display:flex;align-items:center;gap:26px;font:700 24px Rajdhani;letter-spacing:.12em;color:var(--mu);z-index:20}
+.top b{color:var(--tx)}
+.live{display:flex;align-items:center;gap:10px;color:#FF5B5B}
+.live i{width:14px;height:14px;border-radius:50%;background:#FF5B5B;box-shadow:0 0 14px #FF5B5B}
+.top .r{margin-left:auto;display:flex;gap:30px}
+.tick{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid var(--ln);background:rgba(4,9,18,.9);overflow:hidden;z-index:20}
+.tick div{position:absolute;top:0;height:64px;display:flex;align-items:center;gap:60px;white-space:nowrap;font:600 24px Space;color:var(--mu)}
+.tick span b{color:var(--gr)}
+.tick span em{font-style:normal;color:var(--cy)}
+.cnr{position:absolute;width:44px;height:44px;border-color:var(--cy);border-style:solid;opacity:.7;z-index:20}
+.sc{overflow:visible}
+.pn{position:absolute;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:28px 32px;box-shadow:0 0 60px -20px rgba(59,232,255,.35)}
+.pn::before,.pn::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--cy)}
+.pn::before{left:-2px;top:-2px;border-right:none;border-bottom:none;border-top-left-radius:16px}
+.pn::after{right:-2px;bottom:-2px;border-left:none;border-top:none;border-bottom-right-radius:16px}
+.lbl{font:700 24px Rajdhani;letter-spacing:.14em;color:var(--cy);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.lbl i{width:10px;height:10px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.num{font:700 170px/1 Rajdhani;letter-spacing:-.01em}
+.num.g{color:var(--gr);text-shadow:0 0 40px rgba(61,255,154,.45)}
+.num.c{color:var(--cy);text-shadow:0 0 40px rgba(59,232,255,.45)}
+.Hx{font:700 86px/1.05 Space;letter-spacing:-.03em}
+.Hx.l{font-size:120px}.Hx.s{font-size:62px}
+.sm{font:500 30px Space;color:var(--mu)}
+.ctr{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
+.mx{display:grid;grid-template-columns:repeat(10,96px);gap:10px}
+.mx img{width:96px;height:96px;border-radius:10px;display:block}
+.gauge{position:relative;width:520px;height:300px}
+.needle{position:absolute;left:256px;top:40px;width:8px;height:230px;border-radius:4px;background:var(--am);transform-origin:50% 100%;box-shadow:0 0 20px var(--am)}
+.nd{width:300px;text-align:center}
+.nd .bx{height:210px;border-radius:22px;border:2px solid var(--ln);background:rgba(59,232,255,.06);display:grid;place-items:center;margin-bottom:16px}
+.nd .bx img{width:150px;height:150px;border-radius:16px}
+.nd .bx svg{width:110px;height:110px;color:var(--cy)}
+.nd b{display:block;font:700 34px Space}.nd span{font:500 24px Space;color:var(--mu)}
+.nd .v{font:700 54px Rajdhani;color:var(--gr);margin-top:10px}
+.wire{position:absolute;height:3px;background:linear-gradient(90deg,var(--cy),rgba(59,232,255,.2))}
+.pk{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gr);box-shadow:0 0 18px var(--gr);margin:-9px 0 0 -9px}
+.row{display:flex;align-items:center;gap:22px;padding:16px 0;border-bottom:1px solid rgba(59,232,255,.12);font:600 32px Space}
+.row:last-child{border:none}
+.row .ic{width:60px;height:60px;border-radius:14px;background:url(cap/logo.png) center/cover;flex:none}
+.row em{margin-left:auto;font:700 26px Rajdhani;color:var(--gr);font-style:normal;letter-spacing:.08em}
+.term{font:500 34px/1.7 Space;color:var(--tx)}
+.term .ok{color:var(--gr)}
+.prog{height:22px;border-radius:11px;background:rgba(59,232,255,.12);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));transform-origin:0 50%}
+.th{position:relative;width:290px;height:290px;border-radius:16px;overflow:hidden;border:1px solid var(--ln)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.th p{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(180deg,transparent,rgba(4,9,18,.95));font:700 22px Rajdhani;letter-spacing:.1em;text-transform:uppercase}
+.th .bd{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:8px;background:var(--gr);color:#03150B;font:700 18px Rajdhani;letter-spacing:.08em}
+.msg{max-width:700px;padding:20px 26px;border-radius:22px;font:500 32px/1.3 Space}
+.msg small{display:block;font:700 22px Rajdhani;letter-spacing:.12em;color:var(--cy);margin-bottom:4px;text-transform:uppercase}
+.msg.yo{align-self:flex-end;background:rgba(59,232,255,.18);border:1px solid var(--ln)}
+.msg.el{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.lb{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid rgba(59,232,255,.12);font:600 34px Space}
+.lb i{font:700 40px Rajdhani;color:var(--cy);font-style:normal;width:60px}
+.lb .bar{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--cy),var(--gr));transform-origin:0 50%}
+.lb em{margin-left:auto;font:700 30px Rajdhani;color:var(--gr);font-style:normal}
+.endlogo{width:200px;height:200px;border-radius:44px;background:url(cap/logo.png) center/cover;box-shadow:0 0 0 2px var(--cy),0 0 80px -10px var(--cy)}
+.big .nt{zoom:1.25}
+</style>
+<script>window.OPEN='gancho';window.MUSICA={f:'deep-techno',off:8,at:2.7,vol:.45};
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';</script>
+<script src="base.js"></script>
+</head><body>
+<div id="grid"></div><div id="scan"></div>
+<canvas id="globe" width="1920" height="1080"></canvas>
+
+<!-- 1 · GANCHO -->
+<section class="sc" data-k="gancho" data-a="@0">
+  <div class="abs big" style="left:1150px;top:250px" data-a="@0.3" data-z="gancho.2" data-fx="left|fade" data-cue="venta">{venta:0:ahora:osc}</div>
+  <div class="abs" style="left:1150px;top:470px;width:700px">
+    <div class="Hx" data-a="gancho.0" data-z="gancho.1" data-split data-wfx="blur" data-st=".07">¿Escuchas ese sonido?</div>
+    <div class="Hx l" style="color:var(--gr)" data-a="gancho.1" data-z="gancho.2" data-fx="zoom" data-cue="golpe:.5">Es una venta.</div>
+  </div>
+  <div class="pn" style="left:1150px;top:160px;width:660px" data-a="gancho.2" data-fx="left">
+    <div class="lbl"><i></i>Ejemplo · ventas en un día</div>
+    <div class="num g" data-count="0>48" data-ca="gancho.2+.1" data-cd="3.2">48</div>
+    <svg width="596" height="170" viewBox="0 0 596 170"><path id="spark" d="M0 160 L60 150 L120 152 L180 128 L240 132 L300 100 L360 104 L420 70 L480 76 L540 30 L596 12" fill="none" stroke="var(--gr)" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  </div>
+  <div class="abs" style="left:1150px;top:620px;width:700px"><div class="Hx s" data-a="gancho.2" data-fx="up">y con Master Educativo,</div><div class="Hx" style="color:var(--cy)" data-a="gancho.3" data-split data-wfx="up" data-st=".08">todos los días.</div></div>
+</section>
+
+<!-- 2 · EMPRESA -->
+<section class="sc" data-k="empresa">
+  <div class="pn" style="left:120px;top:140px;width:1150px" data-a="empresa.0" data-fx="up2">
+    <div class="lbl"><i></i>Catálogo activo</div>
+    <div style="display:flex;align-items:flex-end;gap:30px;margin:6px 0 20px"><div class="num c" data-count="0>200" data-fmt="{}+" data-ca="empresa.0+.1" data-cd="1.4">200+</div><div class="Hx s" style="padding-bottom:22px">cursos reales</div></div>
+    <div class="mx"><script>for (let i = 0; i < 30; i++) document.write(`<img src="{cov:${(i * 7) % 31}}" data-a="empresa.0+${.1 + (i % 10) * .03 + Math.floor(i / 10) * .08}" data-fx="pop">`);</script></div>
+  </div>
+  <div class="pn" style="left:1320px;top:140px;width:480px;height:560px;padding:0;overflow:hidden" data-a="empresa.1" data-fx="up2" data-cue="whoosh:.4">
+    <img id="v4pg" src="cap/venta_alto.jpg" style="width:100%;display:block">
+    <div class="abs" style="left:0;right:0;top:0;padding:18px 24px;background:linear-gradient(180deg,rgba(4,9,18,.95),transparent)"><div class="lbl"><i></i>Páginas que venden</div></div>
+  </div>
+  <div class="pn" style="left:1320px;top:740px;width:480px" data-a="empresa.2" data-fx="up2" data-cue="pop:.4">
+    <div class="lbl"><i></i>Equipo en línea</div>
+    <div class="Hx s" style="margin-top:8px">trabajando para que tú vendas</div>
+  </div>
+</section>
+
+<!-- 3 · PRECIO -->
+<section class="sc" data-k="precio">
+  <div class="ctr" style="top:120px"><div class="Hx" data-a="precio.0" data-fx="blur">Tú eliges el precio</div></div>
+  <div class="pn" style="left:180px;top:300px;width:420px;text-align:center" data-a="precio.1" data-fx="up2" data-cue="pop:.6"><div class="lbl" style="justify-content:center">Opción A</div><div class="num">$10</div></div>
+  <div class="pn" style="left:640px;top:300px;width:420px;text-align:center" data-a="precio.2+.1" data-fx="up2" data-cue="pop:.6"><div class="lbl" style="justify-content:center">Opción B</div><div class="num c">$24</div></div>
+  <div class="pn" style="left:1120px;top:250px;width:620px;text-align:center" data-a="precio.3" data-fx="up2" data-cue="golpe:.5 monedas@.4:.5">
+    <div class="lbl" style="justify-content:center">Tu comisión</div>
+    <div class="gauge"><svg width="520" height="300" viewBox="0 0 520 300"><path d="M40 270 A220 220 0 0 1 480 270" fill="none" stroke="rgba(59,232,255,.15)" stroke-width="34" stroke-linecap="round"/><path id="garc" d="M40 270 A220 220 0 0 1 480 270" fill="none" stroke="var(--gr)" stroke-width="34" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="needle" id="ndl"></div></div>
+    <div class="num g" style="font-size:150px;margin-top:-10px" data-count="0>70" data-fmt="{}%" data-ca="precio.3+.1" data-cd="1">70%</div>
+  </div>
+</section>
+
+<!-- 4 · EMBUDO -->
+<section class="sc" data-k="embudo">
+  <div class="ctr" style="top:440px"><div class="Hx l" data-a="embudo.0" data-z="embudo.1" data-split data-wfx="blur" data-st=".07" data-cue="riser@-.1:.6">Pero aquí viene lo mejor</div></div>
+  <div class="abs" style="left:0;top:0;width:1920px;height:1080px" data-a="embudo.1" data-z="embudo.4" data-fx="none|fade">
+    <div class="lbl abs" style="left:160px;top:150px" data-a="embudo.1" data-fx="fade"><i></i>Recorrido de una compra</div>
+    <div class="wire" style="left:470px;top:330px;width:250px" data-a="embudo.2-.2" data-fx="wipe"></div>
+    <div class="wire" style="left:1020px;top:330px;width:250px" data-a="embudo.3-.2" data-fx="wipe"></div>
+    <div class="abs nd" style="left:160px;top:220px" data-a="embudo.1" data-fx="up2" data-cue="pop:.5"><div class="bx"><img src="{cov:0}"></div><b>Curso</b><span>lo vendes tú</span><div class="v" data-a="embudo.1+.7" data-fx="pop" data-cue="venta:.55">+US$ 14.78</div></div>
+    <div class="abs nd" style="left:720px;top:220px" data-a="embudo.2+.1" data-fx="up2" data-cue="pop:.5"><div class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg></div><b>Extras</b><span>antes de pagar</span><div class="v" data-a="embudo.2+1" data-fx="pop" data-cue="venta:.5">+US$ 3.15</div></div>
+    <div class="abs nd" style="left:1270px;top:220px" data-a="embudo.3+.1" data-fx="up2" data-cue="pop:.5"><div class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></div><b>Súper Pack</b><span>después</span><div class="v" data-a="embudo.3+.4" data-fx="pop" data-cue="venta:.55">+US$ 9.40</div></div>
+    <div class="pk" id="pk1"></div><div class="pk" id="pk2"></div>
+  </div>
+  <div class="pn" style="left:460px;top:250px;width:1000px;text-align:center" data-a="embudo.4" data-fx="up2" data-cue="golpe:.5">
+    <div class="lbl" style="justify-content:center"><i></i>Una sola venta</div>
+    <div class="num g" style="font-size:210px" data-count="14.78>27.33" data-dec="2" data-fmt="US$ {}" data-ca="embudo.5" data-cd="1.2" data-cue="monedas:.6">US$ 27.33</div>
+    <div class="prog" style="margin:10px 40px 20px"><i data-a="embudo.5" data-fx="wipe" data-dur="1.2"></i></div>
+    <div class="sm" data-a="embudo.5+.2" data-fx="up">te puede pagar mucho más</div>
+  </div>
+</section>
+
+<!-- 5 · SEGUIMIENTO -->
+<section class="sc" data-k="seguimiento">
+  <div class="ctr" style="top:440px"><div class="Hx l" data-a="seguimiento.0" data-z="seguimiento.1" data-split data-wfx="blur" data-st=".07">¿Y si no compra todo?</div></div>
+  <div class="pn" style="left:140px;top:150px;width:920px" data-a="seguimiento.1" data-z="seguimiento.3" data-fx="up2|fade" data-cue="whoosh:.4">
+    <div class="lbl"><i></i>Correos automáticos</div>
+    <div class="row" data-a="seguimiento.1+.2" data-fx="left"><div class="ic"></div>Tu curso de DJ te espera<em>DÍA 1</em></div>
+    <div class="row" data-a="seguimiento.1+.4" data-fx="left"><div class="ic"></div>Último día del Súper Pack<em>DÍA 3</em></div>
+    <div class="row" data-a="seguimiento.1+.6" data-fx="left"><div class="ic"></div>Una guía de regalo para ti<em>DÍA 7</em></div>
+  </div>
+  <div class="pn" style="left:1120px;top:150px;width:660px;height:760px;padding:0;overflow:hidden;display:flex;justify-content:center" data-a="seguimiento.2" data-z="seguimiento.3" data-fx="up2|fade" data-cue="pop:.4">
+    <img src="cap/plat1.jpg" style="width:340px;margin-top:90px;border-radius:26px">
+    <div class="abs lbl" style="left:28px;top:24px"><i></i>Plataforma del alumno</div>
+  </div>
+  <div class="ctr" style="top:300px;flex-direction:column;gap:6px">
+    <div class="Hx" data-a="seguimiento.3" data-fx="blur">Cada compra extra</div>
+    <div class="Hx l" style="color:var(--gr)" data-a="seguimiento.4" data-fx="zoom">te paga a ti</div>
+  </div>
+  <div class="ctr big" style="top:660px"><div data-a="seguimiento.4+.15" data-fx="up2" data-cue="venta:.6">{venta:10:ahora:osc}</div></div>
+</section>
+
+<!-- 6 · AFILIARME -->
+<section class="sc" data-k="afiliarme">
+  <div class="pn" style="left:320px;top:170px;width:1280px" data-a="afiliarme.0" data-fx="up2">
+    <div class="lbl"><i></i>Afiliación · un solo toque</div>
+    <div class="term" style="margin-top:14px">
+      <script>['Curso', 'Extra 1', 'Extra 2', 'Súper Pack', 'Descuento'].forEach((n, i) => document.write(`<div data-a="afiliarme.1+${i * .3}" data-fx="wipe" data-dur=".25">› afiliar ${n.toLowerCase()} <span class="ok" data-a="afiliarme.2+${.4 + i * .12}" data-fx="pop" data-cue="tick:.7">✓ listo</span></div>`));</script>
+    </div>
+    <div class="prog" style="margin-top:22px"><i data-a="afiliarme.2+.3" data-fx="wipe" data-dur=".8"></i></div>
+  </div>
+  <div class="ctr" style="top:830px"><div class="Hx s" style="color:var(--cy)" data-a="afiliarme.2" data-fx="up">Afíliate a los 5. Es un solo toque.</div></div>
+</section>
+
+<!-- 7 · MATERIAL -->
+<section class="sc" data-k="material">
+  <div class="ctr" style="top:130px"><div class="Hx" data-a="material.0" data-fx="blur" data-cue="golpe:.4">Te damos todo</div></div>
+  <div class="ctr" style="top:330px;gap:24px">
+    <div class="th" data-a="material.1" data-fx="up2" data-cue="pop:.5"><img src="cap/ad1.jpg"><div class="bd">PROBADO</div><p>Anuncios</p></div>
+    <div class="th" data-a="material.2" data-fx="up2" data-cue="pop:.5"><img src="cap/textos.jpg"><div class="bd">30</div><p>Textos</p></div>
+    <div class="th" data-a="material.3" data-fx="up2" data-cue="pop:.5"><img src="cap/ad3.jpg"><div class="bd">LISTAS</div><p>Imágenes</p></div>
+    <div class="th" data-a="material.4" data-fx="up2" data-cue="pop:.5"><img src="cap/ad0.jpg"><div class="bd">▶</div><p>Videos</p></div>
+    <div class="th" data-a="material.5" data-fx="up2" data-cue="pop:.5"><img src="cap/pg1.jpg"><div class="bd">PRO</div><p>Páginas</p></div>
+  </div>
+  <div class="ctr" style="top:680px"><div class="sm" data-a="material.1" data-fx="up">Cientos de anuncios ya probados con dinero real</div></div>
+</section>
+
+<!-- 8 · SOPORTE -->
+<section class="sc" data-k="soporte">
+  <div class="abs" style="left:150px;top:330px;width:700px">
+    <div class="Hx" data-a="soporte.0" data-split data-wfx="blur" data-st=".07">Nunca estás solo</div>
+    <div class="sm" style="margin-top:20px" data-a="soporte.1" data-fx="up">Soporte en Telegram, todos los días</div>
+  </div>
+  <div class="pn" style="left:960px;top:170px;width:820px;display:flex;flex-direction:column;gap:20px" data-a="soporte.0+.2" data-fx="up2">
+    <div class="lbl"><i></i>Telegram · afiliados</div>
+    <div class="msg yo" data-a="soporte.0+.5" data-fx="pop" data-cue="pop:.6">¿Cómo saco mi link?</div>
+    <div class="msg el" data-a="soporte.1+.3" data-fx="pop" data-cue="pop:.6"><small>Equipo</small>Te lo explico en 2 minutos 👇</div>
+    <div class="msg el" data-a="soporte.2+.3" data-fx="pop" data-cue="pop:.6"><small style="color:var(--am)">Asistente</small>Para DJ usa los anuncios 1 y 3.</div>
+  </div>
+</section>
+
+<!-- 9 · RANKING -->
+<section class="sc" data-k="ranking">
+  <div class="pn" style="left:150px;top:150px;width:1000px" data-a="ranking.0" data-fx="up2" data-cue="pop:.4">
+    <div class="lbl"><i></i>Ranking de afiliados</div>
+    <script>[[1, 560], [2, 450], [3, 380], [4, 300], [5, 230]].forEach(([n, w], i) => document.write(`<div class="lb" data-a="ranking.0+${.1 + i * .07}" data-fx="left"><i>${n}</i><div class="bar" style="width:${w}px" data-a="ranking.0+${.25 + i * .07}" data-fx="wipe"></div></div>`));</script>
+  </div>
+  <div class="pn" style="left:1210px;top:240px;width:580px;text-align:center;border-color:var(--am)" data-a="ranking.1" data-fx="up2" data-cue="pop">
+    <div class="lbl" style="justify-content:center;color:var(--am)">Próximamente</div>
+    <div style="font-size:170px;line-height:1.3" data-loop="float:8:1.8" data-a="ranking.1+.1" data-fx="pop2">🏆</div>
+    <div class="Hx" style="color:var(--am)" data-a="ranking.2" data-fx="zoom" data-cue="golpe:.4">Premios</div>
+  </div>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="sc" data-k="cierre">
+  <div class="abs" style="left:1100px;top:300px;width:760px">
+    <div class="Hx" data-a="cierre.0" data-z="cierre.1" data-split data-wfx="blur" data-st=".06">Somos de las pocas empresas que lo tienen todo.</div>
+  </div>
+  <div class="abs" style="left:1100px;top:250px;display:flex;flex-direction:column;gap:26px">
+    <div class="Hx" data-a="cierre.1" data-z="cierre.z+.3" data-fx="left" data-cue="tick:.6"><span style="color:var(--cy);font-family:Rajdhani">01</span> Elige tu curso</div>
+    <div class="Hx" data-a="cierre.2" data-z="cierre.z+.3" data-fx="left" data-cue="tick:.6"><span style="color:var(--cy);font-family:Rajdhani">02</span> Comparte tu link</div>
+    <div class="Hx" style="color:var(--gr)" data-a="cierre.3" data-z="cierre.z+.3" data-fx="left" data-cue="tick:.6"><span style="color:var(--cy);font-family:Rajdhani">03</span> Escucha ese sonido</div>
+  </div>
+  <div class="abs" style="left:1130px;top:150px" data-a="cierre.z" data-fx="left" data-cue="venta:.9">{venta:0:ahora:osc}</div>
+  <div class="abs" style="left:1130px;top:300px" data-a="cierre.z+.3" data-fx="left" data-cue="venta:.55">{venta:2:ahora:osc}</div>
+  <div class="abs" style="left:1130px;top:450px" data-a="cierre.z+.6" data-fx="left" data-cue="venta:.4">{venta:6:ahora:osc}</div>
+  <div class="abs" style="left:1130px;top:640px;display:flex;align-items:center;gap:30px" data-a="cierre.z+.4" data-fx="up2">
+    <div class="endlogo"></div><div><div class="Hx s">Centro de afiliados</div><div class="sm" style="color:var(--cy)">mastereducativo.com/afiliados</div></div>
+  </div>
+</section>
+
+<div class="top"><span class="live"><i></i>EN VIVO</span><b>MASTER EDUCATIVO</b><span>CENTRO DE AFILIADOS</span><span class="r"><span id="tc">06:00:00</span><span>LATAM · ES</span></span></div>
+<div class="tick"><div id="tk"></div></div>
+<div class="cnr" style="left:20px;top:16px;border-width:3px 0 0 3px"></div><div class="cnr" style="right:20px;top:16px;border-width:3px 3px 0 0"></div>
+<div class="nota" style="bottom:80px">Montos de ejemplo</div>
+
+<script>
+// globo de puntos
+const PTS = []; { const N = 1500, g = Math.PI * (3 - Math.sqrt(5)); for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i; PTS.push([Math.cos(th) * r, y, Math.sin(th) * r]); } }
+const CIU = [['Ciudad de México', 19.4, -99.1], ['Bogotá', 4.7, -74.1], ['Lima', -12, -77], ['Santiago', -33.4, -70.6], ['Buenos Aires', -34.6, -58.4], ['Madrid', 40.4, -3.7], ['Miami', 25.8, -80.2], ['Quito', -0.2, -78.5], ['Guatemala', 14.6, -90.5], ['Caracas', 10.5, -66.9], ['Santo Domingo', 18.5, -69.9], ['La Paz', -16.5, -68.1], ['Monterrey', 25.7, -100.3], ['Medellín', 6.2, -75.6], ['Guadalajara', 20.7, -103.3], ['Asunción', -25.3, -57.6]];
+const PROD = ['Curso de DJ', 'Matemáticas', 'Piano', 'Diseño Gráfico', 'Canto', 'Mecánica', 'Programación', 'Yoga Facial', 'Fotografía', 'Guitarra', 'Coreano', 'Ajedrez'];
+const MONTO = ['14.78', '5.28', '3.15', '9.40', '14.78', '6.10', '4.90', '14.78'];
+let PINGS = [];
+window.addEventListener('DOMContentLoaded', () => {
+  // un punto en el mapa por cada sonido de venta, y más puntos sueltos para dar volumen
+  const vs = CUES.filter((c) => c.s === 'venta').map((c) => c.t);
+  for (let t = 2.6; t < TOTAL; t += 0.55 + ((t * 7.3) % 1) * 0.6) vs.push(t);
+  PINGS = vs.sort((a, b) => a - b).map((t, i) => ({t, c: CIU[(i * 7) % CIU.length]}));
+  // cinta inferior con ventas
+  let h = ''; for (let i = 0; i < 40; i++) { const c = CIU[(i * 5) % CIU.length]; h += `<span>● VENTA · <em>${PROD[i % PROD.length]}</em> · ${c[0]} · <b>+US$ ${MONTO[i % MONTO.length]}</b></span>`; }
+  document.getElementById('tk').innerHTML = h;
+});
+function globo(t) {
+  const G = document.getElementById('globe').getContext('2d');
+  // posición y tamaño del globo según la escena
+  const lay = {gancho: [560, 560, 380], empresa: [960, 1300, 520], precio: [960, 1250, 450], embudo: [960, 1350, 520], seguimiento: [960, 1350, 520], afiliarme: [960, 560, 300], material: [960, 1300, 520], soporte: [500, 900, 300], ranking: [1500, 900, 260], cierre: [560, 560, 400]};
+  let cur = ORDER[0]; ORDER.forEach((k) => { if (t >= S[k].ini) cur = k; });
+  const n = ORDER.indexOf(cur), prev = n ? ORDER[n - 1] : cur, p = eio(P(t, S[cur].ini, 0.8));
+  const [x0, y0, r0] = lay[prev], [x1, y1, r1] = lay[cur], cx = lerp(x0, x1, p), cy = lerp(y0, y1, p), R = lerp(r0, r1, p);
+  G.clearRect(0, 0, 1920, 1080);
+  const lon0 = (-80 + 14 * Math.sin(t * 0.12)) * Math.PI / 180, ca = Math.cos(lon0), sa = Math.sin(lon0), tilt = -0.25, ct = Math.cos(tilt), st = Math.sin(tilt);
+  const proj = (x, y, z) => { const x1 = x * ca - z * sa, z1 = x * sa + z * ca; const y2 = y * ct - z1 * st, z2 = y * st + z1 * ct; return [cx + x1 * R, cy - y2 * R, z2]; };
+  const halo = G.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.25); halo.addColorStop(0, 'rgba(59,232,255,.10)'); halo.addColorStop(1, 'rgba(59,232,255,0)');
+  G.fillStyle = halo; G.beginPath(); G.arc(cx, cy, R * 1.25, 0, 7); G.fill();
+  for (const [x, y, z] of PTS) { const [px, py, pz] = proj(x, y, z); if (pz < 0) continue; G.fillStyle = `rgba(59,232,255,${0.18 + 0.62 * pz})`; G.fillRect(px - 1.6, py - 1.6, 3.2, 3.2); }
+  G.strokeStyle = 'rgba(59,232,255,.35)'; G.lineWidth = 2; G.beginPath(); G.arc(cx, cy, R, 0, 7); G.stroke();
+  for (const pg of PINGS) {
+    const a = t - pg.t; if (a < 0 || a > 2.2) continue;
+    const la = pg.c[1] * Math.PI / 180, lo = pg.c[2] * Math.PI / 180, x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
+    const [px, py, pz] = proj(x, -y * -1, z); if (pz < 0) continue;
+    const k = a / 2.2;
+    G.strokeStyle = `rgba(61,255,154,${(1 - k) * 0.9})`; G.lineWidth = 3; G.beginPath(); G.arc(px, py, 8 + k * R * 0.22, 0, 7); G.stroke();
+    G.fillStyle = `rgba(61,255,154,${1 - k * 0.6})`; G.beginPath(); G.arc(px, py, 7, 0, 7); G.fill();
+    if (a < 1.4 && R > 350) { G.font = '600 22px Space'; G.fillStyle = `rgba(230,246,255,${1 - a / 1.4})`; G.fillText('+ venta · ' + pg.c[0], px + 16, py - 12); }
+  }
+}
+window.HOOK = (t) => {
+  globo(t);
+  document.getElementById('scan').style.top = ((t * 260) % 1400 - 200) + 'px';
+  const s = Math.floor(t), f = Math.floor((t % 1) * 30);
+  document.getElementById('tc').textContent = `06:00:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+  document.getElementById('tk').style.transform = `translateX(${-t * 130}px)`;
+  const sp = document.getElementById('spark'); if (sp) sp.style.strokeDashoffset = 1 - eo(P(t, S.gancho.p[2] + .1, 3.2));
+  const pa = eo(P(t, S.precio.p[3] + .1, 1)), ga = document.getElementById('garc'); if (ga) ga.style.strokeDashoffset = 1 - 0.7 * pa;
+  const nd = document.getElementById('ndl'); if (nd) nd.style.transform = `rotate(${-90 + 180 * 0.7 * pa + Math.sin(t * 9) * 2 * pa}deg)`;
+  // paquetes que viajan por los cables del embudo
+  [['pk1', 470, 720, S.embudo.p[2]], ['pk2', 1020, 1270, S.embudo.p[3]]].forEach(([id, a, b, t0]) => {
+    const e = document.getElementById(id); if (!e) return; const q = ((t - t0) / 0.9) % 1, on = t > t0 && t < S.embudo.p[4];
+    e.style.left = lerp(a, b, q < 0 ? 0 : q) + 'px'; e.style.top = '331px'; e.style.opacity = on ? 1 : 0;
+  });
+  const pg = document.getElementById('v4pg'); if (pg) pg.style.transform = `translateY(${-eio(P(t, S.empresa.p[1] + .3, 3.4)) * 1200}px)`;
+};
+</script>
+</body></html>
