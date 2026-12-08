@@ -138,7 +138,7 @@ def subir(salida, info):
     paso('Subiendo el video al panel')
     vid = api('nuevoVid', {})['vid']
     datos = open(salida, 'rb').read()
-    TAM = 20 * 1024 * 1024
+    TAM = 4 * 1024 * 1024  # 7 dic: partes de 4 MB (antes 20 MB): la primera vez que se ve, cada parte llega en un momento y el video no se congela
     partes = []
     for i in range(0, len(datos), TAM):
         trozo = datos[i:i + TAM]
