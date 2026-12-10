@@ -181,6 +181,9 @@ MKT_MUNDOS = {
     # 25 nov 2026 (Matemáticas): mundo hecho desde cero con el kit aprobado del nicho; música del kit de Matemáticas (Mixkit, gratuita)
     'matematicas': dict(nombres=['Pizarrón', 'Geometría', 'Calculadora', 'Cuaderno cuadriculado', 'Plano cartesiano'],
                         musica=['driving-ambition', 'just-keep-walking', 'new-bass-01', 'upbeat-jazz', 'epical-drums-02']),
+    # 9 dic 2026 (Ruso): mundo hecho desde cero (Rusia, cirílico, invierno); pistas que ningún otro producto usa (Mixkit, gratuita)
+    'ruso': dict(nombres=['Plaza Roja', 'Matrioska', 'Lección de cirílico', 'Tarjetas de vocabulario', 'Invierno ruso'],
+                 musica=['epical-drums-01', 'love-serenade', 'one-more-time', 'a-game', 'holiday-seasonal-3']),
 }
 
 

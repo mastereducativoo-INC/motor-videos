@@ -773,9 +773,132 @@ body.mu-matematicas .cita b{font-family:Outfit;letter-spacing:.04em}`,
   chip: {bg: '#16285a', ink: '#ffffff', font: 'Rubik', tt: 'none'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS};
+// ======================= RUSO · IDIOMA RUSO (9 dic 2026) =======================
+// Mundo hecho desde cero para el nicho de idioma ruso (regla V8: nada de DJ ni de otros nichos). Rusia, el cirílico y el invierno:
+// 1 Plaza Roja: noche nevada, siluetas de cúpulas de cebolla y aurora boreal (en DJ eran láseres). 2 Matrioska: taller de madera
+// con matrioskas; lo que gira es un plato pintado de Jojloma (en DJ era el disco). 3 Lección de cirílico: app de idiomas con
+// ventanas «LECCIÓN 1», «NIVEL · A1 → B1», «PALABRA 1» y la palabra «Привет» escrita a mano (en DJ era la onda de audio).
+// 4 Tarjetas de vocabulario: cada escena es otra tarjeta (blanco, azul y rojo). 5 Invierno ruso: abedules, nieve y luz dorada.
+// Letras con cirílico: Playfair, Unbounded, Rubik, Oswald, Montserrat y Manrope (Outfit, Fraunces y DMSans no lo tienen).
+ICO.cupula = (s, col, cruz) => svg(s * .5, s, `<path d="M50 6v14" stroke="${cruz}" stroke-width="4"/><path d="M43 12h14" stroke="${cruz}" stroke-width="4"/><path d="M50 22C30 40 18 56 18 74c0 14 14 22 32 22s32-8 32-22C82 56 70 40 50 22Z" fill="${col}"/><path d="M50 22C42 44 38 58 38 74s5 22 12 22M50 22c8 22 12 36 12 52s-5 22-12 22" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3"/><rect x="24" y="96" width="52" height="10" fill="${col}"/><rect x="28" y="106" width="44" height="94" fill="${col}" opacity=".85"/>${[120, 150, 176].map((y) => `<path d="M40 ${y + 16}v-8a10 10 0 0 1 20 0v8z" fill="rgba(0,0,0,.35)"/>`).join('')}`, '', '0 0 100 200');
+ICO.matrioska = (s, cuerpo, cara, adorno) => svg(s * .62, s, `<ellipse cx="62" cy="58" rx="40" ry="44" fill="${cuerpo}"/><path d="M22 90C10 120 8 150 14 178c4 16 22 22 48 22s44-6 48-22c6-28 4-58-8-88z" fill="${cuerpo}"/><ellipse cx="62" cy="62" rx="26" ry="27" fill="${cara}"/><path d="M36 50c6-16 46-16 52 0c-8-6-44-6-52 0z" fill="#3a2418"/><circle cx="52" cy="62" r="3.5" fill="#2a1a10"/><circle cx="72" cy="62" r="3.5" fill="#2a1a10"/><circle cx="46" cy="72" r="5" fill="#ff8fa3" opacity=".7"/><circle cx="78" cy="72" r="5" fill="#ff8fa3" opacity=".7"/><path d="M56 78q6 5 12 0" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><ellipse cx="62" cy="150" rx="34" ry="38" fill="${cara}"/><circle cx="62" cy="146" r="16" fill="${adorno}"/><circle cx="62" cy="146" r="7" fill="${cuerpo}"/>${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="${62 + Math.cos(a * Math.PI / 180) * 24}" cy="${146 + Math.sin(a * Math.PI / 180) * 24}" rx="7" ry="11" transform="rotate(${a + 90} ${62 + Math.cos(a * Math.PI / 180) * 24} ${146 + Math.sin(a * Math.PI / 180) * 24})" fill="${adorno}"/>`).join('')}`, '', '0 0 124 200');
+ICO.copo = (s, col) => svg(s, s, `<g stroke="${col}" stroke-width="5" stroke-linecap="round" fill="none">${[0, 60, 120].map((a) => `<g transform="rotate(${a} 50 50)"><path d="M50 6v88"/><path d="M50 20l-10-10M50 20l10-10M50 80l-10 10M50 80l10 10"/></g>`).join('')}</g>`, '', '0 0 100 100');
+ICO.abedul = (s, alto) => svg(s, alto, `<rect x="0" y="0" width="${s}" height="${alto}" rx="${s * .3}" fill="#eef1f3"/>${Array.from({length: Math.floor(alto / 60)}, (_, j) => `<rect x="${(j * 17) % (s * .6)}" y="${j * 60 + 20}" width="${s * .4 + (j % 3) * 6}" height="${5 + (j % 2) * 4}" rx="3" fill="#2a2d33"/>`).join('')}`, '', `0 0 ${s} ${alto}`);
+const CIRILICO = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+const RUSO = {
+  nombres: ['Plaza Roja', 'Matrioska', 'Lección de cirílico', 'Tarjetas de vocabulario', 'Invierno ruso'],
+  pal: [
+    P('#0b1026', '#f4f1ea', '#c4c8da', '#e8b84a', '#e0344b', '#5fb0ff', '#0b1026', 'rgba(255,255,255,.06)', 'rgba(232,184,74,.45)', 'rgba(0,0,0,.6)', 'Playfair', 800, 'Montserrat', 'Montserrat', 'none', '-.01em', '10px'),
+    P('#3a0b10', '#fff3e2', '#f0cfb5', '#f2c14e', '#5aa0ff', '#ff8a5b', '#3a0b10', 'rgba(255,243,226,.07)', 'rgba(242,193,78,.45)', 'rgba(0,0,0,.55)', 'Unbounded', 700, 'Manrope', 'Rubik', 'none', '-.03em', '999px'),
+    P('#f6f3ec', '#1b2340', '#4a5272', '#d7263d', '#1f4fb4', '#e8a317', '#ffffff', '#ffffff', 'rgba(31,79,180,.3)', 'rgba(20,30,70,.18)', 'Rubik', 800, 'Manrope', 'Rubik', 'none', '-.02em', '14px'),
+    P('#12245c', '#ffffff', '#cfd8f2', '#ffcf3f', '#e63946', '#ffffff', '#ffffff', '#0d1a44', '#ffcf3f', 'rgba(0,0,0,.45)', 'Oswald', 700, 'Montserrat', 'Montserrat', 'uppercase', '.01em', '4px'),
+    P('#0a1420', '#f2f6fb', '#b9c6d6', '#9fd3ff', '#e0344b', '#e8c36a', '#0a1420', 'rgba(255,255,255,.06)', 'rgba(159,211,255,.45)', 'rgba(0,0,0,.6)', 'Playfair', 700, 'Montserrat', 'Montserrat', 'none', '-.01em', '8px'),
+  ],
+  musica: ['epical-drums-01', 'love-serenade', 'one-more-time', 'a-game', 'holiday-seasonal-3'],
+  txt: {deck: (i) => 'LECCIÓN ' + (i + 1), bpm: 'NIVEL · A1 → B1', error: (j) => 'PALABRA ' + (j + 1), registro: 'MI VOCABULARIO', biblioteca: 'MIS LECCIONES', nuevas: 'LO QUE VAS A LOGRAR', desbloq: 'APRENDIDAS', cert: 'CERTIFICADO.PDF', modulo: 'NIVEL'},
+  // director 4: cada escena es otra tarjeta de vocabulario (blanco, azul y rojo, con amarillo de acento)
+  cartel: [['#fffaf0', '#12245c', '#e63946'], ['#e63946', '#fffaf0', '#ffcf3f'], ['#12245c', '#fffaf0', '#ffcf3f'], ['#ffcf3f', '#12245c', '#e63946']],
+  barras: ['#fffaf0', '#1f4fb4', '#e63946'],
+  css: `
+body.mu-ruso .trama{background-image:repeating-linear-gradient(180deg,transparent 0 62px,rgba(255,255,255,.08) 62px 64px),radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px);background-size:auto,38px 38px;opacity:.9}
+body.mu-ruso .franja{height:96px;background:linear-gradient(180deg,#fffaf0 0 32px,#1f4fb4 32px 64px,#e63946 64px);opacity:.95}
+body.mu-ruso .franja::after{content:"А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ы Э Ю Я";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:Rubik;font-weight:800;font-size:34px;letter-spacing:.35em;white-space:nowrap;color:rgba(18,36,92,.5);mix-blend-mode:multiply}
+body.mu-ruso .ui{background:#ffffff;border:2px solid rgba(31,79,180,.18);border-radius:18px;box-shadow:0 30px 60px rgba(20,30,70,.18)}
+body.mu-ruso .ui .bar{background:#1f4fb4;border-bottom:4px solid #e63946;color:#ffffff;font-family:Rubik;font-weight:700;letter-spacing:.08em}
+body.mu-ruso .ui .bar b{color:#ffcf3f}
+body.mu-ruso.d3 .fila{background:#f6f3ec;border:2px solid rgba(31,79,180,.16);color:#1b2340;font-family:Manrope}
+body.mu-ruso .disco{background:radial-gradient(circle,#1a1210 0 26%,transparent 26.4%),repeating-conic-gradient(from 0deg,#d7263d 0 9deg,#1a1210 9deg 18deg,#f2c14e 18deg 21deg,#1a1210 21deg 30deg),#1a1210;box-shadow:0 40px 120px rgba(0,0,0,.6),inset 0 0 0 14px #f2c14e,inset 0 0 0 20px #1a1210,inset 0 0 0 26px #d7263d}
+body.mu-ruso .disco::before{background:radial-gradient(circle,transparent 0 44%,rgba(242,193,78,.9) 44.4% 45.6%,transparent 46%),radial-gradient(circle,transparent 0 62%,rgba(242,193,78,.85) 62.4% 63.4%,transparent 63.8%)}
+body.mu-ruso .disco .lab{left:30%;top:30%;width:40%;height:40%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23d7263d'><ellipse cx='50' cy='28' rx='9' ry='16'/><ellipse cx='50' cy='72' rx='9' ry='16'/><ellipse cx='28' cy='50' rx='16' ry='9'/><ellipse cx='72' cy='50' rx='16' ry='9'/></g><circle cx='50' cy='50' r='11' fill='%23f2c14e'/><circle cx='50' cy='50' r='5' fill='%231a1210'/></svg>") center/70% no-repeat,#1a1210;color:transparent;font-size:0;box-shadow:inset 0 0 0 5px #f2c14e}
+body.mu-ruso .disco .lab::after{display:none}
+body.mu-ruso .fuga{background:radial-gradient(closest-side,rgba(232,195,106,.28),transparent 70%)}
+body.mu-ruso .velo{background:linear-gradient(90deg,rgba(10,20,32,.95) 0%,rgba(10,20,32,.85) 48%,rgba(10,20,32,.45) 100%)}
+body.mu-ruso .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(10,20,32,.72),rgba(10,20,32,.95))}
+body.mu-ruso .franjas{display:none}
+body.mu-ruso .cita b{font-family:Playfair;font-style:italic;letter-spacing:0}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal} = H, p = pal;
+    const nieve = (n, op) => Array.from({length: n}, (_, j) => capa(bg, ICO.copo(10 + (j % 4) * 6, rgba('#ffffff', op)), `left:${(j * 97) % 1900}px;top:${(j * 53) % 1080}px`));
+    const cae = (cs, t, vel) => cs.forEach((c, j) => { c.style.transform = `translate(${Math.sin(t * .5 + j) * 40}px,${((t * vel * (1 + (j % 3) * .3) + j * 70) % 1180) - 100 - (j * 53) % 1080}px) rotate(${t * 20 + j * 30}deg)`; });
+    if (DIR === 1) { // Plaza Roja de noche: cielo azul profundo, estrellas, siluetas de cúpulas de cebolla y nieve que cae
+      bg.style.background = `radial-gradient(1400px 600px at 50% 110%,${rgba(p.a, .22)},transparent 70%),linear-gradient(180deg,#05081a 0%,${p.bg} 55%,#1a1030 100%)`;
+      const est = Array.from({length: 40}, (_, j) => capa(bg, '', `left:${(j * 149) % 1900}px;top:${(j * 37) % 520}px;width:3px;height:3px;border-radius:50%;background:#fff`));
+      [[40, 430, '#e0344b'], [210, 330, '#1f4fb4'], [1560, 300, '#e8b84a'], [1720, 420, '#e0344b']].forEach(([x, s, c]) => capa(bg, ICO.cupula(s, c, '#e8b84a'), `left:${x}px;top:${1080 - s}px;opacity:.55;filter:drop-shadow(0 0 20px rgba(0,0,0,.6))`));
+      capa(bg, '', `left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,#3a1a22,#1a0a10);border-top:4px solid ${rgba(p.b, .6)}`);
+      const cs = nieve(26, .55);
+      AMB.push((t) => { est.forEach((e, j) => { e.style.opacity = String(.3 + .7 * Math.abs(Math.sin(t * .8 + j))); }); cae(cs, t, 60); });
+    } else if (DIR === 2) { // taller de matrioskas: madera cálida, repisas con matrioskas de tamaños distintos que se mecen
+      bg.style.background = `repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 160px,rgba(0,0,0,.18) 160px 164px),radial-gradient(1100px 700px at 50% 45%,${rgba(p.c, .18)},transparent 70%),linear-gradient(180deg,#4a140f,${p.bg} 60%,#1e0507)`;
+      const cols = [['#d7263d', '#ffe9d2', '#f2c14e'], ['#1f4fb4', '#ffe9d2', '#e63946'], ['#f2c14e', '#ffe9d2', '#d7263d'], ['#e85d2a', '#ffe9d2', '#1f4fb4']];
+      const repisa = (y) => capa(bg, '', `left:0;right:0;top:${y}px;height:18px;background:linear-gradient(#7a3b1c,#4a2010);box-shadow:0 8px 16px rgba(0,0,0,.4)`);
+      repisa(250); repisa(1000);
+      const ms = [];
+      [[30, 120], [150, 96], [250, 76], [1620, 76], [1700, 96], [1800, 120]].forEach(([x, s], j) => { ms.push(capa(bg, ICO.matrioska(s * 1.4, ...cols[j % 4]), `left:${x}px;top:${250 - s * 1.4}px;transform-origin:50% 100%;opacity:.85`)); });
+      [[60, 150], [1680, 150]].forEach(([x, s], j) => { ms.push(capa(bg, ICO.matrioska(s * 1.4, ...cols[(j + 2) % 4]), `left:${x}px;top:${1000 - s * 1.4}px;transform-origin:50% 100%;opacity:.8`)); });
+      AMB.push((t) => { ms.forEach((m, j) => { m.style.transform = `rotate(${Math.sin(t * 1.4 + j) * 4}deg)`; }); });
+    } else if (DIR === 3) { // lección de cirílico: papel claro de app, letras cirílicas grandes que flotan y la palabra escrita a mano
+      bg.style.background = `linear-gradient(${rgba(p.b, .06)} 2px,transparent 2px) 0 0/100% 64px,radial-gradient(1300px 800px at 50% 50%,#ffffff,${p.bg} 75%)`;
+      const ls = Array.from({length: 12}, (_, j) => capa(bg, `<div style="font-family:Rubik;font-weight:800;font-size:${90 + (j % 4) * 30}px;color:${rgba([p.a, p.b, p.c][j % 3], .14)}">${CIRILICO[(j * 7) % CIRILICO.length]}</div>`, `left:${j % 2 ? 1560 + (j * 37) % 280 : 20 + (j * 53) % 260}px;top:${(j * 173) % 960}px`));
+      capa(bg, `<div style="font-family:Playfair;font-style:italic;font-weight:700;font-size:64px;color:${rgba(p.b, .22)}">Привет · Спасибо · Россия</div>`, 'left:520px;top:960px');
+      AMB.push((t) => { ls.forEach((l, j) => { l.style.transform = `translateY(${Math.sin(t * .7 + j) * 18}px) rotate(${Math.sin(t * .4 + j) * 6}deg)`; }); });
+    } else if (DIR === 4) { // tarjeta de vocabulario (se ve detrás de las tarjetas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // invierno ruso: bosque de abedules, nieve que cae, luz dorada de farol que recorre
+      bg.style.background = `radial-gradient(1400px 900px at 50% 0%,#16263a,${p.bg} 70%)`;
+      [[30, 34, 1080], [130, 22, 1080], [1720, 30, 1080], [1830, 22, 1080], [1640, 16, 1080]].forEach(([x, w, h]) => capa(bg, ICO.abedul(w, h), `left:${x}px;top:0;opacity:.35`));
+      capa(bg, '', 'left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(242,246,251,.0),rgba(242,246,251,.22))');
+      const f = H.$('<div class="fuga" style="left:-300px;top:-400px"></div>'); bg.appendChild(f);
+      const cs = nieve(34, .7);
+      AMB.push((t) => { cae(cs, t, 80); f.style.transform = `translate(${Math.sin(t * .2) * 600 + 700}px,${Math.cos(t * .15) * 200}px)`; f.style.opacity = .5 + .4 * Math.sin(t * .7); });
+    }
+  },
+  // director 1: cintas de aurora boreal que ondean detrás del texto (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const {pal} = H;
+    [[260, pal.c], [960, pal.a], [1660, pal.b]].forEach(([x, col], i) => {
+      const l = H.$(`<div class="abs" style="left:${x - 320}px;top:-200px;width:640px;height:900px;background:linear-gradient(180deg,${rgba(col, .0)},${rgba(col, .22)} 40%,transparent 80%);border-radius:50%;filter:blur(30px);transform-origin:50% 0"></div>`);
+      c.cam.insertBefore(l, c.cam.firstChild);
+      c.tl.fromTo(l, {rotation: (inverso ? -1 : 1) * (12 - i * 4), scaleX: .7, opacity: 0}, {rotation: (inverso ? 1 : -1) * 8, scaleX: 1.15, opacity: 1, duration: c.D, ease: 'sine.inOut'}, 0);
+    });
+  },
+  // director 3: la palabra «Привет» se escribe a mano sobre la línea del cuaderno (en DJ era la onda de audio)
+  onda(c, o, H) {
+    const {pal} = H, col = o.b ? pal.b : pal.a, w = o.w, h = o.h, pal2 = ['Привет', 'Спасибо', 'Пожалуйста', 'Россия'];
+    const s = pal2[(o.x + o.y) % pal2.length];
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible"><path d="M0 ${h * .84}H${w}" stroke="${rgba(col, .35)}" stroke-width="2" stroke-dasharray="4 8"/></svg><div class="tx" style="position:absolute;left:8px;bottom:${h * .14}px;font-family:Playfair;font-style:italic;font-weight:700;font-size:${Math.min(h * .62, w / s.length * 1.7)}px;line-height:1;color:${col};white-space:nowrap;clip-path:inset(-20% 100% -20% 0)">${s}</div></div>`);
+    (o.en || c.cam).appendChild(e);
+    c.tl.fromTo(e.querySelector('.tx'), {clipPath: 'inset(-20% 100% -20% 0)'}, {clipPath: 'inset(-20% 0% -20% 0)', duration: 1.4, ease: 'power1.inOut'}, .3);
+    return e;
+  },
+  // cortes propios: ventisca de nieve (1), la tarjeta se voltea (4) y un fundido blanco de nieve (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="left:0;top:0;width:700px;height:1080px;opacity:0;background:linear-gradient(90deg,transparent,rgba(244,248,255,.55) 40%,rgba(244,248,255,.85) 70%,transparent)">${Array.from({length: 14}, (_, j) => `<div style="position:absolute;left:${(j * 47) % 600}px;top:${(j * 83) % 1040}px">${ICO.copo(30 + (j % 3) * 14, 'rgba(255,255,255,.95)')}</div>`).join('')}</div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .36); M.fromTo(b, {x: -700}, {x: 1920, duration: .6, ease: 'power2.inOut'}, t - .36); M.set(b, {opacity: 0}, t + .25);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .3}, t - .1);
+      return {on: t - .36, off: t + .25, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) {
+      M.fromTo(el, {rotationY: -90, transformPerspective: 1600}, {rotationY: 0, duration: .45, ease: 'back.out(1.4)'}, t - .05);
+      M.fromTo(pv, {rotationY: 0, transformPerspective: 1600}, {rotationY: 90, duration: .3, ease: 'power2.in'}, t - .35);
+      return {on: t - .35, off: t + .4, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:#f2f6fb"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .22, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 2 ? CIRILICO[j % CIRILICO.length] : DIR === 3 ? String(j + 1).padStart(2, '0') : DIR === 5 ? '' : String(j + 1),
+  chip: {bg: '#e0344b', ink: '#fffaf0', font: 'Montserrat', tt: 'uppercase'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : ''; };
 window.MKT_RGBA = rgba;
 })();
