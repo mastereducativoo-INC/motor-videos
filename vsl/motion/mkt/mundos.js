@@ -1082,7 +1082,7 @@ const airSello = () => { const est = Array.from({length: 10}, (_, j) => { const 
   return `<path transform="translate(${(x - 8).toFixed(1)} ${(y - 8).toFixed(1)}) scale(.16)" d="M50 4L62 37H97L69 58L79 92L50 72L21 92L31 58L3 37H38Z" fill="#e6b866"/>`; }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#4c3a2c"/><circle cx="100" cy="100" r="92" fill="none" stroke="#e6b866" stroke-width="2" stroke-dasharray="3 6"/><circle cx="100" cy="100" r="60" fill="none" stroke="#e6b866" stroke-width="3"/>${est}</svg>`; };
 const airCasaSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><path d="M8 94L100 14L192 94Z" fill="#3d2e22"/><rect x="30" y="88" width="140" height="88" rx="6" fill="#3d2e22"/><rect x="86" y="116" width="32" height="60" rx="5" fill="#e6b866"/></svg>';
-const airFranja = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#e6b866"><text x="24" y="64">BIENVENIDO</text><text x="320" y="64">★ ★ ★ ★ ★</text><text x="560" y="64">CHECK-IN</text></g></svg>';
+const airFranja = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#e6b866"><text x="30" y="64">BIENVENIDO</text><text x="360" y="64">★ ★ ★ ★ ★</text><text x="640" y="64">CHECK-IN</text></g></svg>';
 const airURI = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 const AIRBNB = {
   nombres: ['Departamento listo', 'Llegada del huésped', 'Panel del anfitrión', 'Calendario lleno', 'Terraza al atardecer'],
@@ -1100,7 +1100,7 @@ const AIRBNB = {
   barras: ['#c2643c', '#f3c63f', '#2f7d6d'],
   css: `
 body.mu-airbnb .trama{background-image:linear-gradient(rgba(47,42,34,.11) 2px,transparent 2px),linear-gradient(90deg,rgba(47,42,34,.11) 2px,transparent 2px);background-size:160px 130px;opacity:1}
-body.mu-airbnb .franja{height:100px;background:#2f2a22 ${airURI(airFranja)} 0 0/720px 100px repeat-x;opacity:.97}
+body.mu-airbnb .franja{height:100px;background:#2f2a22 ${airURI(airFranja)} 0 0/900px 100px repeat-x;opacity:.97}
 body.mu-airbnb .ui{background:#ffffff;border:2px solid #d8e5e2;border-radius:16px;box-shadow:0 30px 60px rgba(20,50,45,.18)}
 body.mu-airbnb .ui .bar{background:#eef5f3;border-bottom:2px solid #d8e5e2;color:#5c6b69;font-family:Outfit;font-weight:700;letter-spacing:.06em}
 body.mu-airbnb .ui .bar b{color:#e2564b}
@@ -1123,10 +1123,10 @@ body.mu-airbnb .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}`,
       capa(bg, '', `left:1180px;top:640px;width:120px;height:460px;background:#08191b`);
       const ven = [];
       for (let r = 0; r < 8; r++) for (let k = 0; k < 6; k++) ven.push(capa(bg, '', `left:${1300 + k * 92}px;top:${440 + r * 80}px;width:56px;height:46px;border-radius:4px;background:${(r + k) % 3 ? '#ffd88a' : '#ffb867'};box-shadow:0 0 22px rgba(255,200,110,.55)`));
-      const lv = capa(bg, AIR_ICO.llavero(300, p.a, '#f5fbf9'), 'left:120px;top:-20px;transform-origin:75px 10px');
-      const r1 = linea(bg, 'M150 990C420 860 560 1010 820 880S1080 700 1220 640', rgba(p.c, .55), 5, 9, 0), r2 = linea(bg, 'M520 1060C620 900 760 840 980 860', rgba(p.a, .45), 4, 10, 4);
-      const pines = [[1196, 560, p.b, 0], [950, 780, p.a, 1.5], [130, 930, p.c, 3]].map(([x, y, col, d]) => ({e: capa(bg, AIR_ICO.pin(80, col), `left:${x}px;top:${y}px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))`), d}));
-      AMB.push((t) => { ven.forEach((e, j) => { const s = Math.sin(t * .6 + j * 2.3) + Math.sin(t * .23 + j * .7); e.style.opacity = String(s > .35 ? .95 : s > -.2 ? .45 : .1); });
+      const lv = capa(bg, AIR_ICO.llavero(220, p.a, '#f5fbf9'), 'left:1830px;top:-70px;opacity:.55;transform-origin:55px 10px');
+      const r1 = linea(bg, 'M150 1040C420 980 620 1060 900 1000S1160 1010 1240 990', rgba(p.c, .5), 5, 9, 0), r2 = linea(bg, 'M520 1075C700 1030 820 1060 980 1040', rgba(p.a, .4), 4, 10, 4);
+      const pines = [[1210, 930, p.b, 0], [110, 980, p.c, 3]].map(([x, y, col, d]) => ({e: capa(bg, AIR_ICO.pin(80, col), `left:${x}px;top:${y}px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))`), d}));
+      AMB.push((t) => { ven.forEach((e, j) => { const s = Math.sin(t * .6 + j * 2.3) + Math.sin(t * .23 + j * .7); e.style.opacity = String(s > .35 ? .5 : s > -.2 ? .26 : .07); });
         lv.style.transform = `rotate(${Math.sin(t * 1.8) * 10}deg)`; r1(t); r2(t);
         pines.forEach((q) => { q.e.style.transform = `translateY(${-Math.abs(Math.sin(t * 2 + q.d)) * 16}px)`; });
         st.forEach((e, j) => { if (j % 3 === 0) e.style.opacity = String(.2 + .5 * Math.abs(Math.sin(t + j))); }); });
@@ -1134,8 +1134,8 @@ body.mu-airbnb .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}`,
       bg.style.background = `radial-gradient(1000px 700px at 78% 30%,${rgba(p.c, .22)},transparent 65%),radial-gradient(900px 600px at 10% 90%,${rgba(p.a, .16)},transparent 70%),linear-gradient(170deg,#4c3a2c,${p.bg} 70%)`;
       const g1 = AIR_FOCOS(H, bg, -40, 1960, 40, 70, 14, '#ffc56b'), g2 = AIR_FOCOS(H, bg, 300, 1700, 170, 50, 10, '#ffdb8a', 2);
       const sello = capa(bg, `<div style="width:900px;height:900px;border-radius:50%;opacity:.28;background:${airURI(airSello())} center/100% no-repeat"></div>`, 'left:-280px;top:360px');
-      capa(bg, '', `left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#2e2219,#241a12);box-shadow:0 -6px 24px rgba(0,0,0,.3)`);
-      const mal = [[p.c, p.a, 0, 170], [p.b, '#fff6ea', 900, 140], ['#c2643c', p.a, 1500, 160]].map(([col, cin, d, s]) => ({e: capa(bg, AIR_ICO.maleta(s, col, cin), `left:0;top:${1080 - 150 - s + 14}px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))`), d}));
+      capa(bg, '', `left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,#2e2219,#241a12);box-shadow:0 -6px 24px rgba(0,0,0,.3)`);
+      const mal = [[p.c, p.a, 0, 100], [p.b, '#fff6ea', 900, 84], ['#c2643c', p.a, 1500, 94]].map(([col, cin, d, s]) => ({e: capa(bg, AIR_ICO.maleta(s, col, cin), `left:0;top:${1080 - 90 - s + 12}px;opacity:.8;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))`), d}));
       const ca = capa(bg, AIR_ICO.casa(170, rgba(p.ink, .16), rgba(p.a, .35), rgba(p.ink, .2)), 'left:1640px;top:300px');
       AMB.push((t) => { g1(t); g2(t); sello.style.transform = `rotate(${t * 8}deg)`;
         mal.forEach((m) => { m.e.style.transform = `translateX(${((t * 140 + m.d) % 2400) - 240}px)`; });
@@ -1143,14 +1143,13 @@ body.mu-airbnb .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}`,
     } else if (DIR === 3) { // tablero del anfitrión: calendario que se llena, curva de ganancias y avisos de reserva
       bg.style.background = `radial-gradient(1200px 700px at 80% 10%,${rgba(p.a, .08)},transparent 70%),linear-gradient(180deg,#f7faf9,${p.bg})`;
       capa(bg, '', `inset:0;background-image:radial-gradient(${rgba(p.a, .16)} 2px,transparent 2.5px);background-size:40px 40px`);
-      const cal = capa(bg, '', `left:1360px;top:300px;width:470px;height:420px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(20,50,45,.12);border:2px solid #d8e5e2`);
+      const cal = capa(bg, '', `left:1360px;top:300px;width:470px;height:420px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(20,50,45,.12);border:2px solid #d8e5e2;opacity:.32;transform-origin:100% 100%;transform:translate(70px,330px) scale(.6)`);
       capa(cal, '', `left:0;top:0;right:0;height:64px;border-radius:18px 18px 0 0;background:${p.a}`);
       const dias = Array.from({length: 35}, (_, j) => capa(cal, '', `left:${22 + (j % 7) * 62}px;top:${86 + Math.floor(j / 7) * 64}px;width:52px;height:52px;border-radius:12px;background:#eef5f3`));
       const cols = [p.a, p.b, p.c, '#2f7d6d'];
-      const gan = linea(bg, 'M80 1000C300 990 380 920 560 900S820 780 1000 760S1260 600 1340 560', rgba(p.a, .55), 7, 8, 0);
-      const toast = capa(bg, `<div style="display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:16px;background:#fff;box-shadow:0 18px 40px rgba(20,50,45,.18);font-family:Outfit;font-weight:700;font-size:28px;color:${p.ink}"><span style="width:34px;height:34px;border-radius:50%;background:${p.a};display:inline-block"></span>Nueva reserva</div>`, 'left:1390px;top:200px');
+      const gan = linea(bg, 'M60 1050C300 1040 420 1010 620 1000S900 960 1080 950S1300 920 1400 900', rgba(p.a, .4), 6, 8, 0);
       AMB.push((t) => { const n = Math.floor((t * 4) % 44); dias.forEach((d, j) => { d.style.background = j < n ? cols[(j * 7 + 3) % 4] : '#eef5f3'; d.style.opacity = j < n ? '.85' : '1'; });
-        gan(t); const q = (t % 5) / 5; toast.style.transform = `translateY(${q < .12 ? (1 - q / .12) * -60 : 0}px)`; toast.style.opacity = String(q < .12 ? q / .12 : q > .8 ? Math.max(0, 1 - (q - .8) / .15) : 1); });
+        gan(t); });
     } else if (DIR === 4) { // hoja de calendario (se ve detrás de las hojas de cada escena)
       bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
     } else { // terraza al atardecer: cielo naranja, sol que baja al mar, palmeras y focos
