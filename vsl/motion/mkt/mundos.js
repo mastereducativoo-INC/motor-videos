@@ -898,9 +898,165 @@ body.mu-ruso .cita b{font-family:Playfair;font-style:italic;letter-spacing:0}`,
   chip: {bg: '#e0344b', ink: '#fffaf0', font: 'Montserrat', tt: 'uppercase'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO};
+// ======================= FÍSICA (9 dic 2026) =======================
+// Christian (9 dic, Física): «ningún video me llama la atención, no tiene elementos, ni colores, ni tipografía relacionada con el
+// nicho… esmérate en que se parezcan al nicho de física». Mundo hecho desde cero con el kit del nicho (pro/nichos.json → fisica:
+// paletas azul/violeta/cian, Space Grotesk, Sora y Unbounded; emblema átomo). Nada de DJ ni de Matemáticas.
+// 1 Laboratorio: péndulo que oscila, plano inclinado con su diagrama de fuerzas y fórmulas de luz (en DJ eran láseres).
+// 2 Átomo: lo que gira es un átomo con sus 3 órbitas y electrones (en DJ era el disco); nebulosa violeta con órbitas.
+// 3 Simulador: osciloscopio con retícula, ventanas «EXPERIMENTO 1», «g = 9.8 m/s²» y la onda en pantalla; tiro parabólico.
+// 4 Cuaderno de ejercicios: cada escena es otra hoja milimétrica (blanco, azul, naranja y amarillo) con vectores.
+// 5 Planetario: cielo estrellado, sistema solar en movimiento, anillos y una estrella fugaz.
+const FIS_ICO = {
+  atomo: (s, orb, nuc, ele) => svg(s, s, `<g fill="none" stroke="${orb}" stroke-width="3">${[0, 60, 120].map((a) => `<ellipse cx="100" cy="100" rx="88" ry="30" transform="rotate(${a} 100 100)"/>`).join('')}</g>${[0, 60, 120].map((a, j) => `<g class="el${j}" style="transform-origin:100px 100px;transform:rotate(${a}deg)"><circle cx="188" cy="100" r="7" fill="${ele}"/></g>`).join('')}<circle cx="100" cy="100" r="16" fill="${nuc}"/><circle cx="94" cy="95" r="6" fill="rgba(255,255,255,.55)"/>`, '', '0 0 200 200'),
+  pendulo: (largo, col, bob) => svg(80, largo + 60, `<path d="M40 0V${largo}" stroke="${col}" stroke-width="3"/><circle cx="40" cy="${largo + 28}" r="28" fill="${bob}"/><circle cx="32" cy="${largo + 20}" r="9" fill="rgba(255,255,255,.45)"/>`, '', `0 0 80 ${largo + 60}`),
+  iman: (s, a, b) => svg(s, s, `<path d="M20 20h40v90a40 40 0 0 0 80 0V20h40v90a80 80 0 0 1-160 0Z" fill="${a}"/><rect x="20" y="20" width="40" height="34" fill="${b}"/><rect x="140" y="20" width="40" height="34" fill="${b}"/><text x="40" y="46" font-family="SpaceG" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">N</text><text x="160" y="46" font-family="SpaceG" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">S</text>`, '', '0 0 200 200'),
+  prisma: (s, col) => svg(s, s * .8, `<path d="M100 10L190 160H10Z" fill="${col}" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path d="M-120 110L70 95" stroke="rgba(255,255,255,.85)" stroke-width="6"/>${['#ff4d4d', '#ff9f1c', '#ffe14d', '#3ddc84', '#38bdf8', '#8a5cff'].map((c, j) => `<path d="M135 100L330 ${70 + j * 14}" stroke="${c}" stroke-width="7" opacity=".85"/>`).join('')}`, '', '-120 0 450 170'),
+  planeta: (s, col, anillo) => svg(s, s, `${anillo ? `<ellipse cx="100" cy="100" rx="96" ry="22" fill="none" stroke="${anillo}" stroke-width="6" transform="rotate(-18 100 100)"/>` : ''}<circle cx="100" cy="100" r="56" fill="${col}"/><circle cx="100" cy="100" r="56" fill="url(#plsh)"/><defs><radialGradient id="plsh" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>${anillo ? `<path d="M6 120A96 22 -18 0 0 194 80" fill="none" stroke="${anillo}" stroke-width="6" transform="rotate(-18 100 100)" opacity=".9"/>` : ''}`, '', '0 0 200 200'),
+};
+// fórmula de luz que aparece, brilla y se apaga (no es gis: es luz de laboratorio)
+const luzF = (H, L, txt, x, y, fs, col, rot, per, des, font) => {
+  const e = H.capa(L, `<div style="font-family:${font || 'SpaceG'};font-weight:700;font-size:${fs}px;white-space:nowrap;color:${col};text-shadow:0 0 18px ${col},0 0 40px ${col}">${txt}</div>`, `left:${x}px;top:${y}px;transform:rotate(${rot}deg)`);
+  return (t) => { const f = ((t + des) % per) / per; e.style.opacity = String(f < .15 ? f / .15 : f < .75 ? 1 : Math.max(0, 1 - (f - .75) / .2)); e.style.filter = `blur(${f < .15 ? (1 - f / .15) * 6 : 0}px)`; };
+};
+const FISICA = {
+  nombres: ['Laboratorio', 'Átomo', 'Simulador', 'Cuaderno de ejercicios', 'Planetario'],
+  pal: [
+    P('#0b0e1a', '#f2f5fb', '#aab3c8', '#38d6ff', '#8a5cff', '#ffd23f', '#0b0e1a', 'rgba(255,255,255,.06)', 'rgba(56,214,255,.45)', 'rgba(2,4,14,.6)', 'SpaceG', 700, 'Manrope', 'JetBrains', 'none', '-.02em', '12px'),
+    P('#1a1035', '#f6f2ff', '#c3b8e0', '#b48cff', '#4fe0c8', '#ffd23f', '#1a1035', 'rgba(255,255,255,.06)', 'rgba(180,140,255,.45)', 'rgba(8,4,20,.6)', 'Unbounded', 700, 'Manrope', 'SpaceG', 'none', '-.03em', '999px'),
+    P('#08232a', '#effcfc', '#a9cfd2', '#3fe0d0', '#ff5d73', '#ffb547', '#062026', '#0f323b', '#1d4b55', 'rgba(2,12,14,.6)', 'SpaceG', 700, 'Manrope', 'JetBrains', 'none', '-.02em', '10px'),
+    P('#eef3fb', '#13203d', '#55627f', '#2f6bff', '#ff7a3d', '#ffc83d', '#ffffff', '#ffffff', 'rgba(47,107,255,.35)', 'rgba(20,40,90,.16)', 'Sora', 800, 'DMSans', 'Kalam', 'none', '-.02em', '8px'),
+    P('#16113f', '#f7f5ff', '#c6c0ee', '#5ee0ff', '#ff5fa2', '#ffd23f', '#16113f', 'rgba(255,255,255,.06)', 'rgba(94,224,255,.45)', 'rgba(6,4,22,.6)', 'Sora', 700, 'Manrope', 'SpaceG', 'none', '-.02em', '8px'),
+  ],
+  musica: ['golem-dance', 'autofahren', 'stylz', 'young-trizzy', 'feedback-dreams'],
+  txt: {deck: (i) => 'EXPERIMENTO ' + (i + 1), bpm: 'g = 9.8 m/s²', error: (j) => 'DUDA ' + (j + 1), registro: 'BITÁCORA', biblioteca: 'MIS PRÁCTICAS', nuevas: 'NUEVAS HABILIDADES', desbloq: 'DOMINADAS', cert: 'CERTIFICADO.PDF', modulo: 'MÓDULO'},
+  // director 4: cada escena es otra hoja milimétrica (blanco, azul marino, azul y amarillo)
+  cartel: [['#ffffff', '#13203d', '#2f6bff'], ['#13203d', '#ffffff', '#ffc83d'], ['#eaf1ff', '#13203d', '#ff7a3d'], ['#2f6bff', '#ffffff', '#ffc83d']],
+  barras: ['#13203d', '#2f6bff', '#ffc83d'],
+  css: `
+body.mu-fisica .trama{background-image:linear-gradient(rgba(47,107,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,107,255,.13) 1px,transparent 1px),linear-gradient(rgba(47,107,255,.24) 2px,transparent 2px),linear-gradient(90deg,rgba(47,107,255,.24) 2px,transparent 2px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;opacity:1}
+body.mu-fisica .franja{height:100px;background:#13203d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='760' height='100'><g font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='44' fill='%23ffc83d'><text x='20' y='66'>F = m·a</text><text x='230' y='66'>E = mc²</text><text x='430' y='66'>λ</text><text x='490' y='66'>Ω</text><text x='560' y='66'>Δv</text><text x='660' y='66'>→</text></g></svg>") 0 0/760px 100px repeat-x;opacity:.97}
+body.mu-fisica .ui{background:#0b2a31;border:2px solid #1d4b55;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(63,224,208,.15)}
+body.mu-fisica .ui .bar{background:#0f363f;border-bottom:2px solid #1d4b55;color:#a9cfd2;font-family:JetBrains;font-weight:700;font-size:22px;letter-spacing:.06em}
+body.mu-fisica .ui .bar b{color:#3fe0d0}
+body.mu-fisica.d3 .fila{background:#0f323b !important;border:2px solid #1d4b55 !important;font-family:Manrope !important}
+body.mu-fisica .disco{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%23b48cff' stroke-width='2.4'><ellipse cx='100' cy='100' rx='94' ry='32'/><ellipse cx='100' cy='100' rx='94' ry='32' transform='rotate(60 100 100)'/><ellipse cx='100' cy='100' rx='94' ry='32' transform='rotate(120 100 100)'/></g><g fill='%234fe0c8'><circle cx='194' cy='100' r='6'/><circle cx='53' cy='19' r='6'/><circle cx='53' cy='181' r='6'/></g></svg>") center/100% no-repeat,radial-gradient(circle,rgba(180,140,255,.2),rgba(180,140,255,.04) 45%,transparent 70%);box-shadow:none;filter:drop-shadow(0 0 18px rgba(180,140,255,.55))}
+body.mu-fisica .disco::before{background:radial-gradient(circle,transparent 0 70%,rgba(79,224,200,.25) 70.5% 71.2%,transparent 71.6%)}
+body.mu-fisica .disco .lab{left:39%;top:39%;width:22%;height:22%;background:radial-gradient(circle at 30% 28%,#fff3b0,#ffd23f 35%,#ff7a3d 100%);color:transparent;font-size:0;box-shadow:0 0 40px rgba(255,210,63,.7),0 0 0 8px rgba(255,210,63,.15)}
+body.mu-fisica .disco .lab::after{display:none}
+body.mu-fisica .fuga{background:radial-gradient(closest-side,rgba(94,224,255,.22),transparent 70%)}
+body.mu-fisica .velo{background:linear-gradient(90deg,rgba(22,17,63,.95) 0%,rgba(22,17,63,.86) 48%,rgba(22,17,63,.5) 100%)}
+body.mu-fisica .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(22,17,63,.74),rgba(22,17,63,.95))}
+body.mu-fisica .franjas{display:none}
+body.mu-fisica.d5 .T .k .wi{font-style:normal}
+body.mu-fisica .cita b{font-family:Sora;letter-spacing:.04em}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal} = H, p = pal;
+    const estrellas = (n, op) => Array.from({length: n}, (_, j) => capa(bg, '', `left:${(j * 137) % 1900 + 10}px;top:${(j * 241) % 1060 + 10}px;width:${2 + j % 3}px;height:${2 + j % 3}px;border-radius:50%;background:#fff;opacity:${op}`));
+    if (DIR === 1) { // laboratorio de noche: retícula de plano técnico, péndulo, plano inclinado con fuerzas y fórmulas de luz
+      bg.style.background = `radial-gradient(900px 600px at 78% 30%,${rgba(p.b, .22)},transparent 70%),radial-gradient(800px 500px at 15% 80%,${rgba(p.a, .14)},transparent 70%),linear-gradient(180deg,#0e1326,${p.bg})`;
+      capa(bg, '', `inset:0;background-image:linear-gradient(${rgba(p.a, .06)} 1px,transparent 1px),linear-gradient(90deg,${rgba(p.a, .06)} 1px,transparent 1px);background-size:60px 60px`);
+      capa(bg, '', `left:1460px;top:0;width:360px;height:14px;border-radius:0 0 8px 8px;background:linear-gradient(#5a6478,#2b3242)`);
+      const pe = capa(bg, FIS_ICO.pendulo(560, rgba(p.ink, .5), p.c), 'left:1600px;top:10px;transform-origin:40px 0px');
+      const sombra = capa(bg, '', `left:1560px;top:1010px;width:160px;height:20px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px)`);
+      const arco = linea(bg, 'M1460 520A560 560 0 0 0 1820 520', rgba(p.c, .25), 3, 4, 0);
+      // plano inclinado con su bloque y el diagrama de cuerpo libre
+      capa(bg, svg(700, 360, `<path d="M0 340H680L0 60Z" fill="${rgba(p.ink, .05)}" stroke="${rgba(p.ink, .3)}" stroke-width="3"/><g transform="translate(250 200) rotate(-22.4)"><rect x="-55" y="-90" width="110" height="90" rx="8" fill="${rgba(p.b, .45)}" stroke="${rgba(p.b, .9)}" stroke-width="3"/></g><path d="M120 340A120 120 0 0 0 108 296" fill="none" stroke="${rgba(p.c, .6)}" stroke-width="3"/><text x="140" y="322" font-family="SpaceG" font-weight="700" font-size="28" fill="${rgba(p.c, .7)}">θ</text>`), 'left:40px;top:700px');
+      const fN = linea(bg, 'M280 860L230 740M230 740L222 768M230 740L254 756', rgba(p.a, .7), 5, 6, 0), fP = linea(bg, 'M280 860V990M280 990L266 964M280 990L294 964', rgba(p.c, .7), 5, 6, 1), fF = linea(bg, 'M280 860L420 802M420 802L392 800M420 802L402 822', rgba('#ff5d73', .7), 5, 6, 2);
+      capa(bg, `<div style="position:absolute;left:190px;top:700px;font-family:SpaceG;font-weight:700;font-size:30px;color:${rgba(p.a, .8)}">N</div><div style="position:absolute;left:300px;top:980px;font-family:SpaceG;font-weight:700;font-size:30px;color:${rgba(p.c, .8)}">mg</div><div style="position:absolute;left:430px;top:770px;font-family:SpaceG;font-weight:700;font-size:30px;color:${rgba('#ff5d73', .85)}">F</div>`, 'inset:0');
+      const F = [['F = m · a', 720, 985, 54, p.a, -2, 8, 0], ['E = mc²', 1120, 960, 58, p.c, 1, 9, 3], ['v = d / t', 1530, 1000, 44, p.ink, 0, 10, 5], ['p = m · v', 1180, 30, 36, p.b, -1, 11, 7], ['W = F · d', 1400, 640, 36, p.a, 0, 10, 6]];
+      const fs = F.map(([s, x, y, z, col, r, per, des]) => luzF(H, bg, s, x, y, z, rgba(col, .42), r, per, des));
+      const pol = Array.from({length: 18}, (_, j) => capa(bg, '', `left:${(j * 113) % 1880 + 20}px;top:${(j * 197) % 1040 + 20}px;width:4px;height:4px;border-radius:50%;background:${rgba(j % 2 ? p.a : p.b, .7)};box-shadow:0 0 10px ${rgba(j % 2 ? p.a : p.b, .9)}`));
+      AMB.push((t) => { const ang = Math.sin(t * 2.2) * 22; pe.style.transform = `rotate(${ang}deg)`; sombra.style.transform = `translateX(${-Math.sin(ang * Math.PI / 180) * 560}px)`;
+        arco(t); fN(t); fP(t); fF(t); fs.forEach((f) => f(t));
+        pol.forEach((d, j) => { d.style.transform = `translate(${Math.sin(t * .5 + j) * 30}px,${Math.cos(t * .4 + j * 2) * 24}px)`; d.style.opacity = String(.35 + .35 * Math.sin(t * 1.3 + j)); }); });
+    } else if (DIR === 2) { // nebulosa violeta: átomos y órbitas que giran, partículas que cruzan
+      bg.style.background = `radial-gradient(1100px 700px at 75% 35%,${rgba(p.a, .3)},transparent 65%),radial-gradient(900px 600px at 15% 85%,${rgba(p.b, .18)},transparent 70%),linear-gradient(160deg,#241650,${p.bg} 70%)`;
+      estrellas(60, .35);
+      const grande = capa(bg, FIS_ICO.atomo(980, rgba(p.a, .2), rgba(p.c, .25), rgba(p.b, .45)), 'left:-260px;top:300px');
+      const chico = capa(bg, FIS_ICO.atomo(320, rgba(p.b, .35), rgba(p.c, .45), rgba(p.a, .7)), 'left:1560px;top:40px');
+      const els = [...grande.querySelectorAll('[class^=el]'), ...chico.querySelectorAll('[class^=el]')];
+      const orb = capa(bg, svg(1920, 1080, `<g fill="none" stroke="${rgba(p.ink, .08)}" stroke-width="2"><ellipse cx="1200" cy="760" rx="700" ry="160"/><ellipse cx="1200" cy="760" rx="520" ry="110"/></g>`), 'inset:0');
+      const par = Array.from({length: 7}, (_, j) => capa(bg, `<div style="width:${180 + j * 30}px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,${rgba(j % 2 ? p.a : p.b, .7)})"></div>`, `left:0;top:${120 + j * 140}px`));
+      AMB.push((t) => { grande.style.transform = `rotate(${t * 6}deg)`; chico.style.transform = `rotate(${-t * 14}deg)`;
+        els.forEach((e, j) => { e.style.transform = `rotate(${(j % 3) * 60 + t * (90 + j * 25)}deg)`; });
+        orb.style.transform = `rotate(${Math.sin(t * .2) * 3}deg)`;
+        par.forEach((e, j) => { e.style.transform = `translateX(${((t * (260 + j * 40) + j * 400) % 2400) - 300}px)`; }); });
+    } else if (DIR === 3) { // osciloscopio: retícula de laboratorio, onda que corre, tiro parabólico con su trayectoria punteada
+      bg.style.background = `radial-gradient(1300px 800px at 50% 50%,#0c3a43,${p.bg} 78%)`;
+      capa(bg, '', `inset:0;background-image:linear-gradient(${rgba(p.a, .08)} 1px,transparent 1px),linear-gradient(90deg,${rgba(p.a, .08)} 1px,transparent 1px),linear-gradient(${rgba(p.a, .16)} 2px,transparent 2px),linear-gradient(90deg,${rgba(p.a, .16)} 2px,transparent 2px);background-size:48px 48px,48px 48px,240px 240px,240px 240px`);
+      let w = 'M0 540'; for (let x = 0; x <= 3840; x += 12) w += `L${x} ${(540 - Math.sin(x / 150) * 120 * (0.6 + 0.4 * Math.cos(x / 700))).toFixed(1)}`;
+      const onda = capa(bg, `<svg width="3840" height="1080" style="overflow:visible"><path d="${w}" fill="none" stroke="${rgba(p.a, .35)}" stroke-width="4" style="filter:drop-shadow(0 0 8px ${rgba(p.a, .8)})"/></svg>`, 'left:0;top:0');
+      let pa = ''; for (let k = 0; k <= 24; k++) { const x = 120 + k * 60, y = 1000 - (k * 60) * 1.1 + (k * 60) ** 2 * .00078; pa += `<circle cx="${x}" cy="${y.toFixed(1)}" r="5" fill="${rgba(p.c, .5)}"/>`; }
+      capa(bg, svg(1920, 1080, pa), 'inset:0');
+      const bola = capa(bg, `<div style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,${p.c} 45%,#b36b00);box-shadow:0 0 20px ${rgba(p.c, .8)}"></div>`, 'left:0;top:0');
+      const per = capa(bg, `<div style="font-family:JetBrains;font-weight:700;font-size:26px;color:${rgba(p.a, .6)}">t = 0.00 s</div>`, 'left:1620px;top:40px'), pt = per.firstChild;
+      AMB.push((t) => { onda.style.transform = `translateX(${-((t * 160) % 1920)}px)`; const f = (t % 4) / 4, k = f * 24, x = 120 + k * 60, y = 1000 - (k * 60) * 1.1 + (k * 60) ** 2 * .00078;
+        bola.style.transform = `translate(${x - 17}px,${y - 17}px)`; pt.textContent = 't = ' + (f * 2.4).toFixed(2) + ' s'; });
+    } else if (DIR === 4) { // hoja milimétrica (se ve detrás de las hojas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // planetario: cielo estrellado, sistema solar en movimiento, estrella fugaz
+      bg.style.background = `radial-gradient(1400px 900px at 70% 30%,#2a2170,${p.bg} 70%)`;
+      const st = estrellas(110, .6);
+      const sol = capa(bg, `<div style="width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6c9,#ffd23f 40%,#ff7a3d 80%);box-shadow:0 0 120px ${rgba(p.c, .65)}"></div>`, 'left:1530px;top:330px');
+      capa(bg, svg(1920, 1080, `<g fill="none" stroke="${rgba(p.ink, .12)}" stroke-width="2"><ellipse cx="1640" cy="440" rx="230" ry="80"/><ellipse cx="1640" cy="440" rx="360" ry="130"/><ellipse cx="1640" cy="440" rx="480" ry="180"/></g>`), 'inset:0');
+      const P1 = capa(bg, FIS_ICO.planeta(70, '#38bdf8'), 'left:0;top:0'), P2 = capa(bg, FIS_ICO.planeta(110, '#ff5fa2', rgba('#ffd9a8', .8)), 'left:0;top:0'), P3 = capa(bg, FIS_ICO.planeta(90, '#8a5cff'), 'left:0;top:0');
+      const fug = capa(bg, `<div style="width:260px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff)"></div>`, 'left:0;top:0;transform:rotate(18deg)');
+      const f = H.$('<div class="fuga" style="left:-300px;top:-400px"></div>'); bg.appendChild(f);
+      AMB.push((t) => { [[P1, 230, 80, .9, 70], [P2, 360, 130, .55, 110], [P3, 480, 180, .35, 90]].forEach(([e, rx, ry, w, s], j) => { const a = t * w + j * 2; e.style.transform = `translate(${1640 + Math.cos(a) * rx - s / 2}px,${440 + Math.sin(a) * ry - s / 2}px)`; e.style.zIndex = Math.sin(a) > 0 ? 2 : 0; });
+        sol.style.transform = `scale(${1 + .03 * Math.sin(t * 2)})`; st.forEach((e, j) => { if (j % 4 === 0) e.style.opacity = String(.3 + .5 * Math.abs(Math.sin(t * 1.5 + j))); });
+        const q = (t % 7) / 7; fug.style.opacity = q < .15 ? String(1 - Math.abs(q - .075) / .075) : '0'; fug.style.transform = `translate(${200 + q * 7000}px,${80 + q * 2200}px) rotate(18deg)`;
+        f.style.transform = `translate(${Math.sin(t * .2) * 600 + 700}px,${Math.cos(t * .15) * 200}px)`; f.style.opacity = .5 + .4 * Math.sin(t * .7); });
+    }
+  },
+  // director 1: vectores de fuerza que se trazan detrás del texto (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const {pal} = H, R = [['M120 980L120 640M120 640L100 680M120 640L140 680', pal.a], ['M1800 160L1500 160M1500 160L1540 140M1500 160L1540 180', pal.c], ['M640 90C900 -10 1120 -10 1360 90', pal.b], ['M420 1010C760 950 1140 1060 1500 1000M1500 1000L1462 984M1500 1000L1468 1024', pal.a]];
+    R.forEach(([d, col], i) => {
+      const e = H.$(`<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"><path d="${d}" fill="none" stroke="${rgba(col, .5)}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" style="filter:drop-shadow(0 0 10px ${rgba(col, .7)})"/></svg>`);
+      c.cam.insertBefore(e, c.cam.firstChild);
+      c.tl.fromTo(e.querySelector('path'), {strokeDashoffset: inverso ? -1 : 1}, {strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut'}, .05 + i * .22);
+    });
+  },
+  // director 3: la señal del osciloscopio en su retícula (en DJ era la onda de audio)
+  onda(c, o, H) {
+    const {pal} = H, w = o.w, h = o.h, m = h / 2; let d = `M0 ${m}`;
+    for (let x = 0; x <= w; x += 10) d += `L${x} ${(m - Math.sin(x / w * Math.PI * (o.b ? 6 : 8)) * h * .36 * (o.b ? Math.exp(-x / w * 1.6) : 1)).toFixed(1)}`;
+    const grid = Array.from({length: Math.floor(w / 80)}, (_, j) => `<path d="M${j * 80} 0V${h}" stroke="${rgba(pal.a, .12)}" stroke-width="1"/>`).join('') + `<path d="M0 ${m}H${w}" stroke="${rgba(pal.a, .25)}" stroke-width="2"/>`;
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${grid}<path d="${d}" fill="none" stroke="${o.b ? pal.c : pal.a}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" style="filter:drop-shadow(0 0 8px ${rgba(o.b ? pal.c : pal.a, .8)})"/></svg></div>`);
+    (o.en || c.cam).appendChild(e);
+    const ps = e.querySelectorAll('path'); c.tl.fromTo(ps[ps.length - 1], {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 1.4, ease: 'power1.inOut'}, .3);
+    return e;
+  },
+  // cortes propios: un pulso de luz que barre (1), la hoja que gira (4) y un destello de estrella (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="left:0;top:0;width:260px;height:1080px;opacity:0;background:linear-gradient(90deg,transparent,rgba(56,214,255,.35) 45%,rgba(255,255,255,.9) 50%,rgba(56,214,255,.35) 55%,transparent);filter:blur(2px)"></div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .34); M.fromTo(b, {x: -260}, {x: 1920, duration: .5, ease: 'power2.inOut'}, t - .34); M.set(b, {opacity: 0}, t + .17);
+      M.fromTo(el, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power2.inOut'}, t - .34); M.set(el, {clipPath: 'none'}, t + .17);
+      return {on: t - .34, off: t + .17, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) {
+      M.fromTo(el, {rotationY: -90, transformPerspective: 1600}, {rotationY: 0, duration: .45, ease: 'back.out(1.4)'}, t - .05);
+      M.fromTo(pv, {rotationY: 0, transformPerspective: 1600}, {rotationY: 90, duration: .3, ease: 'power2.in'}, t - .35);
+      return {on: t - .35, off: t + .4, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#ffffff,#5ee0ff 30%,transparent 70%)"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .22, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 3 ? String(j + 1).padStart(2, '0') : String(j + 1),
+  chip: {bg: '#13203d', ink: '#ffffff', font: 'Sora', tt: 'none'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : ''; };
 window.MKT_RGBA = rgba;
 })();
