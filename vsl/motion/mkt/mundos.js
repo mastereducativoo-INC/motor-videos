@@ -1054,9 +1054,179 @@ body.mu-fisica .cita b{font-family:Sora;letter-spacing:.04em}`,
   chip: {bg: '#13203d', ink: '#ffffff', font: 'Sora', tt: 'none'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA};
+// ======================= AIRBNB (9 dic 2026) =======================
+// Air b&b («Bienes Raíces: Método Airbnb»). Mundo hecho desde cero con el kit aprobado del nicho (pro/nichos.json → airbnb:
+// paletas arena/terracota, oliva, verde azulado y atardecer; Fraunces, DM Serif y Outfit; emblema casa; música de viaje).
+// Nada de DJ ni de otro nicho.
+// 1 Departamento listo: edificio de noche con ventanas que se encienden, llavero con su casita que se balancea, rutas con pines.
+// 2 Llegada del huésped: guirnalda de focos, maletas que ruedan y un sello de bienvenida con la casa que gira (en DJ era el disco).
+// 3 Panel del anfitrión: tablero claro, calendario que se va llenando de reservas y la curva de ganancias (en DJ eran los decks).
+// 4 Calendario lleno: cada escena es otra hoja de calendario (arena, oliva, verde azulado y terracota).
+// 5 Terraza al atardecer: cielo naranja, sol que baja al mar, palmeras que se mecen y focos encendidos.
+const AIR_ICO = {
+  casa: (s, pared, techo, puerta) => svg(s, s * .9, `<rect x="136" y="30" width="20" height="44" rx="3" fill="${techo}"/><path d="M8 94L100 14L192 94Z" fill="${techo}"/><rect x="30" y="88" width="140" height="88" rx="6" fill="${pared}"/><rect x="86" y="116" width="32" height="60" rx="5" fill="${puerta}"/><circle cx="111" cy="148" r="3" fill="${pared}"/><rect x="42" y="106" width="32" height="28" rx="4" fill="#ffe08a"/><rect x="130" y="106" width="28" height="28" rx="4" fill="#ffe08a"/>`, '', '0 0 200 180'),
+  maleta: (s, col, cinta) => svg(s * .8, s, `<path d="M40 30V14a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16" fill="none" stroke="#2f2a22" stroke-width="7"/><rect x="6" y="28" width="108" height="104" rx="16" fill="${col}"/><rect x="6" y="28" width="108" height="104" rx="16" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M38 30v100M82 30v100" stroke="${cinta}" stroke-width="8"/><circle cx="26" cy="140" r="8" fill="#2f2a22"/><circle cx="94" cy="140" r="8" fill="#2f2a22"/>`, '', '0 0 120 150'),
+  llavero: (s, col, tag) => svg(s * .5, s, `<circle cx="50" cy="16" r="13" fill="none" stroke="${col}" stroke-width="5"/><path d="M50 29V44" stroke="${col}" stroke-width="5"/><rect x="18" y="44" width="64" height="70" rx="14" fill="${tag}"/><path d="M30 82L50 64L70 82V100H30Z" fill="${col}"/><rect x="45" y="88" width="10" height="12" fill="${tag}"/><circle cx="50" cy="124" r="7" fill="none" stroke="${col}" stroke-width="4"/><path d="M50 131V186M50 160h12M50 172h9" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`, '', '0 0 100 200'),
+  pin: (s, col) => svg(s * .8, s, `<path d="M40 2C19 2 4 17 4 38c0 26 36 58 36 58s36-32 36-58C76 17 61 2 40 2Z" fill="${col}"/><path d="M24 40L40 26L56 40V54H24Z" fill="#fff"/>`, '', '0 0 80 100'),
+  estrella: (s, col) => svg(s, s, `<path d="M50 4L62 37H97L69 58L79 92L50 72L21 92L31 58L3 37H38Z" fill="${col}"/>`, '', '0 0 100 100'),
+  palmera: (s, col) => svg(s * .7, s, `<path d="M70 300C74 220 66 150 78 92" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"/><g class="hojas" style="transform-origin:78px 92px" fill="${col}"><path d="M78 92C40 60 10 70 0 96C30 78 54 82 78 92Z"/><path d="M78 92C60 44 26 30 8 40C40 46 62 64 78 92Z"/><path d="M78 92C90 40 124 22 150 34C118 42 94 60 78 92Z"/><path d="M78 92C120 66 160 76 172 104C140 86 108 84 78 92Z"/><path d="M78 92C82 52 76 22 64 4C88 22 92 58 78 92Z"/></g>`, '', '0 0 180 300'),
+};
+// guirnalda de focos (catenaria) que se enciende por partes
+const AIR_FOCOS = (H, L, x0, x1, y, caida, n, col, des = 0) => {
+  const pts = Array.from({length: n}, (_, j) => { const f = j / (n - 1); return [x0 + (x1 - x0) * f, y + Math.sin(f * Math.PI) * caida]; });
+  H.capa(L, svg(1920, 1080, `<path d="M${x0} ${y}Q${(x0 + x1) / 2} ${y + caida * 2} ${x1} ${y}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="3"/>`), 'inset:0');
+  const fs = pts.map(([x, yy]) => H.capa(L, `<div style="width:22px;height:30px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 35%,#fffbe6,${col} 60%);box-shadow:0 0 26px ${col},0 0 60px ${col}"></div>`, `left:${x - 11}px;top:${yy + 4}px`));
+  return (t) => fs.forEach((e, j) => { e.style.opacity = String(.55 + .45 * Math.abs(Math.sin(t * 1.4 + j * .9 + des))); });
+};
+const airSello = () => { const est = Array.from({length: 10}, (_, j) => { const a = j / 10 * Math.PI * 2 - Math.PI / 2, x = 100 + Math.cos(a) * 75, y = 100 + Math.sin(a) * 75;
+  return `<path transform="translate(${(x - 8).toFixed(1)} ${(y - 8).toFixed(1)}) scale(.16)" d="M50 4L62 37H97L69 58L79 92L50 72L21 92L31 58L3 37H38Z" fill="#e6b866"/>`; }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#4c3a2c"/><circle cx="100" cy="100" r="92" fill="none" stroke="#e6b866" stroke-width="2" stroke-dasharray="3 6"/><circle cx="100" cy="100" r="60" fill="none" stroke="#e6b866" stroke-width="3"/>${est}</svg>`; };
+const airCasaSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><path d="M8 94L100 14L192 94Z" fill="#3d2e22"/><rect x="30" y="88" width="140" height="88" rx="6" fill="#3d2e22"/><rect x="86" y="116" width="32" height="60" rx="5" fill="#e6b866"/></svg>';
+const airFranja = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#e6b866"><text x="24" y="64">BIENVENIDO</text><text x="320" y="64">★ ★ ★ ★ ★</text><text x="560" y="64">CHECK-IN</text></g></svg>';
+const airURI = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const AIRBNB = {
+  nombres: ['Departamento listo', 'Llegada del huésped', 'Panel del anfitrión', 'Calendario lleno', 'Terraza al atardecer'],
+  pal: [
+    P('#123a3d', '#f5fbf9', '#b6d1cc', '#f3c63f', '#ff8a65', '#7fc4b4', '#123a3d', 'rgba(255,255,255,.06)', 'rgba(243,198,63,.45)', 'rgba(4,16,18,.6)', 'Fraunces', 600, 'Manrope', 'Outfit', 'none', '-.015em', '14px'),
+    P('#3d2e22', '#fff6ea', '#dcc8b0', '#e6b866', '#7fc4b4', '#ff9a5a', '#3d2e22', 'rgba(255,255,255,.06)', 'rgba(230,184,102,.45)', 'rgba(18,12,6,.6)', 'DMSerif', 400, 'Manrope', 'Outfit', 'none', '-.01em', '18px'),
+    P('#f3f7f6', '#1f2d2c', '#5c6b69', '#127968', '#e2564b', '#f3c63f', '#ffffff', '#ffffff', 'rgba(18,121,104,.35)', 'rgba(20,50,45,.14)', 'Outfit', 700, 'DMSans', 'Outfit', 'none', '-.02em', '12px'),
+    P('#f6efe5', '#2f2a22', '#6f6556', '#c2643c', '#2f7d6d', '#e6b866', '#ffffff', '#ffffff', 'rgba(194,100,60,.35)', 'rgba(80,60,30,.16)', 'Fraunces', 700, 'Manrope', 'Caveat', 'none', '-.02em', '10px'),
+    P('#40261f', '#fff4ec', '#e4c7b8', '#ff9a5a', '#7fc4b4', '#ffd36b', '#40261f', 'rgba(255,255,255,.06)', 'rgba(255,154,90,.45)', 'rgba(20,8,4,.6)', 'Fraunces', 600, 'Manrope', 'Outfit', 'none', '-.01em', '16px'),
+  ],
+  musica: ['the-clique', 'spanish-heart', 'dance-zero', 'forbidden', 'a-night-to-remember'],
+  txt: {deck: (i) => 'RESERVA ' + (i + 1), bpm: 'CHECK-IN 15:00', error: (j) => 'ERROR ' + (j + 1), registro: 'TU ALOJAMIENTO', biblioteca: 'MIS PLANTILLAS', nuevas: 'LO QUE VAS A LOGRAR', desbloq: 'LISTO', cert: 'CERTIFICADO.PDF', modulo: 'MÓDULO'},
+  // director 4: cada escena es otra hoja de calendario
+  cartel: [['#fffaf3', '#2f2a22', '#c2643c'], ['#2f3322', '#fbf7ee', '#d8be63'], ['#123a3d', '#f5fbf9', '#f3c63f'], ['#fbf1ea', '#3a2a22', '#d9573e']],
+  barras: ['#c2643c', '#f3c63f', '#2f7d6d'],
+  css: `
+body.mu-airbnb .trama{background-image:linear-gradient(rgba(47,42,34,.11) 2px,transparent 2px),linear-gradient(90deg,rgba(47,42,34,.11) 2px,transparent 2px);background-size:160px 130px;opacity:1}
+body.mu-airbnb .franja{height:100px;background:#2f2a22 ${airURI(airFranja)} 0 0/720px 100px repeat-x;opacity:.97}
+body.mu-airbnb .ui{background:#ffffff;border:2px solid #d8e5e2;border-radius:16px;box-shadow:0 30px 60px rgba(20,50,45,.18)}
+body.mu-airbnb .ui .bar{background:#eef5f3;border-bottom:2px solid #d8e5e2;color:#5c6b69;font-family:Outfit;font-weight:700;letter-spacing:.06em}
+body.mu-airbnb .ui .bar b{color:#e2564b}
+body.mu-airbnb.d3 .fila{background:#ffffff !important;border:2px solid #d8e5e2 !important;font-family:DMSans !important}
+body.mu-airbnb .disco{background:${airURI(airSello())} center/100% no-repeat;box-shadow:0 40px 110px rgba(0,0,0,.45)}
+body.mu-airbnb .disco::before{background:radial-gradient(circle,transparent 0 66%,rgba(230,184,102,.18) 66.5% 67.5%,transparent 68%)}
+body.mu-airbnb .disco .lab{left:36%;top:36%;width:28%;height:28%;background:#e6b866 ${airURI(airCasaSvg)} center 56%/62% no-repeat;color:transparent;font-size:0;box-shadow:0 0 0 8px rgba(230,184,102,.18)}
+body.mu-airbnb .disco .lab::after{display:none}
+body.mu-airbnb .fuga{background:radial-gradient(closest-side,rgba(255,170,90,.3),transparent 70%)}
+body.mu-airbnb .velo{background:linear-gradient(90deg,rgba(64,38,31,.95) 0%,rgba(64,38,31,.86) 48%,rgba(64,38,31,.48) 100%)}
+body.mu-airbnb .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(64,38,31,.72),rgba(64,38,31,.95))}
+body.mu-airbnb .franjas{display:none}
+body.mu-airbnb .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal} = H, p = pal;
+    if (DIR === 1) { // noche: edificio con ventanas que se encienden, llavero que se balancea y rutas con pines
+      bg.style.background = `radial-gradient(900px 600px at 82% 18%,${rgba(p.a, .14)},transparent 70%),radial-gradient(800px 500px at 10% 90%,${rgba(p.c, .14)},transparent 70%),linear-gradient(180deg,#0c2b2e,${p.bg})`;
+      const st = Array.from({length: 40}, (_, j) => capa(bg, '', `left:${(j * 137) % 1900 + 10}px;top:${(j * 89) % 380 + 10}px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.4`));
+      capa(bg, '', `left:1260px;top:400px;width:600px;height:700px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#0a2326,#081c1f);box-shadow:0 0 0 2px ${rgba(p.c, .12)}`);
+      capa(bg, '', `left:1180px;top:640px;width:120px;height:460px;background:#08191b`);
+      const ven = [];
+      for (let r = 0; r < 8; r++) for (let k = 0; k < 6; k++) ven.push(capa(bg, '', `left:${1300 + k * 92}px;top:${440 + r * 80}px;width:56px;height:46px;border-radius:4px;background:${(r + k) % 3 ? '#ffd88a' : '#ffb867'};box-shadow:0 0 22px rgba(255,200,110,.55)`));
+      const lv = capa(bg, AIR_ICO.llavero(300, p.a, '#f5fbf9'), 'left:120px;top:-20px;transform-origin:75px 10px');
+      const r1 = linea(bg, 'M150 990C420 860 560 1010 820 880S1080 700 1220 640', rgba(p.c, .55), 5, 9, 0), r2 = linea(bg, 'M520 1060C620 900 760 840 980 860', rgba(p.a, .45), 4, 10, 4);
+      const pines = [[1196, 560, p.b, 0], [950, 780, p.a, 1.5], [130, 930, p.c, 3]].map(([x, y, col, d]) => ({e: capa(bg, AIR_ICO.pin(80, col), `left:${x}px;top:${y}px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))`), d}));
+      AMB.push((t) => { ven.forEach((e, j) => { const s = Math.sin(t * .6 + j * 2.3) + Math.sin(t * .23 + j * .7); e.style.opacity = String(s > .35 ? .95 : s > -.2 ? .45 : .1); });
+        lv.style.transform = `rotate(${Math.sin(t * 1.8) * 10}deg)`; r1(t); r2(t);
+        pines.forEach((q) => { q.e.style.transform = `translateY(${-Math.abs(Math.sin(t * 2 + q.d)) * 16}px)`; });
+        st.forEach((e, j) => { if (j % 3 === 0) e.style.opacity = String(.2 + .5 * Math.abs(Math.sin(t + j))); }); });
+    } else if (DIR === 2) { // tarde: guirnalda de focos, sello de bienvenida que gira y maletas que ruedan
+      bg.style.background = `radial-gradient(1000px 700px at 78% 30%,${rgba(p.c, .22)},transparent 65%),radial-gradient(900px 600px at 10% 90%,${rgba(p.a, .16)},transparent 70%),linear-gradient(170deg,#4c3a2c,${p.bg} 70%)`;
+      const g1 = AIR_FOCOS(H, bg, -40, 1960, 40, 70, 14, '#ffc56b'), g2 = AIR_FOCOS(H, bg, 300, 1700, 170, 50, 10, '#ffdb8a', 2);
+      const sello = capa(bg, `<div style="width:900px;height:900px;border-radius:50%;opacity:.28;background:${airURI(airSello())} center/100% no-repeat"></div>`, 'left:-280px;top:360px');
+      capa(bg, '', `left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#2e2219,#241a12);box-shadow:0 -6px 24px rgba(0,0,0,.3)`);
+      const mal = [[p.c, p.a, 0, 170], [p.b, '#fff6ea', 900, 140], ['#c2643c', p.a, 1500, 160]].map(([col, cin, d, s]) => ({e: capa(bg, AIR_ICO.maleta(s, col, cin), `left:0;top:${1080 - 150 - s + 14}px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))`), d}));
+      const ca = capa(bg, AIR_ICO.casa(170, rgba(p.ink, .16), rgba(p.a, .35), rgba(p.ink, .2)), 'left:1640px;top:300px');
+      AMB.push((t) => { g1(t); g2(t); sello.style.transform = `rotate(${t * 8}deg)`;
+        mal.forEach((m) => { m.e.style.transform = `translateX(${((t * 140 + m.d) % 2400) - 240}px)`; });
+        ca.style.transform = `translateY(${Math.sin(t * 1.2) * 10}px)`; });
+    } else if (DIR === 3) { // tablero del anfitrión: calendario que se llena, curva de ganancias y avisos de reserva
+      bg.style.background = `radial-gradient(1200px 700px at 80% 10%,${rgba(p.a, .08)},transparent 70%),linear-gradient(180deg,#f7faf9,${p.bg})`;
+      capa(bg, '', `inset:0;background-image:radial-gradient(${rgba(p.a, .16)} 2px,transparent 2.5px);background-size:40px 40px`);
+      const cal = capa(bg, '', `left:1360px;top:300px;width:470px;height:420px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(20,50,45,.12);border:2px solid #d8e5e2`);
+      capa(cal, '', `left:0;top:0;right:0;height:64px;border-radius:18px 18px 0 0;background:${p.a}`);
+      const dias = Array.from({length: 35}, (_, j) => capa(cal, '', `left:${22 + (j % 7) * 62}px;top:${86 + Math.floor(j / 7) * 64}px;width:52px;height:52px;border-radius:12px;background:#eef5f3`));
+      const cols = [p.a, p.b, p.c, '#2f7d6d'];
+      const gan = linea(bg, 'M80 1000C300 990 380 920 560 900S820 780 1000 760S1260 600 1340 560', rgba(p.a, .55), 7, 8, 0);
+      const toast = capa(bg, `<div style="display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:16px;background:#fff;box-shadow:0 18px 40px rgba(20,50,45,.18);font-family:Outfit;font-weight:700;font-size:28px;color:${p.ink}"><span style="width:34px;height:34px;border-radius:50%;background:${p.a};display:inline-block"></span>Nueva reserva</div>`, 'left:1390px;top:200px');
+      AMB.push((t) => { const n = Math.floor((t * 4) % 44); dias.forEach((d, j) => { d.style.background = j < n ? cols[(j * 7 + 3) % 4] : '#eef5f3'; d.style.opacity = j < n ? '.85' : '1'; });
+        gan(t); const q = (t % 5) / 5; toast.style.transform = `translateY(${q < .12 ? (1 - q / .12) * -60 : 0}px)`; toast.style.opacity = String(q < .12 ? q / .12 : q > .8 ? Math.max(0, 1 - (q - .8) / .15) : 1); });
+    } else if (DIR === 4) { // hoja de calendario (se ve detrás de las hojas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // terraza al atardecer: cielo naranja, sol que baja al mar, palmeras y focos
+      bg.style.background = `linear-gradient(180deg,#ff9a5a 0%,#e86d4c 30%,#8a3c35 55%,${p.bg} 75%)`;
+      const sol = capa(bg, `<div style="width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fff3c4,#ffd36b 45%,#ff9a5a 80%);box-shadow:0 0 140px rgba(255,211,107,.7)"></div>`, 'left:1180px;top:430px');
+      capa(bg, '', `left:0;right:0;top:700px;bottom:0;background:linear-gradient(180deg,#5a2f2a,#2e1914)`);
+      const brillo = Array.from({length: 9}, (_, j) => capa(bg, '', `left:${1170 + (j % 3) * 40 - j * 6}px;top:${720 + j * 26}px;width:${220 - j * 16}px;height:6px;border-radius:3px;background:rgba(255,211,107,.55)`));
+      const pal1 = capa(bg, AIR_ICO.palmera(520, '#1f100c'), 'left:-30px;top:420px'), pal2 = capa(bg, AIR_ICO.palmera(420, '#1f100c'), 'left:1690px;top:520px;transform:scaleX(-1)');
+      const h1 = pal1.querySelector('.hojas'), h2 = pal2.querySelector('.hojas');
+      const aves = Array.from({length: 4}, (_, j) => capa(bg, svg(60, 24, `<path d="M2 18Q16 2 30 14Q44 2 58 18" fill="none" stroke="#3a1d17" stroke-width="4" stroke-linecap="round"/>`, '', '0 0 60 24'), `left:0;top:${150 + j * 70}px`));
+      const g = AIR_FOCOS(H, bg, -40, 1960, 30, 60, 13, '#ffd36b');
+      const f = H.$('<div class="fuga" style="left:-300px;top:-400px"></div>'); bg.appendChild(f);
+      AMB.push((t) => { const y = Math.sin(t * .25) * 40; sol.style.transform = `translateY(${y}px) scale(${1 + .03 * Math.sin(t * 2)})`;
+        brillo.forEach((e, j) => { e.style.opacity = String(.25 + .45 * Math.abs(Math.sin(t * 2 + j))); e.style.transform = `translateX(${Math.sin(t * 1.5 + j) * 14}px)`; });
+        h1.style.transform = `rotate(${Math.sin(t * 1.1) * 4}deg)`; h2.style.transform = `rotate(${Math.sin(t * 1.1 + 1) * 4}deg)`;
+        aves.forEach((a, j) => { a.style.transform = `translate(${((t * (90 + j * 20) + j * 500) % 2300) - 200}px,${Math.sin(t * 2 + j) * 20}px)`; });
+        g(t); f.style.transform = `translate(${Math.sin(t * .2) * 500 + 700}px,${Math.cos(t * .15) * 160}px)`; f.style.opacity = .5 + .4 * Math.sin(t * .7); });
+    }
+  },
+  // director 1: rutas del viaje que se trazan detrás del texto (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const {pal} = H, R = [['M110 1000C260 860 420 960 600 820', pal.a], ['M1810 150C1640 250 1520 110 1320 210', pal.c], ['M640 80C900 -20 1120 -20 1360 80', pal.b], ['M420 1020C760 950 1140 1060 1500 990', pal.a]];
+    R.forEach(([d, col], i) => {
+      const e = H.$(`<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"><path d="${d}" fill="none" stroke="${rgba(col, .55)}" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" style="filter:drop-shadow(0 0 8px ${rgba(col, .6)})"/></svg>`);
+      c.cam.insertBefore(e, c.cam.firstChild);
+      c.tl.fromTo(e.querySelector('path'), {strokeDashoffset: inverso ? -1 : 1}, {strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut'}, .05 + i * .22);
+    });
+  },
+  // director 3: la curva de ganancias (o las noches reservadas en barras) dentro de la ventana (en DJ era la onda de audio)
+  onda(c, o, H) {
+    const {pal} = H, w = o.w, h = o.h;
+    const grid = Array.from({length: 4}, (_, j) => `<path d="M0 ${(h / 4 * j).toFixed(1)}H${w}" stroke="${rgba(pal.ink, .08)}" stroke-width="2"/>`).join('');
+    if (o.b) {
+      const n = Math.max(8, Math.floor(w / 70)), bw = w / n * .62;
+      const bars = Array.from({length: n}, (_, j) => { const v = .35 + .6 * (j / (n - 1)) * (.75 + .25 * Math.abs(Math.sin(j * 1.7))); return `<rect x="${(j * w / n + (w / n - bw) / 2).toFixed(1)}" y="${(h - v * h).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v * h).toFixed(1)}" rx="6" fill="${j % 3 === 2 ? pal.c : pal.a}"/>`; }).join('');
+      const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${grid}${bars}</svg></div>`);
+      (o.en || c.cam).appendChild(e);
+      c.tl.from(e.querySelectorAll('rect'), {scaleY: 0, transformOrigin: '50% 100%', duration: .6, stagger: .04, ease: 'back.out(1.6)'}, .3);
+      return e;
+    }
+    let d = `M0 ${h * .9}`;
+    for (let x = 0; x <= w; x += 10) { const f = x / w; d += `L${x} ${(h * .9 - f * f * h * .75 - Math.sin(x / 70) * h * .06).toFixed(1)}`; }
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${grid}<path d="${d}" fill="none" stroke="${pal.a}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/></svg></div>`);
+    (o.en || c.cam).appendChild(e);
+    const ps = e.querySelectorAll('path'); c.tl.fromTo(ps[ps.length - 1], {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 1.4, ease: 'power1.inOut'}, .3);
+    return e;
+  },
+  // cortes propios: luz cálida que barre (1), la hoja del calendario que cae (4) y un destello de atardecer (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="left:0;top:0;width:260px;height:1080px;opacity:0;background:linear-gradient(90deg,transparent,rgba(243,198,63,.35) 45%,rgba(255,250,230,.9) 50%,rgba(243,198,63,.35) 55%,transparent);filter:blur(2px)"></div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .34); M.fromTo(b, {x: -260}, {x: 1920, duration: .5, ease: 'power2.inOut'}, t - .34); M.set(b, {opacity: 0}, t + .17);
+      M.fromTo(el, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power2.inOut'}, t - .34); M.set(el, {clipPath: 'none'}, t + .17);
+      return {on: t - .34, off: t + .17, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) {
+      M.fromTo(el, {rotationX: -90, transformOrigin: '50% 0%', transformPerspective: 1800}, {rotationX: 0, duration: .5, ease: 'back.out(1.3)'}, t - .05);
+      M.fromTo(pv, {rotationX: 0, transformOrigin: '50% 100%', transformPerspective: 1800}, {rotationX: 90, duration: .3, ease: 'power2.in'}, t - .35);
+      return {on: t - .35, off: t + .45, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:radial-gradient(circle at 50% 60%,#fff3c4,#ff9a5a 35%,transparent 72%)"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .24, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 3 || DIR === 4 ? String(j + 1).padStart(2, '0') : String(j + 1),
+  chip: {bg: '#2f2a22', ink: '#fffaf3', font: 'Outfit', tt: 'none'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : ''; };
 window.MKT_RGBA = rgba;
 })();

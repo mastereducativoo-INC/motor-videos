@@ -188,6 +188,10 @@ MKT_MUNDOS = {
     # música tecnológica y espacial del kit de Física (Mixkit, gratuita)
     'fisica': dict(nombres=['Laboratorio', 'Átomo', 'Simulador', 'Cuaderno de ejercicios', 'Planetario'],
                    musica=['golem-dance', 'autofahren', 'stylz', 'young-trizzy', 'feedback-dreams']),
+    # 9 dic 2026 (Air b&b): mundo hecho desde cero con el kit del nicho (departamento, maletas, calendario, atardecer);
+    # música de viaje del kit de Airbnb (Mixkit, gratuita; se baja sola con musica/catalogo.json)
+    'airbnb': dict(nombres=['Departamento listo', 'Llegada del huésped', 'Panel del anfitrión', 'Calendario lleno', 'Terraza al atardecer'],
+                   musica=['the-clique', 'spanish-heart', 'dance-zero', 'forbidden', 'a-night-to-remember']),
 }
 
 
