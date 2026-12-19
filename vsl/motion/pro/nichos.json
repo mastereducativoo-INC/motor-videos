@@ -1110,7 +1110,7 @@
       ["#f5f2ea", "#ffffff", "#1c1b22", "#5e5b66", "#d1495b", "#2b59c3", "#e3ded2", "#ffffff", "rgba(30,30,40,.12)"],
       ["#121a33", "#1a2442", "#fbf6ee", "#c6cbe0", "#ff9f43", "#ffd166", "#2c3863", "#121a33", "rgba(4,6,16,.58)"],
       ["#1b0f2b", "#26163b", "#fbf6ff", "#d2c6e6", "#ff5fa2", "#ffb347", "#3d2a5c", "#1b0f2b", "rgba(8,4,14,.58)"],
-      ["#f8eee4", "#fffaf4", "#2a1a12", "#6b5548", "#c0392b", "#d98e04", "#ecd9c6", "#ffffff", "rgba(80,40,20,.12)"],
+      ["#1e1410", "#2b1d16", "#fff5ea", "#e3cbb5", "#e8a33a", "#e0503a", "#4a3428", "#1e1410", "rgba(8,4,2,.6)"],
       ["#2a0a0f", "#3a1016", "#fff5f2", "#e8c3c3", "#ffc145", "#ff6b35", "#5c1a24", "#2a0a0f", "rgba(14,2,4,.58)"]
     ],
     "letras": [{"ft": "DMSerif", "fw": 400, "fb": "Archivo", "fn": "Oswald", "fk": "Marker", "ls": "-.005em"}, {"ft": "Epilogue", "fw": 800, "fb": "Archivo", "fn": "Epilogue", "fk": "Caveat", "ls": "-.02em"}, {"ft": "Oswald", "fw": 600, "fb": "Manrope", "fn": "Oswald", "fk": "Marker", "ls": ".01em"}],
@@ -1175,7 +1175,7 @@
       ["#2a1233", "#371a44", "#fff8f0", "#e1cbe0", "#ffb84d", "#c86bfa", "#4c2a5e", "#2a1233", "rgba(12,4,16,.58)"],
       ["#fbf6e9", "#fffdf6", "#231c12", "#6b604c", "#ff6b35", "#5b4bff", "#efe5cc", "#ffffff", "rgba(70,55,20,.12)"],
       ["#12123a", "#1b1b52", "#f6f6ff", "#c4c4ea", "#4d7cff", "#ff5fa2", "#2c2c70", "#12123a", "rgba(4,4,20,.58)"],
-      ["#f3eefc", "#ffffff", "#22183a", "#625a7a", "#8b5cf6", "#f59e0b", "#e2d9f5", "#ffffff", "rgba(50,30,90,.12)"],
+      ["#1a1430", "#251d44", "#f8f5ff", "#cfc6ea", "#a78bfa", "#ffb347", "#3a2f66", "#1a1430", "rgba(6,4,16,.58)"],
       ["#2b0b2a", "#3b1239", "#fff5fb", "#e7c3dd", "#ff4fa3", "#ffd34e", "#5a1f55", "#2b0b2a", "rgba(14,2,14,.58)"]
     ],
     "letras": [{"ft": "Manrope", "fw": 800, "fb": "DMSans", "fn": "Manrope", "fk": "Caveat", "ls": "-.02em"}, {"ft": "Bricolage", "fw": 800, "fb": "Manrope", "fn": "Bricolage", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Sora", "fw": 800, "fb": "DMSans", "fn": "Sora", "fk": "Caveat", "ls": "-.02em"}],
@@ -1240,7 +1240,7 @@
       ["#f6f3ee", "#ffffff", "#1d222b", "#5c6470", "#c0582a", "#1f6fd1", "#e5dfd4", "#ffffff", "rgba(40,35,30,.12)"],
       ["#2a160c", "#3a1f12", "#fff5ec", "#e6c9b2", "#f0a35c", "#58c4ff", "#5a3220", "#2a160c", "rgba(12,5,2,.58)"],
       ["#121820", "#1b232e", "#f4f7fa", "#bfc8d4", "#4fc3f7", "#ffb347", "#2f3a48", "#121820", "rgba(0,0,0,.6)"],
-      ["#f2f6fb", "#ffffff", "#16233a", "#566479", "#ff6b2c", "#2a62c9", "#dbe4ef", "#ffffff", "rgba(20,40,80,.12)"],
+      ["#101c2c", "#18283d", "#f2f7fc", "#b9c6d6", "#ff7a2e", "#4fb3ff", "#2a3d56", "#101c2c", "rgba(2,6,14,.6)"],
       ["#0a2338", "#103050", "#f2f9ff", "#b3cde3", "#ffb02e", "#5ad1ff", "#1c4568", "#0a2338", "rgba(2,8,18,.58)"]
     ],
     "letras": [{"ft": "Outfit", "fw": 800, "fb": "Archivo", "fn": "Outfit", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Rajdhani", "fw": 700, "fb": "Manrope", "fn": "Rajdhani", "fk": "Caveat", "ls": ".01em"}, {"ft": "Unbounded", "fw": 700, "fb": "Archivo", "fn": "Oswald", "fk": "Kalam", "ls": "-.03em"}],
