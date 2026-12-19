@@ -1095,5 +1095,135 @@
       "Huevo decorado estilo Fabergé dorado con detalles rojos.",
       "Cuaderno de espiral abierto con letras cirílicas escritas a mano."
     ]
+  },
+  "guitarra": {
+    "nombre": "Guitarra",
+    "detecta": "guitarr",
+    "disenos": ["Escenario de rock", "Taller del luthier", "Mástil y trastes", "Amplificador vintage", "Tablatura", "Fogata acústica", "Pedalera", "Tienda de guitarras", "Gran concierto"],
+    "firma": "cuerdas",
+    "emblema": "guitarra",
+    "paletas": [
+      ["#1a0d0a", "#2a1510", "#fff6ec", "#e6cdb8", "#f29a2e", "#e8413c", "#4a2a1e", "#1a0d0a", "rgba(10,4,2,.6)"],
+      ["#f7efe3", "#fffaf2", "#2b1d14", "#6e5a48", "#b8561e", "#c8102e", "#e8d8c0", "#ffffff", "rgba(70,40,15,.13)"],
+      ["#2a1208", "#3a1a0c", "#fff4e6", "#e8c9a8", "#ffb347", "#d9482b", "#5a2c14", "#2a1208", "rgba(14,5,2,.58)"],
+      ["#141414", "#1f1f1f", "#f7f3ea", "#c9c2b4", "#e8b64a", "#d7263d", "#333333", "#141414", "rgba(0,0,0,.6)"],
+      ["#f5f2ea", "#ffffff", "#1c1b22", "#5e5b66", "#d1495b", "#2b59c3", "#e3ded2", "#ffffff", "rgba(30,30,40,.12)"],
+      ["#121a33", "#1a2442", "#fbf6ee", "#c6cbe0", "#ff9f43", "#ffd166", "#2c3863", "#121a33", "rgba(4,6,16,.58)"],
+      ["#1b0f2b", "#26163b", "#fbf6ff", "#d2c6e6", "#ff5fa2", "#ffb347", "#3d2a5c", "#1b0f2b", "rgba(8,4,14,.58)"],
+      ["#f8eee4", "#fffaf4", "#2a1a12", "#6b5548", "#c0392b", "#d98e04", "#ecd9c6", "#ffffff", "rgba(80,40,20,.12)"],
+      ["#2a0a0f", "#3a1016", "#fff5f2", "#e8c3c3", "#ffc145", "#ff6b35", "#5c1a24", "#2a0a0f", "rgba(14,2,4,.58)"]
+    ],
+    "letras": [{"ft": "DMSerif", "fw": 400, "fb": "Archivo", "fn": "Oswald", "fk": "Marker", "ls": "-.005em"}, {"ft": "Epilogue", "fw": 800, "fb": "Archivo", "fn": "Epilogue", "fk": "Caveat", "ls": "-.02em"}, {"ft": "Oswald", "fw": 600, "fb": "Manrope", "fn": "Oswald", "fk": "Marker", "ls": ".01em"}],
+    "trs": [
+      ["rasgueo", "fundido", "lateral", "rasgueo"],
+      ["zoom", "rasgueo", "sube", "fundido"],
+      ["rasgueo", "barrido", "rasgueo", "zoom"],
+      ["fundido", "rasgueo", "lateral", "sube"],
+      ["rasgueo", "zoom", "rasgueo", "fundido"],
+      ["sube", "rasgueo", "barrido", "rasgueo"],
+      ["rasgueo", "lateral", "fundido", "rasgueo"],
+      ["zoom", "rasgueo", "sube", "rasgueo"],
+      ["rasgueo", "fundido", "rasgueo", "barrido"]
+    ],
+    "musica": ["carry-on", "wind-leaves", "super-strong", "hiding-under", "summer-fun", "lust", "take-this-higher", "i-can-hear-your-heartbeat", "our-ups-and-downs"],
+    "vocab": [
+      ["expediente\\s*n[ºo°]", "Lección Nº"],
+      ["índice de anexos", "Índice de lecciones"],
+      ["\\banexo\\b", "Lección"],
+      ["(recibo|nota) de honorarios", "Tu avance en la guitarra"],
+      ["honorarios", "lecciones"],
+      ["agenda del despacho", "Plan de 90 días"],
+      ["confidencial", "Exclusivo"],
+      ["firma del titular", "¡A tocar!"],
+      ["constancia de compra", "Compra confirmada"],
+      ["registro de miembros", "Registro de alumnos"],
+      ["\\bdespacho\\b", "estudio"]
+    ],
+    "fondos": [
+      "Escenario de concierto de rock con reflectores cálidos naranjas y humo, una guitarra eléctrica en su soporte al centro y amplificadores detrás, sin público en primer plano. Espacio libre a la izquierda.",
+      "Taller de luthier con guitarras acústicas sin terminar colgadas, herramientas de madera, virutas sobre el banco y luz cálida de ventana.",
+      "Primer plano del mástil de una guitarra eléctrica con trastes, cuerdas brillantes y una mano tocando un acorde, fondo desenfocado cálido.",
+      "Amplificador de guitarra vintage color crema con perillas doradas y una guitarra eléctrica sunburst recargada, sobre madera oscura, luz cálida.",
+      "Atril con una partitura de tablatura de guitarra, una guitarra acústica al lado y una lámpara cálida, vista limpia y ordenada.",
+      "Fogata en la playa al atardecer con una guitarra acústica recargada en un tronco, cielo naranja y morado.",
+      "Pedalera de efectos de guitarra con pedales de colores, cables y luces LED encendidas, sobre un piso de escenario, vista desde arriba.",
+      "Tienda de guitarras con una pared llena de guitarras eléctricas y acústicas de colores colgadas, luz cálida y piso de madera.",
+      "Gran escenario de concierto visto desde atrás del guitarrista, luces de colores y un estadio iluminado al fondo, desenfocado."
+    ],
+    "objetos": [
+      "Guitarra acústica de madera natural con boca redonda.",
+      "Guitarra eléctrica estilo Stratocaster color sunburst.",
+      "Puñado de púas de guitarra de colores.",
+      "Afinador digital de clip para guitarra con pantalla encendida.",
+      "Cejilla (capo) de guitarra metálica.",
+      "Amplificador pequeño de guitarra color crema estilo vintage.",
+      "Pedal de efectos de guitarra rojo con perillas.",
+      "Sobre de cuerdas de guitarra con cuerdas metálicas enrolladas."
+    ]
+  },
+  "canva": {
+    "nombre": "Canva",
+    "detecta": "\\bcanva\\b",
+    "disenos": ["Estudio creativo", "Lienzo en blanco", "Paleta de colores", "Feed de Instagram", "Tablero de inspiración", "Oficina creativa", "Plantillas", "Marca personal", "Presentación final"],
+    "firma": "lienzo",
+    "emblema": "cursor",
+    "paletas": [
+      ["#1d1040", "#28175a", "#fbf8ff", "#d3c8f0", "#a66bff", "#ff6fb1", "#3b2a73", "#1d1040", "rgba(8,4,20,.58)"],
+      ["#f6f4fb", "#ffffff", "#1e1838", "#5f5a78", "#7d2ae8", "#ff5c8a", "#e4e0f0", "#ffffff", "rgba(40,30,80,.12)"],
+      ["#0f1733", "#17214a", "#f8f9ff", "#c5cbe6", "#ff7a59", "#ffc845", "#2a3566", "#0f1733", "rgba(3,6,18,.58)"],
+      ["#fdf1f5", "#ffffff", "#2b1622", "#74566a", "#e83e8c", "#6c5ce7", "#f3dbe5", "#ffffff", "rgba(90,30,60,.12)"],
+      ["#2a1233", "#371a44", "#fff8f0", "#e1cbe0", "#ffb84d", "#c86bfa", "#4c2a5e", "#2a1233", "rgba(12,4,16,.58)"],
+      ["#fbf6e9", "#fffdf6", "#231c12", "#6b604c", "#ff6b35", "#5b4bff", "#efe5cc", "#ffffff", "rgba(70,55,20,.12)"],
+      ["#12123a", "#1b1b52", "#f6f6ff", "#c4c4ea", "#4d7cff", "#ff5fa2", "#2c2c70", "#12123a", "rgba(4,4,20,.58)"],
+      ["#f3eefc", "#ffffff", "#22183a", "#625a7a", "#8b5cf6", "#f59e0b", "#e2d9f5", "#ffffff", "rgba(50,30,90,.12)"],
+      ["#2b0b2a", "#3b1239", "#fff5fb", "#e7c3dd", "#ff4fa3", "#ffd34e", "#5a1f55", "#2b0b2a", "rgba(14,2,14,.58)"]
+    ],
+    "letras": [{"ft": "Syne", "fw": 700, "fb": "DMSans", "fn": "Syne", "fk": "Caveat", "ls": "-.01em"}, {"ft": "Bricolage", "fw": 800, "fb": "Manrope", "fn": "Bricolage", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Sora", "fw": 800, "fb": "DMSans", "fn": "Sora", "fk": "Caveat", "ls": "-.02em"}],
+    "trs": [
+      ["capas", "fundido", "lateral", "capas"],
+      ["zoom", "capas", "sube", "fundido"],
+      ["capas", "barrido", "capas", "zoom"],
+      ["fundido", "capas", "lateral", "sube"],
+      ["capas", "zoom", "capas", "fundido"],
+      ["sube", "capas", "barrido", "capas"],
+      ["capas", "lateral", "fundido", "capas"],
+      ["zoom", "capas", "sube", "capas"],
+      ["capas", "fundido", "capas", "barrido"]
+    ],
+    "musica": ["cat-walk", "gear", "let-s-move", "savana", "friday-routine", "you-re-somewhere-in-between", "forbidden-apple", "getting-older", "slow-trance-morning"],
+    "vocab": [
+      ["expediente\\s*n[ºo°]", "Lección Nº"],
+      ["índice de anexos", "Índice de lecciones"],
+      ["\\banexo\\b", "Lección"],
+      ["(recibo|nota) de honorarios", "Tu avance en Canva"],
+      ["honorarios", "lecciones"],
+      ["agenda del despacho", "Plan de 90 días"],
+      ["confidencial", "Exclusivo"],
+      ["firma del titular", "¡A diseñar!"],
+      ["constancia de compra", "Compra confirmada"],
+      ["registro de miembros", "Registro de alumnos"],
+      ["\\bdespacho\\b", "estudio"]
+    ],
+    "fondos": [
+      "Estudio de diseño moderno y luminoso con un monitor grande mostrando un diseño colorido de redes sociales, plantas y luz natural, escritorio ordenado. Espacio libre a la izquierda.",
+      "Lienzo digital en blanco en la pantalla de una laptop sobre un escritorio blanco minimalista, con muestras de color pastel alrededor, vista desde arriba.",
+      "Abanico de muestras de color abierto en tonos morado, rosa, naranja y azul sobre una mesa clara, con lápices de colores, luz suave.",
+      "Smartphone en una mano mostrando un feed de Instagram con publicaciones de diseño coloridas y ordenadas, fondo desenfocado de café moderno.",
+      "Tablero de inspiración en la pared con impresiones de diseños, muestras de color, tipografías y notas adhesivas de colores, luz cálida.",
+      "Oficina creativa con dos pantallas mostrando diseños gráficos coloridos, una tableta gráfica con lápiz y una taza de café, luz de atardecer.",
+      "Pantalla de computadora llena de plantillas de diseño coloridas en cuadrícula (posts, historias, presentaciones), escritorio moderno.",
+      "Mesa con tarjetas de presentación, papelería y un logo impresos de una misma marca en morado y rosa, vista desde arriba, estilo elegante.",
+      "Sala de juntas moderna con una pantalla grande mostrando una presentación de diseño colorida, sillas vacías y luz natural."
+    ],
+    "objetos": [
+      "Tableta gráfica negra con su lápiz digital.",
+      "Laptop abierta mostrando un diseño colorido en pantalla.",
+      "Abanico de muestras de color abierto en tonos morado, rosa y naranja.",
+      "Smartphone mostrando un feed de redes sociales con diseños coloridos.",
+      "Cuaderno de bocetos abierto con logotipos dibujados a mano.",
+      "Taza de café blanca con arte latte en forma de corazón.",
+      "Set de marcadores de colores en abanico.",
+      "Pila de tarjetas de presentación impresas en morado y rosa."
+    ]
   }
 }

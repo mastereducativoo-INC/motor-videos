@@ -5,7 +5,8 @@
 // Sobre cualquiera de los 9 diseños pone el NICHO con FOTOS reales del Laboratorio (no dibujos):
 //   · fondo: la foto hiperrealista del diseño (kf0–kf8) con movimiento lento de cámara y un velo para que el texto se lea
 //   · firma del nicho encima del fondo: ondas de voz y reflectores (canto), burbujas suaves (bebés), fórmulas de gis (matemáticas),
-//     átomo y ondas (física), ruta con pines (airbnb), círculos que respiran y pétalos (yoga facial), letras cirílicas y nieve (ruso)
+//     átomo y ondas (física), ruta con pines (airbnb), círculos que respiran y pétalos (yoga facial), letras cirílicas y nieve (ruso),
+//     mástil con cuerdas que vibran y púas (guitarra), formas con su caja de selección y cursor (canva)
 //   · objetos reales del nicho (ko1–ko8, recortados) que flotan en las orillas de cada escena, sin tapar ningún texto ni imagen
 //   · ráfaga del nicho en los momentos clave (notas musicales, corazones, símbolos matemáticos)
 //   · transiciones propias del nicho, paleta, letras y vocabulario del nicho (la música la elige temas.kit_de)
@@ -52,6 +53,9 @@ const EMB = {
   casa: (h, col) => svg(h, h, `<path d="M8 38L40 10l32 28" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34v38h48V34" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="50" r="7" fill="none" stroke="${col}" stroke-width="5"/><path d="M40 57v10" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`, '0 0 80 80'),
   loto: (h, col) => svg(h * 1.2, h, `<g fill="none" stroke="${col}" stroke-width="4.5" stroke-linejoin="round"><path d="M48 70C36 56 36 30 48 12c12 18 12 44 0 58z"/><path d="M46 70C30 66 18 50 18 30c16 4 26 20 28 40z"/><path d="M50 70c16-4 28-20 28-40-16 4-26 20-28 40z"/><path d="M44 72C26 74 10 66 4 54c14-4 30 4 40 18zM52 72c18 2 34-6 40-18-14-4-30 4-40 18z"/></g>`, '0 0 96 80'),
   cupula: (h, col) => svg(h * .8, h, `<path d="M32 4v8" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M32 12c-14 10-22 18-22 28 0 8 10 12 22 12s22-4 22-12c0-10-8-18-22-28z" fill="${col}"/><rect x="14" y="52" width="36" height="24" rx="2" fill="none" stroke="${col}" stroke-width="4.5"/><path d="M26 76V64a6 6 0 0112 0v12" fill="none" stroke="${col}" stroke-width="4"/>`, '0 0 64 80'),
+  // 19 dic 2026: Guitarra y Canva
+  guitarra: (h, col) => svg(h * .42, h, `<rect x="15" y="2" width="8" height="10" rx="2" fill="${col}"/><rect x="17" y="10" width="4" height="34" fill="${col}"/><path d="M19 40c-8 0-12 6-10 12-6 3-8 10-5 16 3 7 10 10 15 10s12-3 15-10c3-6 1-13-5-16 2-6-2-12-10-12z" fill="${col}"/><circle cx="19" cy="56" r="4.5" fill="#ffffff" opacity=".9"/><rect x="13" y="66" width="12" height="3" rx="1.5" fill="#ffffff" opacity=".9"/>`, '0 0 38 80'),
+  cursor: (h, col) => svg(h * .9, h, `<path d="M10 6l44 30-19 5 11 23-9 4-11-23-16 13z" fill="${col}"/><path d="M58 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${col}"/>`, '0 0 72 80'),
   compas: (h, col) => svg(h * .8, h, `<circle cx="32" cy="10" r="7" fill="${col}"/><path d="M29 16L8 76M35 16l21 60" stroke="${col}" stroke-width="5.5" stroke-linecap="round"/><path d="M14 56c10 6 26 6 36 0" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`, '0 0 64 80'),
 };
 X.KIT = {nicho: NICHO, v, foto: true, icono: (h, col) => (EMB[K.emblema] || EMB.compas)(h, col)};
@@ -218,6 +222,57 @@ const FIRMA = {
       nieve.forEach((q) => { const y = ((q.y0 + t * q.vel) % 1200 + 1200) % 1200 - 60; q.e.style.transform = `translate(${Math.sin(t * .8 + q.f) * 26}px,${y}px)`; });
     };
   },
+  // ---------------- 19 dic 2026 (Christian: «ayúdame a crear el kit de guitarra… sucede lo mismo con canva»): 2 nichos nuevos ----------------
+  cuerdas: (L) => { // guitarra: un mástil en la orilla con 6 cuerdas que vibran y trastes que corren, púas que flotan del otro lado y diagramas de acordes que aparecen y se borran
+    const izq = v % 2 === 0, mx = izq ? 0 : 1790;
+    const madera = CLARO ? rgba(P.ink, .1) : rgba('#ffffff', .06);
+    const mastil = capa(L, '', `left:${mx}px;top:0;width:130px;height:1080px;background:linear-gradient(90deg,transparent,${madera} 18%,${madera} 82%,transparent);overflow:hidden`);
+    const trastes = Array.from({length: 9}, (_, j) => { const e = $(`<i style="position:absolute;left:14px;width:102px;height:5px;border-radius:3px;background:${rgba(P.b === P.bg ? P.a : P.b, CLARO ? .7 : .55)}"></i>`); mastil.appendChild(e); return e; });
+    const marcas = Array.from({length: 4}, () => { const e = $(`<i style="position:absolute;left:57px;width:16px;height:16px;border-radius:50%;background:${rgba(P.a, .45)}"></i>`); mastil.appendChild(e); return e; });
+    const cs = capa(mastil, svg(130, 1080, Array.from({length: 6}, (_, j) => `<path class="cu${j}" fill="none" stroke="${j < 3 ? P.a : (CLARO ? P.ink : '#ffffff')}" stroke-width="${3.6 - j * .4}" stroke-linecap="round" opacity="${CLARO ? .55 : .6}"/>`).join(''), '0 0 130 1080'), 'left:0;top:0');
+    const cu = [...cs.querySelectorAll('path')];
+    const pua = (s, col) => svg(s * .86, s, `<path d="M21 46C10 34 2 20 4 11 6 3 14 1 21 1s15 2 17 10c2 9-6 23-17 35z" fill="${col}"/><path d="M12 10c4-3 14-3 18 0" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".55" fill="none"/>`, '0 0 42 48');
+    const px0 = izq ? 1700 : 30;
+    const puas = Array.from({length: 10}, (_, j) => ({e: capa(L, pua(38 + r() * 30, rgba([P.a, P.c, '#f4c542'][j % 3], .72)), `left:${px0 + r() * 180}px;top:0`), y0: r() * 1200, vel: 16 + r() * 20, f: r() * 6, g: -30 + r() * 60}));
+    // diagramas de acordes (6 cuerdas × 4 trastes con sus dedos) en las esquinas libres
+    const ACORDES = [['Do', [[1, 1], [2, 3], [3, 4]]], ['Sol', [[0, 2], [1, 1], [5, 2]]], ['Re', [[3, 1], [4, 2], [5, 1]]], ['Mi', [[1, 1], [2, 1], [3, 0]]], ['La', [[2, 1], [3, 1], [4, 1]]], ['Mim', [[1, 1], [2, 1]]]];
+    const tinta = CLARO ? rgba(P.ink, .38) : rgba('#ffffff', .4);
+    const diag = ([n, dd]) => `<div style="text-align:center"><b style="font:700 30px ${LET.fn},sans-serif;color:${tinta}">${n}</b>${svg(110, 120, `${[0, 1, 2, 3, 4, 5].map((c) => `<line x1="${10 + c * 18}" y1="8" x2="${10 + c * 18}" y2="112" stroke="${tinta}" stroke-width="2"/>`).join('')}${[0, 1, 2, 3, 4].map((t) => `<line x1="10" y1="${8 + t * 26}" x2="100" y2="${8 + t * 26}" stroke="${tinta}" stroke-width="${t ? 2 : 6}"/>`).join('')}${dd.map(([c, t]) => `<circle cx="${10 + c * 18}" cy="${21 + t * 26}" r="8" fill="${rgba(P.a, .85)}"/>`).join('')}`, '0 0 110 120')}</div>`;
+    const lug = izq ? [[1690, 40], [1690, 860]] : [[180, 40], [180, 860]];
+    const ac = lug.map(([x, y], j) => ({e: capa(L, diag(ACORDES[(j + v * 2) % ACORDES.length]), `left:${x}px;top:${y}px`), f: j * 1.9}));
+    let toque = 0;
+    return (t) => {
+      const desp = (t * 60) % 120;
+      trastes.forEach((e, j) => { e.style.top = ((j * 120 + desp) % 1080) + 'px'; });
+      marcas.forEach((e, j) => { e.style.top = (((j * 2 + 1) * 120 + 52 + desp) % 1080) + 'px'; });
+      const golpe = (t % 2.2) / 2.2, amp = 18 * Math.exp(-golpe * 5);
+      cu.forEach((pp, j) => { const x = 22 + j * 17; let d = ''; for (let y = 0; y <= 1080; y += 24) { const dx = Math.sin(y / 1080 * Math.PI) * amp * Math.sin(t * (38 + j * 6) + j) * (1 - j * .08); d += (y ? 'L' : 'M') + (x + dx).toFixed(1) + ' ' + y; } pp.setAttribute('d', d); });
+      puas.forEach((q) => { const y = ((q.y0 - t * q.vel) % 1300 + 1300) % 1300 - 120; q.e.style.transform = `translate(${Math.sin(t * .6 + q.f) * 18}px,${y}px) rotate(${q.g + Math.sin(t * .9 + q.f) * 22}deg)`; });
+      ac.forEach((q) => { const ph = ((t * .24 + q.f) % 3) / 3; q.e.style.opacity = ph < .18 ? ph / .18 : ph < .78 ? 1 : 1 - (ph - .78) / .22; q.e.style.transform = `scale(${ph < .18 ? .85 + ph / .18 * .15 : 1})`; });
+    };
+  },
+  lienzo: (L) => { // canva: formas de colores con su caja de selección (asas en las esquinas) que se agrandan, un cursor que las va tocando, guías de alineación rosas y muestras de color
+    const guia = CLARO ? '#ff3e9d' : '#ff6fb8';
+    const G = [150, 1770].map((x) => capa(L, '', `left:${x}px;top:0;width:2px;height:1080px;background:${guia};opacity:0`));
+    const FORMAS = ['<circle cx="50" cy="50" r="44"/>', '<rect x="8" y="8" width="84" height="84" rx="16"/>', '<path d="M50 6l12 30 32 2-25 21 8 32-27-18-27 18 8-32L6 38l32-2z"/>', '<path d="M50 8l44 80H6z"/>', '<path d="M50 90C20 66 6 48 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 16-14 34-44 58z"/>'];
+    const pos = [[20, 140], [1790, 120], [24, 560], [1784, 520], [30, 900], [1790, 880]];
+    const fs = pos.map(([x, y], j) => { const s = 96 + (j % 3) * 14, col = [P.a, P.c, '#ffc845', '#4d7cff', '#ff7a59'][(j + v) % 5];
+      const e = capa(L, `<div style="position:relative;width:${s}px;height:${s}px">${svg(s, s, `<g fill="${rgba(col, .78)}">${FORMAS[(j + v) % FORMAS.length]}</g>`, '0 0 100 100')}<div class="sel" style="position:absolute;inset:-10px;border:2.5px solid ${P.a === '#ffffff' ? P.c : '#8b5cf6'};border-radius:4px">${[[-7, -7], [-7, 'r'], ['b', -7], ['b', 'r']].map(([tp, lf]) => `<i style="position:absolute;${tp === 'b' ? 'bottom:-7px' : 'top:-7px'};${lf === 'r' ? 'right:-7px' : 'left:-7px'};width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #8b5cf6"></i>`).join('')}</div></div>`, `left:${x}px;top:${y}px`);
+      return {e, sel: e.querySelector('.sel'), f: j * 1.1, s}; });
+    const cur = capa(L, svg(40, 46, `<path d="M4 3l30 20-13 3 8 16-6 3-8-16-11 9z" fill="#ffffff" stroke="#1e1838" stroke-width="2.5" stroke-linejoin="round"/>`, '0 0 40 46'), 'left:0;top:0;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))');
+    const SW = ['#7d2ae8', '#ff5c8a', '#ffc845', '#4d7cff', '#ff7a59', '#a66bff'];
+    const sx = v % 2 ? 1500 : 240;
+    const mu = capa(L, `<div style="display:flex;gap:10px;padding:10px 12px;border-radius:16px;background:${rgba(CLARO ? '#ffffff' : P.sup, .75)};box-shadow:0 8px 24px ${rgba('#000000', .18)}">${SW.map((c) => `<i style="width:30px;height:30px;border-radius:50%;background:${c};display:block"></i>`).join('')}</div>`, `left:${sx}px;top:1000px`);
+    return (t) => {
+      const k = Math.floor(t / 1.6) % fs.length, ph = (t % 1.6) / 1.6;
+      fs.forEach((q, j) => { const act = j === k; q.sel.style.opacity = act ? (ph < .12 ? ph / .12 : 1) : 0;
+        const sc = act ? 1 + .14 * Math.sin(Math.min(1, ph / .6) * Math.PI) : 1; q.e.style.transform = `translateY(${Math.sin(t * .7 + q.f) * 10}px) scale(${sc.toFixed(3)}) rotate(${Math.sin(t * .4 + q.f) * 5}deg)`; });
+      const [ax, ay] = pos[(k + fs.length - 1) % fs.length], [bx, by] = pos[k], e = Math.min(1, ph / .35), ee = e * e * (3 - 2 * e);
+      cur.style.transform = `translate(${(ax + (bx - ax) * ee + 70).toFixed(1)}px,${(ay + (by - ay) * ee + 70).toFixed(1)}px)`;
+      G.forEach((g, j) => { g.style.opacity = (j === (bx > 900 ? 1 : 0) && ph > .3 && ph < .7) ? .55 : 0; });
+      mu.style.opacity = (.55 + .45 * Math.abs(Math.sin(t * .5))).toFixed(2); mu.style.transform = `translateY(${Math.sin(t * .8) * 6}px)`;
+    };
+  },
 };
 X.alMontar.push(({bg: B}) => {
   const L = $('<div class="kbg"></div>'); B.appendChild(L); L.style.background = P.bg;
@@ -243,7 +298,8 @@ const vocab = (raiz) => { if (!PAL.length) return; const w = document.createTree
   while ((n = w.nextNode())) { let t = n.nodeValue; if (!t || t.length < 4) continue; PAL.forEach(([re, nv]) => { t = t.replace(re, (m) => (m === m.toUpperCase() ? nv.toUpperCase() : nv)); }); if (t !== n.nodeValue) n.nodeValue = t; } };
 const objetos = () => Array.from({length: 8}, (_, j) => (VER.ilus ? 'ki' : 'ko') + (j + 1)).filter((k) => IM[k] && IM[k].ok);  // ilus: solo las ilustraciones 3D (nunca se mezclan con fotos)  // se miden al armar cada escena (las imágenes cargan después)
 const SIMB = {ondas: ['♪', '♫', '♬', '♩'], burbujas: ['♥', '★', '♥', '✿'], formulas: ['+', '×', '=', 'π', '√', '÷', '∑'], mates: ['+', '×', '=', 'π', '√', '÷', '%', '∑', '★'],
-  campos: ['λ', 'Ω', 'Δ', '∞', 'π', '★'], viajes: ['★', '♥', '★', '✦'], respira: ['✿', '❀', '✦', '♥'], cirilico: ['Я', 'Ж', 'Д', 'Ф', 'Щ', '★']}[K.firma] || ['★'];
+  campos: ['λ', 'Ω', 'Δ', '∞', 'π', '★'], viajes: ['★', '♥', '★', '✦'], respira: ['✿', '❀', '✦', '♥'], cirilico: ['Я', 'Ж', 'Д', 'Ф', 'Щ', '★'],
+  cuerdas: ['♪', '♫', '★', '♬', '⚡'], lienzo: ['✦', '★', '♥', '●', '▲', '■']}[K.firma] || ['★'];
 function rafaga(c, x, y, at) { const {cam, tl} = c;
   for (let j = 0; j < 14; j++) { const e = $(`<i class="kel" style="position:absolute;left:${x}px;top:${y}px;font-style:normal;font-family:${LET.fk},serif;font-weight:700;font-size:${34 + r() * 40}px;color:${[P.a, P.c, P.ink][j % 3]};z-index:3;pointer-events:none">${SIMB[j % SIMB.length]}</i>`);
     cam.appendChild(e); const ang = -Math.PI / 2 + (r() - .5) * 2.2, d = 180 + r() * 260;
@@ -263,7 +319,7 @@ X.alEscena.push((c) => {
       backgroundSize: '100% 100%,100% 100%,53px 53px,53px 53px', backgroundPosition: '0 50%,50% 0,0 0,0 0', backgroundRepeat: 'no-repeat,no-repeat,repeat,repeat', borderColor: P.a});
     const sh = e.nextElementSibling; if (sh && /rgba\(0, 0, 0/.test(sh.style.background || '')) sh.style.background = `linear-gradient(180deg,${P.bg} 0%,transparent 22%)`; });
   // 1c) 7 dic: en los nichos nuevos (física, airbnb, yoga facial, ruso) el tablero en perspectiva del diseño Tablero se quita (era de ajedrez)
-  if (['campos', 'viajes', 'respira', 'cirilico'].includes(K.firma)) [...cam.querySelectorAll('div')].forEach((e) => { if (e.children.length !== 64 || getComputedStyle(e).display !== 'grid') return;
+  if (['campos', 'viajes', 'respira', 'cirilico', 'cuerdas', 'lienzo'].includes(K.firma)) [...cam.querySelectorAll('div')].forEach((e) => { if (e.children.length !== 64 || getComputedStyle(e).display !== 'grid') return;
     e.style.display = 'none'; const sh = e.nextElementSibling; if (sh && !sh.children.length && !String(sh.textContent || '').trim()) sh.style.display = 'none'; });
   // 2) objetos reales del nicho en las orillas, solo donde no tapan nada (se mide con la escena ya armada)
   const OBJ = objetos();
@@ -343,5 +399,19 @@ X.TRX.nieve = ({M, t, FX}) => { // ruso: una ventisca blanca con letras cirílic
   const AB = ['Я', 'Ж', 'Д', 'Ф', 'Щ', 'Б', 'Ю', 'Л'];
   const e = una('nie', FX, `<div class="abs" style="left:-2700px;top:-300px;width:2500px;height:1680px;z-index:5;transform:skewX(-10deg);background:${CLARO ? '#ffffff' : '#eef3fb'};overflow:hidden;box-shadow:0 0 0 30px ${P.a}">${Array.from({length: 46}, (_, j) => j % 3 ? `<i style="position:absolute;left:${(j * 53) % 2400}px;top:${(j * 137) % 1600}px;width:${10 + (j % 5) * 6}px;height:${10 + (j % 5) * 6}px;border-radius:50%;background:${rgba(P.b, .9)}"></i>` : `<b style="position:absolute;left:${(j * 53) % 2400}px;top:${(j * 137) % 1600}px;font:900 ${90 + (j % 4) * 30}px Rubik,serif;color:${rgba(P.a, .5)}">${AB[j % AB.length]}</b>`).join('')}</div>`);
   M.fromTo(e, {x: 0}, {x: 2600, duration: .34, ease: 'power3.in'}, t - .34); M.to(e, {x: 5200, duration: .38, ease: 'power3.out'}, t + .02); M.set(e, {x: 0}, t + .48);
+  return {on: t - .02, off: t + .02}; };
+// 19 dic 2026: transiciones de Guitarra y Canva
+X.TRX.rasgueo = ({M, el, t, FX}) => { // guitarra: seis cuerdas cruzan la pantalla vibrando (un rasgueo) y abren la escena nueva
+  const c = una('ras', FX, `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;z-index:5;opacity:0">${svg(1920, 1080, Array.from({length: 6}, (_, j) => `<path d="M-40 ${300 + j * 96}C480 ${300 + j * 96 - 70} 1440 ${300 + j * 96 + 70} 1960 ${300 + j * 96}" fill="none" stroke="${j < 3 ? P.a : P.c}" stroke-width="${12 - j * 1.4}" stroke-linecap="round"/>`).join(''))}</div>`);
+  M.fromTo(c, {opacity: 0, scaleY: .2, skewX: -18}, {opacity: 1, scaleY: 1, skewX: 0, duration: .22, ease: 'power2.out'}, t - .34);
+  M.to(c, {scaleY: 2.6, opacity: 0, duration: .36, ease: 'power2.in'}, t - .1);
+  M.fromTo(el, {clipPath: 'inset(50% 0% 50% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .42, ease: 'power3.inOut'}, t - .14); M.set(el, {clipPath: 'none'}, t + .3);
+  return {on: t - .14, off: t + .3}; };
+X.TRX.capas = ({M, el, t, FX}) => { // canva: capas de colores entran una sobre otra como en el editor y dejan la escena nueva
+  const cols = [P.a, P.c, '#ffc845', CLARO ? '#ffffff' : P.sup];
+  const e = una('cap', FX, `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;z-index:5;pointer-events:none">${cols.map((col, j) => `<div class="cp${j}" style="position:absolute;left:${120 + j * 60}px;top:${90 + j * 50}px;width:${1680 - j * 120}px;height:${900 - j * 100}px;border-radius:28px;background:${col};transform:translateY(1300px)"></div>`).join('')}<div class="cps" style="position:absolute;left:290px;top:230px;width:1340px;height:600px;border:4px solid #8b5cf6;opacity:0"></div></div>`);
+  const ps = [...e.querySelectorAll('[class^=cp]')].filter((x) => x.className !== 'cps'), sel = e.querySelector('.cps');
+  ps.forEach((p, j) => { M.fromTo(p, {y: 1300}, {y: 0, duration: .22, ease: 'power3.out'}, t - .42 + j * .05); M.to(p, {y: -1300, duration: .26, ease: 'power3.in'}, t + .02 + (ps.length - 1 - j) * .04); M.set(p, {y: 1300}, t + .5); });
+  M.fromTo(sel, {opacity: 0, scale: .9}, {opacity: 1, scale: 1, duration: .14}, t - .2); M.to(sel, {opacity: 0, duration: .12}, t + .02);
   return {on: t - .02, off: t + .02}; };
 })();
