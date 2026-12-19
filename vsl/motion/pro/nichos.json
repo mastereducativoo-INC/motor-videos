@@ -1225,5 +1225,70 @@
       "Set de marcadores de colores en abanico.",
       "Pila de tarjetas de presentación impresas en morado y rosa."
     ]
+  },
+  "plomeria": {
+    "nombre": "Plomería",
+    "detecta": "plomer|fontaner|instalaciones hidraulicas|tuberias",
+    "disenos": ["Cuarto de máquinas", "Baño de lujo", "Caja de herramientas", "Plano hidráulico", "Cocina moderna", "Tuberías de cobre", "Medidor y válvulas", "Camioneta de servicio", "Obra terminada"],
+    "firma": "tuberia",
+    "emblema": "llave",
+    "paletas": [
+      ["#0c1a2e", "#132541", "#f3f8ff", "#b8c8de", "#ff8a3d", "#3fa9f5", "#223a5e", "#0c1a2e", "rgba(2,8,18,.6)"],
+      ["#eef4fa", "#ffffff", "#12233a", "#55667d", "#1f6fd1", "#e8772e", "#d6e2ee", "#ffffff", "rgba(15,40,80,.12)"],
+      ["#1a1410", "#28201a", "#fdf6ee", "#d9c8b6", "#e8893a", "#4fb3ff", "#3d3027", "#1a1410", "rgba(6,4,2,.6)"],
+      ["#0d2a4a", "#12365e", "#f2f8ff", "#b5cbe6", "#ffd166", "#ff7a45", "#1f4a7c", "#0d2a4a", "rgba(2,10,24,.58)"],
+      ["#f6f3ee", "#ffffff", "#1d222b", "#5c6470", "#c0582a", "#1f6fd1", "#e5dfd4", "#ffffff", "rgba(40,35,30,.12)"],
+      ["#2a160c", "#3a1f12", "#fff5ec", "#e6c9b2", "#f0a35c", "#58c4ff", "#5a3220", "#2a160c", "rgba(12,5,2,.58)"],
+      ["#121820", "#1b232e", "#f4f7fa", "#bfc8d4", "#4fc3f7", "#ffb347", "#2f3a48", "#121820", "rgba(0,0,0,.6)"],
+      ["#f2f6fb", "#ffffff", "#16233a", "#566479", "#ff6b2c", "#2a62c9", "#dbe4ef", "#ffffff", "rgba(20,40,80,.12)"],
+      ["#0a2338", "#103050", "#f2f9ff", "#b3cde3", "#ffb02e", "#5ad1ff", "#1c4568", "#0a2338", "rgba(2,8,18,.58)"]
+    ],
+    "letras": [{"ft": "Outfit", "fw": 800, "fb": "Archivo", "fn": "Outfit", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Rajdhani", "fw": 700, "fb": "Manrope", "fn": "Rajdhani", "fk": "Caveat", "ls": ".01em"}, {"ft": "Unbounded", "fw": 700, "fb": "Archivo", "fn": "Oswald", "fk": "Kalam", "ls": "-.03em"}],
+    "trs": [
+      ["agua", "fundido", "lateral", "agua"],
+      ["zoom", "agua", "sube", "fundido"],
+      ["agua", "barrido", "agua", "zoom"],
+      ["fundido", "agua", "lateral", "sube"],
+      ["agua", "zoom", "agua", "fundido"],
+      ["sube", "agua", "barrido", "agua"],
+      ["agua", "lateral", "fundido", "agua"],
+      ["zoom", "agua", "sube", "agua"],
+      ["agua", "fundido", "agua", "barrido"]
+    ],
+    "musica": ["deep-urban", "summer-dream", "house-02", "electro-dreams", "deep-techno", "skeeomaver-sound", "basketball-training", "uplifting-bass", "fashion"],
+    "vocab": [
+      ["expediente\\s*n[ºo°]", "Lección Nº"],
+      ["índice de anexos", "Índice de lecciones"],
+      ["\\banexo\\b", "Lección"],
+      ["(recibo|nota) de honorarios", "Tu avance en plomería"],
+      ["honorarios", "lecciones"],
+      ["agenda del despacho", "Plan de 90 días"],
+      ["confidencial", "Exclusivo"],
+      ["firma del titular", "¡Manos a la obra!"],
+      ["constancia de compra", "Compra confirmada"],
+      ["registro de miembros", "Registro de alumnos"],
+      ["\\bdespacho\\b", "taller"]
+    ],
+    "fondos": [
+      "Cuarto de máquinas limpio con tuberías de cobre y PVC ordenadas, válvulas, manómetros y un calentador de agua, luz industrial cálida. Espacio libre a la izquierda.",
+      "Baño moderno de lujo recién instalado con regadera de lluvia, lavabo con grifo cromado y azulejo claro, luz suave.",
+      "Caja de herramientas de plomero abierta con llaves Stillson, llave perica, cinta de teflón y cortatubos sobre un piso de taller, vista desde arriba.",
+      "Plano hidráulico azul de una casa extendido sobre una mesa con una regla, un lápiz y un casco de trabajo, luz cálida.",
+      "Cocina moderna con fregadero de acero inoxidable y grifo cromado con agua corriendo, muebles claros, luz natural.",
+      "Pared con tuberías de cobre brillantes y conexiones soldadas, llaves de paso de latón, iluminación cálida dramática.",
+      "Medidor de agua y válvulas de latón con manómetro en una instalación limpia, primer plano, fondo desenfocado.",
+      "Camioneta de servicio de plomería con la puerta trasera abierta mostrando herramientas y tubos ordenados, en una calle residencial de día. Sin logos ni texto.",
+      "Baño terminado y reluciente con todo instalado: inodoro, lavabo y regadera, luz brillante y limpia."
+    ],
+    "objetos": [
+      "Llave Stillson (llave de tubo) roja de metal.",
+      "Grifo cromado brillante de cocina.",
+      "Rollo de cinta de teflón blanca.",
+      "Codo de cobre para tubería.",
+      "Válvula de paso de latón con manija roja.",
+      "Destapacaños (bomba de goma) con mango de madera.",
+      "Cortatubos metálico para tubería de cobre.",
+      "Manómetro de presión de agua con carátula redonda."
+    ]
   }
 }

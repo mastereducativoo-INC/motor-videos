@@ -6,7 +6,8 @@
 //   · fondo: la foto hiperrealista del diseño (kf0–kf8) con movimiento lento de cámara y un velo para que el texto se lea
 //   · firma del nicho encima del fondo: ondas de voz y reflectores (canto), burbujas suaves (bebés), fórmulas de gis (matemáticas),
 //     átomo y ondas (física), ruta con pines (airbnb), círculos que respiran y pétalos (yoga facial), letras cirílicas y nieve (ruso),
-//     mástil con cuerdas que vibran y púas (guitarra), formas con su caja de selección y cursor (canva)
+//     mástil con cuerdas que vibran y púas (guitarra), formas con su caja de selección y cursor (canva),
+//     tubería con agua que corre, gotas y manómetro (plomería)
 //   · objetos reales del nicho (ko1–ko8, recortados) que flotan en las orillas de cada escena, sin tapar ningún texto ni imagen
 //   · ráfaga del nicho en los momentos clave (notas musicales, corazones, símbolos matemáticos)
 //   · transiciones propias del nicho, paleta, letras y vocabulario del nicho (la música la elige temas.kit_de)
@@ -56,6 +57,7 @@ const EMB = {
   // 19 dic 2026: Guitarra y Canva
   guitarra: (h, col) => svg(h * .42, h, `<rect x="15" y="2" width="8" height="10" rx="2" fill="${col}"/><rect x="17" y="10" width="4" height="34" fill="${col}"/><path d="M19 40c-8 0-12 6-10 12-6 3-8 10-5 16 3 7 10 10 15 10s12-3 15-10c3-6 1-13-5-16 2-6-2-12-10-12z" fill="${col}"/><circle cx="19" cy="56" r="4.5" fill="#ffffff" opacity=".9"/><rect x="13" y="66" width="12" height="3" rx="1.5" fill="#ffffff" opacity=".9"/>`, '0 0 38 80'),
   cursor: (h, col) => svg(h * .9, h, `<path d="M10 6l44 30-19 5 11 23-9 4-11-23-16 13z" fill="${col}"/><path d="M58 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${col}"/>`, '0 0 72 80'),
+  llave: (h, col) => svg(h, h, `<path d="M58 8a18 18 0 00-17 24L10 63a7 7 0 0010 10l31-31a18 18 0 0024-17l-10 10-9-2-2-9z" fill="${col}"/>`, '0 0 80 80'),
   compas: (h, col) => svg(h * .8, h, `<circle cx="32" cy="10" r="7" fill="${col}"/><path d="M29 16L8 76M35 16l21 60" stroke="${col}" stroke-width="5.5" stroke-linecap="round"/><path d="M14 56c10 6 26 6 36 0" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`, '0 0 64 80'),
 };
 X.KIT = {nicho: NICHO, v, foto: true, icono: (h, col) => (EMB[K.emblema] || EMB.compas)(h, col)};
@@ -273,6 +275,22 @@ const FIRMA = {
       mu.style.opacity = (.55 + .45 * Math.abs(Math.sin(t * .5))).toFixed(2); mu.style.transform = `translateY(${Math.sin(t * .8) * 6}px)`;
     };
   },
+  tuberia: (L) => { // plomería: una tubería en las orillas por la que corre el agua, codos y llaves de paso, gotas que caen y un manómetro cuya aguja se mueve
+    const tubo = CLARO ? rgba(P.ink, .16) : rgba('#ffffff', .1), agua = P.c;
+    const D = 'M60 -20V360Q60 420 120 420H200 M1860 1100V700Q1860 640 1800 640H1720 M60 1100V760 M1860 -20V300';
+    capa(L, svg(1920, 1080, `<path d="${D}" fill="none" stroke="${tubo}" stroke-width="34" stroke-linecap="round"/><path class="ag" d="${D}" fill="none" stroke="${agua}" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 40" opacity=".7"/>${[[60, 200], [1860, 860], [60, 900], [1860, 150]].map(([x, y]) => `<rect x="${x - 26}" y="${y - 12}" width="52" height="24" rx="6" fill="${rgba(P.a, .65)}"/>`).join('')}`), 'inset:0');
+    const ag = L.querySelector('.ag');
+    const gota = (s2, col) => svg(s2 * .72, s2, `<path d="M18 2C10 14 3 22 3 31a15 15 0 0030 0C33 22 26 14 18 2z" fill="${col}"/><ellipse cx="12" cy="30" rx="3" ry="5" fill="#ffffff" opacity=".55"/>`, '0 0 36 48');
+    const gs = Array.from({length: 12}, (_, j) => ({e: capa(L, gota(26 + r() * 22, rgba(j % 3 ? agua : P.a, .7)), `left:${j % 2 ? 1720 + r() * 120 : 110 + r() * 120}px;top:0`), y0: r() * 1200, vel: 40 + r() * 40, f: r() * 6}));
+    const mx = v % 2 ? 230 : 1530, my = v % 3 ? 40 : 880;
+    const man = capa(L, svg(150, 150, `<circle cx="75" cy="75" r="66" fill="${rgba(CLARO ? '#ffffff' : P.sup, .8)}" stroke="${rgba(P.a, .8)}" stroke-width="8"/>${Array.from({length: 9}, (_, j) => { const a2 = (-225 + j * 33.75) * Math.PI / 180; return `<line x1="${75 + 46 * Math.cos(a2)}" y1="${75 + 46 * Math.sin(a2)}" x2="${75 + 56 * Math.cos(a2)}" y2="${75 + 56 * Math.sin(a2)}" stroke="${CLARO ? P.ink : '#ffffff'}" stroke-width="3" opacity=".6"/>`; }).join('')}<line class="aguja" x1="75" y1="75" x2="75" y2="28" stroke="${P.a}" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="75" r="8" fill="${P.a}"/>`, '0 0 150 150'), `left:${mx}px;top:${my}px;opacity:.85`);
+    const aguja = man.querySelector('.aguja');
+    return (t) => {
+      ag.style.strokeDashoffset = String(-t * 120);
+      gs.forEach((q) => { const y = ((q.y0 + t * q.vel) % 1250 + 1250) % 1250 - 80; q.e.style.transform = `translate(${Math.sin(t * .7 + q.f) * 8}px,${y}px)`; });
+      aguja.setAttribute('transform', `rotate(${(-60 + 100 * (.5 + .5 * Math.sin(t * .6)) + Math.sin(t * 9) * 2).toFixed(1)} 75 75)`);
+    };
+  },
 };
 X.alMontar.push(({bg: B}) => {
   const L = $('<div class="kbg"></div>'); B.appendChild(L); L.style.background = P.bg;
@@ -299,7 +317,7 @@ const vocab = (raiz) => { if (!PAL.length) return; const w = document.createTree
 const objetos = () => Array.from({length: 8}, (_, j) => (VER.ilus ? 'ki' : 'ko') + (j + 1)).filter((k) => IM[k] && IM[k].ok);  // ilus: solo las ilustraciones 3D (nunca se mezclan con fotos)  // se miden al armar cada escena (las imágenes cargan después)
 const SIMB = {ondas: ['♪', '♫', '♬', '♩'], burbujas: ['♥', '★', '♥', '✿'], formulas: ['+', '×', '=', 'π', '√', '÷', '∑'], mates: ['+', '×', '=', 'π', '√', '÷', '%', '∑', '★'],
   campos: ['λ', 'Ω', 'Δ', '∞', 'π', '★'], viajes: ['★', '♥', '★', '✦'], respira: ['✿', '❀', '✦', '♥'], cirilico: ['Я', 'Ж', 'Д', 'Ф', 'Щ', '★'],
-  cuerdas: ['♪', '♫', '★', '♬', '⚡'], lienzo: ['✦', '★', '♥', '●', '▲', '■']}[K.firma] || ['★'];
+  cuerdas: ['♪', '♫', '★', '♬', '✦'], lienzo: ['✦', '★', '♥', '●', '▲', '■'], tuberia: ['✦', '★', '●', '◆']}[K.firma] || ['★'];
 function rafaga(c, x, y, at) { const {cam, tl} = c;
   for (let j = 0; j < 14; j++) { const e = $(`<i class="kel" style="position:absolute;left:${x}px;top:${y}px;font-style:normal;font-family:${LET.fk},serif;font-weight:700;font-size:${34 + r() * 40}px;color:${[P.a, P.c, P.ink][j % 3]};z-index:3;pointer-events:none">${SIMB[j % SIMB.length]}</i>`);
     cam.appendChild(e); const ang = -Math.PI / 2 + (r() - .5) * 2.2, d = 180 + r() * 260;
@@ -319,7 +337,7 @@ X.alEscena.push((c) => {
       backgroundSize: '100% 100%,100% 100%,53px 53px,53px 53px', backgroundPosition: '0 50%,50% 0,0 0,0 0', backgroundRepeat: 'no-repeat,no-repeat,repeat,repeat', borderColor: P.a});
     const sh = e.nextElementSibling; if (sh && /rgba\(0, 0, 0/.test(sh.style.background || '')) sh.style.background = `linear-gradient(180deg,${P.bg} 0%,transparent 22%)`; });
   // 1c) 7 dic: en los nichos nuevos (física, airbnb, yoga facial, ruso) el tablero en perspectiva del diseño Tablero se quita (era de ajedrez)
-  if (['campos', 'viajes', 'respira', 'cirilico', 'cuerdas', 'lienzo'].includes(K.firma)) [...cam.querySelectorAll('div')].forEach((e) => { if (e.children.length !== 64 || getComputedStyle(e).display !== 'grid') return;
+  if (['campos', 'viajes', 'respira', 'cirilico', 'cuerdas', 'lienzo', 'tuberia'].includes(K.firma)) [...cam.querySelectorAll('div')].forEach((e) => { if (e.children.length !== 64 || getComputedStyle(e).display !== 'grid') return;
     e.style.display = 'none'; const sh = e.nextElementSibling; if (sh && !sh.children.length && !String(sh.textContent || '').trim()) sh.style.display = 'none'; });
   // 2) objetos reales del nicho en las orillas, solo donde no tapan nada (se mide con la escena ya armada)
   const OBJ = objetos();
@@ -413,5 +431,9 @@ X.TRX.capas = ({M, el, t, FX}) => { // canva: capas de colores entran una sobre 
   const ps = [...e.querySelectorAll('[class^=cp]')].filter((x) => x.className !== 'cps'), sel = e.querySelector('.cps');
   ps.forEach((p, j) => { M.fromTo(p, {y: 1300}, {y: 0, duration: .22, ease: 'power3.out'}, t - .42 + j * .05); M.to(p, {y: -1300, duration: .26, ease: 'power3.in'}, t + .02 + (ps.length - 1 - j) * .04); M.set(p, {y: 1300}, t + .5); });
   M.fromTo(sel, {opacity: 0, scale: .9}, {opacity: 1, scale: 1, duration: .14}, t - .2); M.to(sel, {opacity: 0, duration: .12}, t + .02);
+  return {on: t - .02, off: t + .02}; };
+X.TRX.agua = ({M, el, t, FX}) => { // plomería: una ola de agua sube por la pantalla y deja la escena nueva
+  const e = una('agu', FX, `<div class="abs" style="left:0;top:0;width:1920px;height:1500px;z-index:5;transform:translateY(1100px)">${svg(1920, 1500, `<path d="M0 120Q240 40 480 120T960 120T1440 120T1920 120V1500H0z" fill="${P.c}"/><path d="M0 190Q240 110 480 190T960 190T1440 190T1920 190V1500H0z" fill="${P.a}" opacity=".9"/>${Array.from({length: 14}, (_, j) => `<circle cx="${(j * 149) % 1900}" cy="${260 + (j * 97) % 900}" r="${8 + (j % 4) * 6}" fill="#ffffff" opacity=".35"/>`).join('')}`, '0 0 1920 1500')}</div>`);
+  M.fromTo(e, {y: 1100}, {y: -200, duration: .36, ease: 'power2.in'}, t - .36); M.to(e, {y: -1600, duration: .36, ease: 'power2.out'}, t); M.set(e, {y: 1100}, t + .4);
   return {on: t - .02, off: t + .02}; };
 })();
