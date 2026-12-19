@@ -415,7 +415,11 @@ S.cta2 = (c) => {
   const bt = $(`<div style="margin-top:46px;position:relative;align-self:flex-start"><span class="btn" style="font-size:44px;height:124px;padding:0 64px">Sí, quiero el ${esc(PR.oferta || 'pack')}</span></div>`);
   const fl = $(`<svg width="90" height="110" viewBox="0 0 90 110" style="margin:22px 0 0 ${200}px;overflow:visible">${[0, 1, 2].map((j) => `<path d="M14 ${12 + j * 30}l31 26 31-26" fill="none" stroke="${P.c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`);
   bx.append(pr, ch, bt, fl);
-  const b = bt.firstChild; let fs = 44; while (b.offsetWidth > 850 && fs > 26) { fs -= 2; b.style.fontSize = fs + 'px'; b.style.padding = '0 ' + Math.round(fs * 1.3) + 'px'; }
+  // 19 dic 2026 (Guitarra: «Súper Pack Acceso Total a Instrumentos (sin Empezar Desde Cero)» se salía del cuadro): se achica la letra y,
+  // si ni así cabe, se quita lo que va entre paréntesis y al final se usa un texto corto. El botón nunca pasa de 850 px.
+  const b = bt.firstChild, ajusta = () => { let fs = 44; b.style.fontSize = fs + 'px'; b.style.padding = '0 64px'; while (b.offsetWidth > 850 && fs > 28) { fs -= 2; b.style.fontSize = fs + 'px'; b.style.padding = '0 ' + Math.round(fs * 1.3) + 'px'; } return b.offsetWidth <= 850; };
+  const corto = String(PR.oferta || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!ajusta() && corto && corto !== PR.oferta) { b.textContent = 'Sí, quiero el ' + corto; if (!ajusta()) { b.textContent = 'Sí, lo quiero'; ajusta(); } } else if (b.offsetWidth > 850) { b.textContent = 'Sí, lo quiero'; ajusta(); }
   fl.style.marginLeft = Math.max(0, b.offsetWidth / 2 - 45) + 'px';
   const tp = Math.min(Math.max(1.5, c.cue('por solo', null) || c.cue('dolares', .6) - .6), .22 + c.vz * .42);
   tl.from(pr.children[0], {autoAlpha: 0, x: -40, duration: .6, ease: 'power3.out'}, tp - .5); tl.from(pr.querySelector('i'), {scaleX: 0, transformOrigin: '0 50%', duration: .35, ease: 'power3.in'}, tp - .15);

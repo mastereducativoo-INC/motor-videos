@@ -1178,7 +1178,7 @@
       ["#f3eefc", "#ffffff", "#22183a", "#625a7a", "#8b5cf6", "#f59e0b", "#e2d9f5", "#ffffff", "rgba(50,30,90,.12)"],
       ["#2b0b2a", "#3b1239", "#fff5fb", "#e7c3dd", "#ff4fa3", "#ffd34e", "#5a1f55", "#2b0b2a", "rgba(14,2,14,.58)"]
     ],
-    "letras": [{"ft": "Syne", "fw": 700, "fb": "DMSans", "fn": "Syne", "fk": "Caveat", "ls": "-.01em"}, {"ft": "Bricolage", "fw": 800, "fb": "Manrope", "fn": "Bricolage", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Sora", "fw": 800, "fb": "DMSans", "fn": "Sora", "fk": "Caveat", "ls": "-.02em"}],
+    "letras": [{"ft": "Manrope", "fw": 800, "fb": "DMSans", "fn": "Manrope", "fk": "Caveat", "ls": "-.02em"}, {"ft": "Bricolage", "fw": 800, "fb": "Manrope", "fn": "Bricolage", "fk": "Kalam", "ls": "-.02em"}, {"ft": "Sora", "fw": 800, "fb": "DMSans", "fn": "Sora", "fk": "Caveat", "ls": "-.02em"}],
     "trs": [
       ["capas", "fundido", "lateral", "capas"],
       ["zoom", "capas", "sube", "fundido"],
