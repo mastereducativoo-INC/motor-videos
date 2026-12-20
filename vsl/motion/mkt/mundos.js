@@ -1387,9 +1387,173 @@ body.mu-canva.d4 .btn{font-family:Outfit;font-weight:800;font-size:50px;letter-s
   chip: {bg: '#1d1535', ink: '#fff7ec', font: 'Outfit', tt: 'none'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB, canva: CANVA};
+// ======================= PLOMERÍA (20 dic 2026) =======================
+// Curso de Plomería Completo. Mundo hecho desde cero para el oficio del plomero (tuberías de cobre, agua, llave de paso,
+// plano hidráulico, orden de trabajo, baño terminado), con los colores de sus portadas (azul agua, cobre y amarillo latón).
+// Nada de DJ ni de otro nicho.
+// 1 Tubería maestra: muro oscuro con tuberías de cobre que recorren la pantalla; el agua corre por dentro y caen gotas.
+//   Detrás del texto se tienden tramos de tubo con sus codos (en DJ eran láseres).
+// 2 Llave de paso: rojo profundo con un volante de llave de paso que gira (en DJ era el disco) y manómetros.
+// 3 Plano hidráulico: hoja de plano clara con cuadrícula, cotas y una ruta de tubería isométrica que se traza con sus conexiones.
+// 4 Orden de trabajo: cada escena es una hoja de orden de servicio (crema, azul, cobre y verde agua) con sus perforaciones.
+// 5 Baño terminado: azulejos verde agua, regadera que cae y vapor que sube.
+const PL_ICO = {
+  // codo de cobre de 90° con sus dos coples
+  codo: (s, col) => svg(s, s, `<path d="M10 70H40A30 30 0 0 0 70 40V10" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="butt"/><path d="M10 70H40A30 30 0 0 0 70 40V10" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5" transform="translate(-4 -4)"/><rect x="2" y="56" width="16" height="28" rx="3" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><rect x="56" y="2" width="28" height="16" rx="3" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`, '', '0 0 90 90'),
+  // llave Stillson (llave de tubo)
+  stillson: (s, col, mango) => svg(s, s * .32, `<rect x="40" y="26" width="200" height="22" rx="11" fill="${mango}"/><rect x="40" y="26" width="200" height="7" rx="3" fill="rgba(255,255,255,.2)"/><path d="M4 10h44v22H26v18h22v22H4z" fill="${col}"/><rect x="48" y="14" width="18" height="46" rx="4" fill="${col}"/><path d="M8 32h14M8 40h14" stroke="rgba(0,0,0,.35)" stroke-width="3"/>`, '', '0 0 250 80'),
+  gota: (s, col) => svg(s * .7, s, `<path d="M35 4C35 4 4 46 4 66a31 31 0 0 0 62 0C66 46 35 4 35 4z" fill="${col}"/><path d="M20 62a15 15 0 0 0 10 16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>`, '', '0 0 70 100'),
+  // manómetro: carátula, marcas y aguja (.ag se gira desde fondo())
+  mano: (s, aro, cara) => svg(s, s, `<circle cx="50" cy="50" r="48" fill="${aro}"/><circle cx="50" cy="50" r="40" fill="${cara}"/>${Array.from({length: 11}, (_, k) => { const a = (-225 + k * 27) * Math.PI / 180; return `<path d="M${50 + Math.cos(a) * 30} ${50 + Math.sin(a) * 30}L${50 + Math.cos(a) * 37} ${50 + Math.sin(a) * 37}" stroke="#1b2430" stroke-width="${k % 5 ? 1.5 : 3}"/>`; }).join('')}<path d="M66.2 21.3A33 33 0 0 1 73.3 73.3" fill="none" stroke="#e63b2e" stroke-width="5"/><text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="700" font-size="9" fill="#1b2430">PSI</text><g class="ag" style="transform-origin:50px 50px"><path d="M48 50L50 18L52 50Z" fill="#e63b2e"/></g><circle cx="50" cy="50" r="5" fill="#1b2430"/><rect x="44" y="96" width="12" height="18" fill="${aro}"/>`, '', '0 0 100 114'),
+  // grifo de cocina visto de lado
+  grifo: (s, col) => svg(s, s * .8, `<rect x="0" y="116" width="120" height="14" rx="4" fill="${col}"/><rect x="44" y="60" width="26" height="58" rx="6" fill="${col}"/><path d="M57 64V40a22 22 0 0 1 22-22h40v20H82a6 6 0 0 0-6 6v20z" fill="${col}"/><rect x="104" y="36" width="20" height="12" rx="3" fill="${col}"/><rect x="40" y="46" width="34" height="10" rx="5" fill="${col}"/><path d="M57 46V20" stroke="${col}" stroke-width="8" stroke-linecap="round"/><path d="M40 14h34" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`, '', '0 0 130 132'),
+  // regadera (cabezal) con sus orificios
+  regadera: (s, col) => svg(s, s * .7, `<path d="M90 0v28" stroke="${col}" stroke-width="12"/><path d="M20 70Q90 10 160 70Z" fill="${col}"/><rect x="14" y="66" width="152" height="12" rx="6" fill="${col}"/>${Array.from({length: 9}, (_, k) => `<circle cx="${30 + k * 15}" cy="72" r="2.6" fill="rgba(0,0,0,.45)"/>`).join('')}`, '', '0 0 180 84'),
+  // volante de llave de paso (rojo) visto de frente
+  volante: (s, col) => svg(s, s, `<circle cx="100" cy="100" r="86" fill="none" stroke="${col}" stroke-width="22"/>${[0, 72, 144, 216, 288].map((a) => `<rect x="92" y="20" width="16" height="80" rx="6" fill="${col}" transform="rotate(${a} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="26" fill="${col}"/><circle cx="100" cy="100" r="11" fill="rgba(0,0,0,.35)"/>${Array.from({length: 20}, (_, k) => { const a = k / 20 * Math.PI * 2; return `<circle cx="${(100 + Math.cos(a) * 86).toFixed(1)}" cy="${(100 + Math.sin(a) * 86).toFixed(1)}" r="3" fill="rgba(0,0,0,.25)"/>`; }).join('')}`, '', '0 0 200 200'),
+};
+const plVolante = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#5a1414"/><circle cx="100" cy="100" r="80" fill="none" stroke="#e63b2e" stroke-width="20"/>${[0, 72, 144, 216, 288].map((a) => `<rect x="92" y="24" width="16" height="76" rx="6" fill="#e63b2e" transform="rotate(${a} 100 100)"/>`).join('')}${Array.from({length: 20}, (_, k) => { const a = k / 20 * Math.PI * 2; return `<circle cx="${(100 + Math.cos(a) * 80).toFixed(1)}" cy="${(100 + Math.sin(a) * 80).toFixed(1)}" r="3" fill="rgba(0,0,0,.28)"/>`; }).join('')}<circle cx="100" cy="100" r="94" fill="none" stroke="#c9d3db" stroke-width="2" stroke-dasharray="3 7"/></svg>`;
+const plTapon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="#c9d3db"/><path d="M50 18l28 16v32L50 82 22 66V34z" fill="#9aa8b4"/><circle cx="50" cy="50" r="14" fill="#5a1414"/></svg>';
+const plFranja = '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="38" fill="#f6f1e7"><text x="30" y="64">FUGAS</text><text x="175" y="64">●</text><text x="230" y="64">GRIFOS</text><text x="400" y="64">●</text><text x="455" y="64">DESAGÜES</text><text x="680" y="64">●</text><text x="735" y="64">TUBERÍAS</text><text x="955" y="64">●</text><text x="1010" y="64">BAÑOS</text></g></svg>';
+const plURI = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const PLOMERIA = {
+  nombres: ['Tubería maestra', 'Llave de paso', 'Plano hidráulico', 'Orden de trabajo', 'Baño terminado'],
+  pal: [
+    P('#0b1a24', '#f4f8fb', '#a9c3d3', '#e07b39', '#2fb7e8', '#f2c14e', '#0b1a24', 'rgba(255,255,255,.06)', 'rgba(224,123,57,.5)', 'rgba(0,6,12,.6)', 'BigShoulders', 800, 'Manrope', 'JetBrains', 'uppercase', '.01em', '10px'),
+    P('#2a0f12', '#fff6ef', '#e9c8c0', '#e63b2e', '#c9d3db', '#f2c14e', '#2a0f12', 'rgba(255,255,255,.07)', 'rgba(230,59,46,.45)', 'rgba(12,2,4,.6)', 'Oswald', 700, 'Manrope', 'Manrope', 'uppercase', '.02em', '999px'),
+    P('#e9f3f9', '#0d2a44', '#3e5d78', '#0b6fb8', '#e07b39', '#13a3a3', '#ffffff', '#ffffff', 'rgba(11,111,184,.35)', 'rgba(10,40,70,.14)', 'Rajdhani', 700, 'Manrope', 'JetBrains', 'uppercase', '.02em', '8px'),
+    P('#f6f1e7', '#1b2430', '#3b4654', '#e07b39', '#1b2430', '#0b6fb8', '#ffffff', '#1b2430', '#1b2430', 'rgba(20,30,40,.25)', 'Anton', 400, 'Manrope', 'Manrope', 'uppercase', '.01em', '6px'),
+    P('#0d2b2e', '#f3fbfb', '#bfe3e2', '#35c6c0', '#ffffff', '#f2c14e', '#0d2b2e', 'rgba(255,255,255,.06)', 'rgba(53,198,192,.45)', 'rgba(0,10,12,.6)', 'Sora', 700, 'Manrope', 'Manrope', 'none', '-.01em', '18px'),
+  ],
+  musica: ['bopper-from-memphis', 'on-parole', 'what-about-action', 'shoot-the-devil-tonight', 'mi-gente'],
+  txt: {deck: (i) => 'TRABAJO ' + (i + 1), bpm: '½ PULGADA', error: (j) => 'FUGA ' + (j + 1), registro: 'LO QUE SE ROMPE', biblioteca: 'MIS HERRAMIENTAS', nuevas: 'LO QUE VAS A RESOLVER', desbloq: 'RESUELTO', cert: 'CERTIFICADO.PDF', modulo: 'MÓDULO'},
+  // director 4: cada escena es otra hoja de orden de trabajo (fondo, tinta, acento)
+  cartel: [['#f6f1e7', '#1b2430', '#e07b39'], ['#0b6fb8', '#ffffff', '#f2c14e'], ['#d9f1ef', '#0d2b2e', '#e63b2e'], ['#1b2430', '#f6f1e7', '#2fb7e8'], ['#f3d9c4', '#2a1a10', '#0b6fb8']],
+  barras: ['#0b6fb8', '#e07b39', '#35c6c0'],
+  css: `
+body.mu-plomeria .trama{background-image:linear-gradient(rgba(27,36,48,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(27,36,48,.10) 2px,transparent 2px),radial-gradient(circle at 60px 50%,rgba(27,36,48,.35) 12px,transparent 13px);background-size:60px 60px,60px 60px,100% 120px;background-repeat:repeat,repeat,repeat-y;opacity:.6}
+body.mu-plomeria .franja{height:100px;background:#1b2430 ${plURI(plFranja)} 0 0/1240px 100px repeat-x;opacity:.97}
+body.mu-plomeria .ui{background:#ffffff;border:2px solid #cfe0ec;border-radius:10px;box-shadow:0 30px 60px rgba(10,40,70,.16)}
+body.mu-plomeria .ui .bar{background:#e3eff7;border-bottom:2px solid #cfe0ec;color:#3e5d78;font-family:JetBrains;font-weight:700;letter-spacing:.06em}
+body.mu-plomeria .ui .bar b{color:#e07b39}
+body.mu-plomeria.d3 .fila{background:#ffffff !important;border:2px solid #cfe0ec !important;font-family:Manrope !important}
+body.mu-plomeria .disco{background:${plURI(plVolante())} center/100% no-repeat;box-shadow:0 40px 110px rgba(10,0,2,.6)}
+body.mu-plomeria .disco::before{background:radial-gradient(circle,transparent 0 55%,rgba(242,193,78,.14) 55.5% 56.5%,transparent 57%)}
+body.mu-plomeria .disco .lab{left:36%;top:36%;width:28%;height:28%;background:${plURI(plTapon)} center/100% no-repeat;color:transparent;font-size:0;box-shadow:none}
+body.mu-plomeria .disco .lab::after{display:none}
+body.mu-plomeria .fuga{background:radial-gradient(closest-side,rgba(47,183,232,.26),transparent 70%)}
+body.mu-plomeria .velo{background:linear-gradient(90deg,rgba(13,43,46,.95) 0%,rgba(13,43,46,.86) 48%,rgba(13,43,46,.5) 100%)}
+body.mu-plomeria .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(13,43,46,.74),rgba(13,43,46,.95))}
+body.mu-plomeria .franjas{display:none}
+body.mu-plomeria.d5 .T .w,body.mu-plomeria.d5 .P .w{padding-right:.16em;margin-right:-.08em}
+body.mu-plomeria.d5 .T .k .wi,body.mu-plomeria.d5 .P .wi{padding-right:.14em;margin-right:-.14em}
+body.mu-plomeria.d5 .foto{filter:saturate(1.05) brightness(.92) !important}
+body.mu-plomeria .cita b{font-family:Kalam;font-size:40px;letter-spacing:0}
+body.mu-plomeria.d4 .btn{font-family:Oswald;font-weight:700;font-size:50px;letter-spacing:.02em}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal} = H, p = pal;
+    if (DIR === 1) { // muro oscuro con tuberías de cobre: el agua corre por dentro y caen gotas
+      bg.style.background = `radial-gradient(1000px 700px at 85% 15%,${rgba(p.b, .16)},transparent 65%),radial-gradient(800px 600px at 5% 95%,${rgba(p.a, .14)},transparent 70%),${p.bg}`;
+      capa(bg, '', `inset:0;background-image:linear-gradient(${rgba('#ffffff', .035)} 2px,transparent 2px),linear-gradient(90deg,${rgba('#ffffff', .035)} 2px,transparent 2px);background-size:120px 60px,240px 60px`);
+      const R = ['M-20 150H520A60 60 0 0 1 580 210V520', 'M1940 960H1420A60 60 0 0 0 1360 1020V1100', 'M1700 -20V300A60 60 0 0 0 1760 360H1940', 'M-20 860H260A60 60 0 0 0 320 800V620'];
+      R.forEach((d) => capa(bg, `<svg width="1920" height="1080" style="overflow:visible"><path d="${d}" fill="none" stroke="${rgba(p.a, .55)}" stroke-width="34" stroke-linecap="square"/><path d="${d}" fill="none" stroke="${rgba('#ffffff', .12)}" stroke-width="8" transform="translate(-6 -6)"/></svg>`, 'inset:0'));
+      const agua = R.map((d) => linea(bg, d, rgba(p.b, .55), 10, 3));
+      const codos = [[540, 170, 0], [1320, 980, 1], [1720, 320, 2], [280, 780, 3]].map(([x, y, j]) => capa(bg, PL_ICO.codo(90, p.a), `left:${x - 45}px;top:${y - 45}px;opacity:.75;transform:rotate(${j * 90}deg)`));
+      const go = Array.from({length: 8}, (_, j) => ({e: capa(bg, PL_ICO.gota(26 + (j % 3) * 10, p.b), `left:${[580, 1360, 320, 900, 1180, 160, 1600, 760][j]}px;top:0;opacity:0`), j}));
+      const ll = capa(bg, PL_ICO.stillson(460, '#9aa8b4', p.a), 'left:1360px;top:560px;opacity:.16;transform:rotate(-18deg)');
+      AMB.push((t) => { agua.forEach((f) => f(t)); go.forEach((g) => { const ff = ((t * .45 + g.j * .13) % 1); g.e.style.transform = `translateY(${520 + ff * 560}px)`; g.e.style.opacity = String(Math.sin(ff * Math.PI) * .7); });
+        codos.forEach((e, j) => { e.style.opacity = String(.65 + .15 * Math.sin(t * 1.2 + j)); }); ll.style.transform = `rotate(${-18 + Math.sin(t * .5) * 3}deg)`; });
+    } else if (DIR === 2) { // rojo profundo: volante de llave de paso y manómetros cuyas agujas suben
+      bg.style.background = `radial-gradient(1100px 800px at 80% 20%,${rgba('#e63b2e', .22)},transparent 62%),radial-gradient(900px 700px at 10% 90%,${rgba('#f2c14e', .1)},transparent 66%),linear-gradient(160deg,#4a1318,${p.bg} 70%)`;
+      const vol = capa(bg, `<div style="width:900px;height:900px;opacity:.22;background:${plURI(plVolante())} center/100% no-repeat"></div>`, 'left:-320px;top:360px');
+      const ms = [[1560, 120, 170], [1720, 380, 120], [1440, 820, 140]].map(([x, y, s]) => capa(bg, PL_ICO.mano(s, '#c9d3db', '#fff6ef'), `left:${x}px;top:${y}px;opacity:.55`));
+      const ags = ms.map((e) => e.querySelector('.ag'));
+      capa(bg, `<svg width="1920" height="1080"><path d="M1640 290V390M1780 500V600" stroke="${rgba('#c9d3db', .4)}" stroke-width="18"/><path d="M0 1010H1920" stroke="${rgba('#c9d3db', .18)}" stroke-width="26"/></svg>`, 'inset:0');
+      AMB.push((t) => { vol.style.transform = `rotate(${t * 14}deg)`; ags.forEach((a, j) => { if (a) a.style.transform = `rotate(${-120 + 150 * (.5 + .5 * Math.sin(t * .8 + j * 1.7))}deg)`; });
+        ms.forEach((e, j) => { e.style.transform = `translateY(${Math.sin(t * .7 + j) * 8}px)`; }); });
+    } else if (DIR === 3) { // hoja de plano: cuadrícula, cotas, lista de materiales y una ruta isométrica que se traza
+      bg.style.background = `radial-gradient(1200px 700px at 80% 0%,${rgba(p.a, .08)},transparent 70%),${p.bg}`;
+      capa(bg, '', `inset:0;background-image:linear-gradient(${rgba(p.a, .10)} 1.5px,transparent 1.5px),linear-gradient(90deg,${rgba(p.a, .10)} 1.5px,transparent 1.5px),linear-gradient(${rgba(p.a, .2)} 2px,transparent 2px),linear-gradient(90deg,${rgba(p.a, .2)} 2px,transparent 2px);background-size:30px 30px,30px 30px,150px 150px,150px 150px`);
+      capa(bg, `<svg width="1920" height="1080"><g stroke="${rgba(p.ink, .35)}" stroke-width="2" fill="none"><path d="M120 1000H560M120 990V1010M560 990V1010"/><path d="M1840 140V520M1830 140H1850M1830 520H1850"/></g><g font-family="JetBrains" font-size="22" fill="${rgba(p.ink, .45)}"><text x="300" y="985">3.20 m</text><text x="1790" y="340" transform="rotate(-90 1790 340)">1.80 m</text></g><rect x="1500" y="900" width="380" height="140" fill="none" stroke="${rgba(p.ink, .35)}" stroke-width="2"/><g font-family="JetBrains" font-size="20" fill="${rgba(p.ink, .5)}"><text x="1520" y="940">PLANO HIDRÁULICO · BAÑO</text><text x="1520" y="975">ESC 1:50</text><text x="1520" y="1010">AGUA FRÍA / CALIENTE</text></g></svg>`, 'inset:0;opacity:.8');
+      const mat = ['TUBO CPVC ½"', 'CODO 90°', 'TEE ½"', 'LLAVE DE PASO', 'TEFLÓN'].map((k, j) => capa(bg, `<div style="width:230px;height:48px;border-radius:6px;background:#fff;border:2px solid #cfe0ec;display:flex;align-items:center;gap:12px;padding:0 14px;font-family:JetBrains;font-weight:700;font-size:16px;color:${p.mut}"><i style="width:14px;height:14px;border-radius:50%;background:${[p.a, p.b, p.c, '#e63b2e', p.a][j]}"></i>${k}</div>`, `right:28px;top:${200 + j * 62}px;opacity:.6`));
+      const ruta = linea(bg, 'M140 760L420 600L700 760L980 600L980 420L1260 260', rgba(p.a, .4), 10, 7);
+      const ruta2 = linea(bg, 'M140 800L420 640L700 800L980 640L980 460L1260 300', rgba('#e63b2e', .3), 8, 7, .4);
+      AMB.push((t) => { ruta(t); ruta2(t); const n = Math.floor(t * 1.1) % 5; mat.forEach((e, j) => { e.style.transform = `translateX(${j === n ? -14 : 0}px)`; e.style.opacity = j === n ? '.92' : '.55'; }); });
+    } else if (DIR === 4) { // hoja de orden de trabajo (se ve detrás de las hojas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // baño terminado: azulejos, regadera que cae y vapor que sube
+      bg.style.background = `radial-gradient(1100px 800px at 75% 30%,${rgba(p.a, .26)},transparent 65%),radial-gradient(900px 700px at 0% 100%,${rgba(p.c, .1)},transparent 70%),${p.bg}`;
+      capa(bg, '', `inset:0;background-image:linear-gradient(${rgba('#ffffff', .07)} 3px,transparent 3px),linear-gradient(90deg,${rgba('#ffffff', .07)} 3px,transparent 3px);background-size:120px 120px`);
+      const reg = capa(bg, PL_ICO.regadera(300, '#c9d3db'), 'left:1480px;top:60px;opacity:.45;transform:rotate(-8deg)');
+      const ch = Array.from({length: 26}, (_, j) => ({e: capa(bg, `<i style="display:block;width:4px;height:${30 + (j % 4) * 10}px;border-radius:2px;background:${rgba('#ffffff', .55)}"></i>`, `left:${1510 + (j % 13) * 20}px;top:0;opacity:0`), j}));
+      const vap = Array.from({length: 6}, (_, j) => ({e: capa(bg, `<div style="width:${260 + j * 40}px;height:${260 + j * 40}px;border-radius:50%;background:radial-gradient(closest-side,${rgba('#ffffff', .12)},transparent 70%)"></div>`, `left:${100 + j * 280}px;top:0;opacity:0`), j}));
+      const f = H.$('<div class="fuga" style="left:-300px;top:-400px"></div>'); bg.appendChild(f);
+      AMB.push((t) => { ch.forEach((c) => { const ff = ((t * 1.3 + c.j * .07) % 1); c.e.style.transform = `translate(${-ff * 60}px,${150 + ff * 900}px)`; c.e.style.opacity = String((1 - ff) * .7); });
+        vap.forEach((v) => { const ff = ((t * .08 + v.j * .17) % 1); v.e.style.transform = `translate(${Math.sin(t * .4 + v.j) * 60}px,${1080 - ff * 1300}px)`; v.e.style.opacity = String(Math.sin(ff * Math.PI) * .8); });
+        reg.style.transform = `rotate(${-8 + Math.sin(t * .6) * 1.5}deg)`; f.style.transform = `translate(${Math.sin(t * .2) * 500 + 700}px,${Math.cos(t * .15) * 160}px)`; f.style.opacity = .5 + .4 * Math.sin(t * .7); });
+    }
+  },
+  // director 1: tramos de tubería de cobre que se tienden detrás del texto y el agua que corre por dentro (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const {pal} = H, G = ['M-20 200H700A50 50 0 0 1 750 250V-20', 'M1940 880H1250A50 50 0 0 0 1200 930V1100', 'M300 1100V720A50 50 0 0 1 350 670H-20', 'M1620 -20V320A50 50 0 0 0 1670 370H1940'];
+    G.forEach((d, i) => {
+      const e = H.$(`<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"><path d="${d}" fill="none" stroke="${rgba(pal.a, .85)}" stroke-width="26" pathLength="1" stroke-dasharray="1 1"/><path d="${d}" fill="none" stroke="${rgba(pal.b, .95)}" stroke-width="7" pathLength="1" stroke-dasharray=".06 .08"/></svg>`);
+      c.cam.insertBefore(e, c.cam.firstChild);
+      const ps = e.querySelectorAll('path');
+      c.tl.fromTo(ps[0], {strokeDashoffset: inverso ? -1 : 1}, {strokeDashoffset: 0, duration: .9, ease: 'power2.inOut'}, .05 + i * .16);
+      c.tl.fromTo(ps[1], {opacity: 0, strokeDashoffset: 0}, {opacity: 1, strokeDashoffset: -1, duration: 3.5, ease: 'none'}, .6 + i * .16);
+    });
+  },
+  // director 3: la ruta isométrica de tubería con sus conexiones (o columnas de presión en barras) dentro de la ventana (en DJ era la onda de audio)
+  onda(c, o, H) {
+    const {pal} = H, w = o.w, h = o.h;
+    if (o.b) {
+      const n = Math.max(8, Math.floor(w / 80)), bw = w / n * .5;
+      const bars = Array.from({length: n}, (_, j) => { const v = .3 + .65 * (j / (n - 1)) * (.7 + .3 * Math.abs(Math.sin(j * 1.9))); const x = (j * w / n + (w / n - bw) / 2).toFixed(1);
+        return `<rect x="${x}" y="0" width="${bw.toFixed(1)}" height="${h}" rx="${(bw / 2).toFixed(1)}" fill="${rgba(pal.a, .1)}" stroke="${rgba(pal.a, .3)}" stroke-width="2"/><rect class="ag" x="${x}" y="${(h - v * h).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v * h).toFixed(1)}" rx="${(bw / 2).toFixed(1)}" fill="${j % 3 === 2 ? pal.c : pal.a}"/>`; }).join('');
+      const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${bars}</svg></div>`);
+      (o.en || c.cam).appendChild(e);
+      c.tl.from(e.querySelectorAll('.ag'), {scaleY: 0, transformOrigin: '50% 100%', duration: .7, stagger: .05, ease: 'power2.out'}, .3);
+      return e;
+    }
+    const pts = [[.02, .78], [.2, .42], [.38, .78], [.56, .42], [.56, .14], [.78, .14], [.98, .5]].map(([x, y]) => [x * w, y * h]);
+    const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+    const nod = pts.slice(1, -1).map(([x, y]) => `<circle class="nd" cx="${x}" cy="${y}" r="11" fill="${pal.b}" stroke="#fff" stroke-width="3"/>`).join('');
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible"><path d="${d}" fill="none" stroke="${pal.a}" stroke-width="10" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>${nod}<rect class="nd" x="${pts[pts.length - 1][0] - 14}" y="${pts[pts.length - 1][1] - 14}" width="28" height="28" rx="4" fill="#e63b2e"/></svg></div>`);
+    (o.en || c.cam).appendChild(e);
+    c.tl.fromTo(e.querySelector('path'), {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut'}, .3);
+    c.tl.from(e.querySelectorAll('.nd'), {scale: 0, transformOrigin: '50% 50%', duration: .3, stagger: .18, ease: 'back.out(2)'}, .4);
+    return e;
+  },
+  // cortes propios: el agua que sube y llena la pantalla (1), la hoja que se arranca del block de órdenes (4) y vapor blanco (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:0;background:linear-gradient(180deg,rgba(47,183,232,.0),rgba(47,183,232,.55) 30%,rgba(11,111,184,.85))"></div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .34); M.fromTo(b, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .3, ease: 'power2.in'}, t - .34); M.to(b, {opacity: 0, duration: .25}, t - .02);
+      M.fromTo(el, {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: .35, ease: 'power2.out'}, t - .1);
+      return {on: t - .1, off: t + .25, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) {
+      M.to(pv, {y: -1200, rotation: -6, transformOrigin: '20% 0%', duration: .32, ease: 'power2.in'}, t - .3);
+      M.fromTo(el, {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: .35, ease: 'power3.out'}, t - .05);
+      return {on: t - .05, off: t - .05, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:radial-gradient(circle at 50% 60%,#ffffff,#d7f3f1 40%,transparent 75%)"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .3, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 3 || DIR === 4 ? String(j + 1).padStart(2, '0') : String(j + 1),
+  chip: {bg: '#1b2430', ink: '#f6f1e7', font: 'Oswald', tt: 'uppercase'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB, canva: CANVA, plomeria: PLOMERIA};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : /\bcanva\b/.test(t) ? 'canva' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : /\bcanva\b/.test(t) ? 'canva' : /plomer|fontaner/.test(t) ? 'plomeria' : ''; };
 window.MKT_RGBA = rgba;
 })();

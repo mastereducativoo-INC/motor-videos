@@ -196,6 +196,10 @@ MKT_MUNDOS = {
     # y diseño que ningún otro producto usa (Mixkit, gratuita; se baja sola con musica/catalogo.json)
     'canva': dict(nombres=['Lienzo en blanco', 'Kit de marca', 'Editor de diseño', 'Plantillas', 'Feed publicado'],
                   musica=['cat-walk', 'let-s-move', 'you-re-somewhere-in-between', 'funkee-monkeee', 'forbidden-apple']),
+    # 20 dic 2026 (Plomería): mundo hecho desde cero (tuberías de cobre, llave de paso, plano hidráulico, orden de trabajo, baño);
+    # música de metales y batería con empuje que ningún otro producto usa (Mixkit, gratuita; se baja sola con musica/catalogo.json)
+    'plomeria': dict(nombres=['Tubería maestra', 'Llave de paso', 'Plano hidráulico', 'Orden de trabajo', 'Baño terminado'],
+                     musica=['bopper-from-memphis', 'on-parole', 'what-about-action', 'shoot-the-devil-tonight', 'mi-gente']),
 }
 
 
