@@ -192,6 +192,10 @@ MKT_MUNDOS = {
     # música de viaje del kit de Airbnb (Mixkit, gratuita; se baja sola con musica/catalogo.json)
     'airbnb': dict(nombres=['Departamento listo', 'Llegada del huésped', 'Panel del anfitrión', 'Calendario lleno', 'Terraza al atardecer'],
                    musica=['the-clique', 'spanish-heart', 'dance-zero', 'forbidden', 'a-night-to-remember']),
+    # 20 dic 2026 (Megapack de Canva): mundo hecho desde cero (lienzo, kit de marca, editor, plantillas, feed); música alegre de moda
+    # y diseño que ningún otro producto usa (Mixkit, gratuita; se baja sola con musica/catalogo.json)
+    'canva': dict(nombres=['Lienzo en blanco', 'Kit de marca', 'Editor de diseño', 'Plantillas', 'Feed publicado'],
+                  musica=['cat-walk', 'let-s-move', 'you-re-somewhere-in-between', 'funkee-monkeee', 'forbidden-apple']),
 }
 
 

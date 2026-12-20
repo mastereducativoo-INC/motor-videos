@@ -1223,9 +1223,173 @@ body.mu-airbnb .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}`,
   chip: {bg: '#2f2a22', ink: '#fffaf3', font: 'Outfit', tt: 'none'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB};
+// ======================= CANVA (20 dic 2026) =======================
+// Megapack de Canva. Mundo hecho desde cero para el nicho del diseño en Canva (lienzo, kit de marca, editor, plantillas,
+// publicaciones en redes), con los colores de sus portadas (violeta, turquesa, rosa y amarillo). Nada de DJ ni de otro nicho.
+// 1 Lienzo en blanco: mesa de trabajo oscura con una mesa de dibujo blanca, formas que entran, cuadro de selección con sus
+//   puntos y guías de alineación rosas que se trazan detrás del texto (en DJ eran láseres).
+// 2 Kit de marca: violeta profundo con muestras de color, la tipografía «Aa» y un sello de muestras que gira (en DJ era el disco).
+// 3 Editor de diseño: editor claro con barra de herramientas, capas y un trazo de pluma con sus nodos (en DJ eran los decks).
+// 4 Plantillas: cada escena es otra plantilla (crema, violeta, turquesa y rosa) con marcas de corte.
+// 5 Feed publicado: celular con la cuadrícula de publicaciones que se llena y corazones que suben.
+const CV_ICO = {
+  forma: (tipo, s, col) => svg(s, s, {
+    circulo: `<circle cx="50" cy="50" r="46" fill="${col}"/>`,
+    cuadro: `<rect x="6" y="6" width="88" height="88" rx="18" fill="${col}"/>`,
+    triangulo: `<path d="M50 6L94 90H6Z" fill="${col}" stroke="${col}" stroke-width="6" stroke-linejoin="round"/>`,
+    estrella: `<path d="M50 4L62 37H97L69 58L79 92L50 72L21 92L31 58L3 37H38Z" fill="${col}"/>`,
+    blob: `<path d="M50 6C74 6 94 22 92 48C90 74 72 94 48 92C24 90 6 72 8 48C10 24 26 6 50 6Z" fill="${col}"/>`,
+  }[tipo] || '', '', '0 0 100 100'),
+  aa: (s, col, font = 'Fraunces') => `<div style="font-family:${font};font-weight:800;font-size:${s}px;line-height:1;color:${col};letter-spacing:-.04em">Aa</div>`,
+  // publicación cuadrada: imagen, dos renglones y un corazón
+  post: (s, a, b, c) => svg(s, s * 1.18, `<rect x="0" y="0" width="200" height="236" rx="18" fill="#ffffff"/><rect x="10" y="10" width="180" height="150" rx="12" fill="${a}"/><circle cx="62" cy="64" r="26" fill="${c}"/><path d="M10 160L70 104L112 140L146 112L190 152V160Z" fill="${b}"/><rect x="16" y="176" width="110" height="12" rx="6" fill="#d9d3ee"/><rect x="16" y="198" width="74" height="12" rx="6" fill="#ebe7f7"/><path d="M168 210c-10-8-18-13-18-21a8 8 0 0 1 18-3a8 8 0 0 1 18 3c0 8-8 13-18 21z" fill="#ff4fa3"/>`, '', '0 0 200 236'),
+  cursor: (s, col, nombre) => `<div style="display:flex;align-items:flex-start;gap:4px">${svg(s, s * 1.2, `<path d="M4 4L4 92L28 70L44 108L60 100L44 64L78 64Z" fill="${col}" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>`, '', '0 0 84 112')}<span style="margin-top:${s * .9}px;padding:6px 14px;border-radius:10px;background:${col};color:#fff;font-family:Outfit;font-weight:700;font-size:${Math.round(s * .36)}px;white-space:nowrap">${nombre}</span></div>`,
+  corazon: (s, col) => svg(s, s, `<path d="M50 90C24 70 6 56 6 34a22 22 0 0 1 44-6a22 22 0 0 1 44 6c0 22-18 36-44 56z" fill="${col}"/>`, '', '0 0 100 100'),
+  telefono: (w, marco, cols) => svg(w, w * 2.05, `<rect x="0" y="0" width="300" height="616" rx="46" fill="${marco}"/><rect x="14" y="14" width="272" height="588" rx="36" fill="#ffffff"/><rect x="112" y="24" width="76" height="20" rx="10" fill="${marco}"/><circle cx="58" cy="92" r="26" fill="url(#cvg)"/><rect x="96" y="76" width="120" height="14" rx="7" fill="#d9d3ee"/><rect x="96" y="98" width="80" height="12" rx="6" fill="#ebe7f7"/>${Array.from({length: 12}, (_, j) => `<rect class="pp" x="${22 + (j % 3) * 88}" y="${140 + Math.floor(j / 3) * 112}" width="82" height="106" rx="8" fill="${cols[(j * 5 + 1) % cols.length]}"/>`).join('')}<defs><linearGradient id="cvg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>`, '', '0 0 300 616'),
+};
+// cuadro de selección del editor (borde y 8 puntos); devuelve el elemento para moverlo
+const CV_SEL = (H, L, x, y, w, h, col) => H.capa(L, `<div style="position:relative;width:${w}px;height:${h}px;border:3px solid ${col}">${[[0, 0], [50, 0], [100, 0], [0, 50], [100, 50], [0, 100], [50, 100], [100, 100]].map(([px, py]) => `<i style="position:absolute;left:calc(${px}% - 9px);top:calc(${py}% - 9px);width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid ${col}"></i>`).join('')}<i style="position:absolute;left:calc(50% - 14px);top:-56px;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid ${col}"></i><i style="position:absolute;left:calc(50% - 1.5px);top:-30px;width:3px;height:30px;background:${col}"></i></div>`, `left:${x}px;top:${y}px`);
+const cvSello = () => { const cols = ['#8b5cf6', '#22d3ee', '#ff4fa3', '#ffc83d', '#34d399', '#ff7a59', '#6366f1', '#f472b6', '#2dd4bf', '#fbbf24', '#a78bfa', '#fb7185'];
+  const sq = cols.map((c, j) => { const a = j / cols.length * Math.PI * 2, x = 100 + Math.cos(a) * 74, y = 100 + Math.sin(a) * 74;
+    return `<rect x="${(x - 11).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="22" height="22" rx="6" fill="${c}" transform="rotate(${(a * 180 / Math.PI + 45).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#1d0b4a"/><circle cx="100" cy="100" r="92" fill="none" stroke="#ffc83d" stroke-width="1.5" stroke-dasharray="2 6"/>${sq}<circle cx="100" cy="100" r="56" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>`; };
+const cvAa = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="52" fill="#1d0b4a">Aa</text></svg>';
+const cvFranja = '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="38" fill="#fff7ec"><text x="30" y="64">POST</text><text x="170" y="64">✦</text><text x="230" y="64">HISTORIA</text><text x="450" y="64">✦</text><text x="510" y="64">FLYER</text><text x="660" y="64">✦</text><text x="720" y="64">LOGO</text><text x="850" y="64">✦</text><text x="910" y="64">PORTADA</text></g></svg>';
+const cvURI = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const CANVA = {
+  nombres: ['Lienzo en blanco', 'Kit de marca', 'Editor de diseño', 'Plantillas', 'Feed publicado'],
+  pal: [
+    P('#16112b', '#ffffff', '#c9c0ec', '#8b5cf6', '#ff4fa3', '#22d3ee', '#16112b', 'rgba(255,255,255,.06)', 'rgba(139,92,246,.5)', 'rgba(4,2,12,.6)', 'Bricolage', 800, 'Outfit', 'SpaceG', 'none', '-.02em', '16px'),
+    P('#2a1160', '#fff8ee', '#dccdff', '#ffc83d', '#ff4fa3', '#22d3ee', '#2a1160', 'rgba(255,255,255,.07)', 'rgba(255,200,61,.45)', 'rgba(10,2,30,.6)', 'Fraunces', 700, 'Outfit', 'Outfit', 'none', '-.015em', '999px'),
+    P('#f5f3ff', '#1d1535', '#5b5378', '#7b3ff2', '#ff4fa3', '#00b8c7', '#ffffff', '#ffffff', 'rgba(123,63,242,.35)', 'rgba(40,20,90,.14)', 'Bricolage', 800, 'DMSans', 'SpaceG', 'none', '-.025em', '12px'),
+    P('#fff7ec', '#1d1535', '#3c3354', '#7b3ff2', '#1d1535', '#ff4fa3', '#ffffff', '#1d1535', '#1d1535', 'rgba(40,20,90,.25)', 'Syne', 800, 'Outfit', 'Outfit', 'none', '-.02em', '8px'),
+    P('#1a0f2e', '#fff4fb', '#e6d3ef', '#ff4fa3', '#8b5cf6', '#ffc83d', '#1a0f2e', 'rgba(255,255,255,.06)', 'rgba(255,79,163,.45)', 'rgba(8,2,16,.6)', 'Fraunces', 600, 'Outfit', 'Outfit', 'none', '-.01em', '20px'),
+  ],
+  musica: ['cat-walk', 'let-s-move', 'you-re-somewhere-in-between', 'funkee-monkeee', 'forbidden-apple'],
+  txt: {deck: (i) => 'DISEÑO ' + (i + 1), bpm: '1080 × 1080 PX', error: (j) => 'ERROR ' + (j + 1), registro: 'MIS PENDIENTES', biblioteca: 'MIS DISEÑOS', nuevas: 'LO QUE VAS A LOGRAR', desbloq: 'LISTOS', cert: 'CERTIFICADO.PDF', modulo: 'MÓDULO'},
+  // director 4: cada escena es otra plantilla
+  cartel: [['#fff7ec', '#1d1535', '#7b3ff2'], ['#7b3ff2', '#ffffff', '#ffc83d'], ['#c9f3f6', '#10203a', '#e0357f'], ['#1d1535', '#fff7ec', '#22d3ee'], ['#ffd8ea', '#2a1160', '#7b3ff2']],
+  barras: ['#7b3ff2', '#22d3ee', '#ff4fa3'],
+  css: `
+body.mu-canva .trama{background-image:radial-gradient(rgba(29,21,53,.22) 2.2px,transparent 2.6px),linear-gradient(90deg,transparent 0 40px,rgba(29,21,53,.35) 40px 42px,transparent 42px),linear-gradient(transparent 0 40px,rgba(29,21,53,.35) 40px 42px,transparent 42px);background-size:34px 34px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat;opacity:.55}
+body.mu-canva .franja{height:100px;background:#1d1535 ${cvURI(cvFranja)} 0 0/1100px 100px repeat-x;opacity:.97}
+body.mu-canva .ui{background:#ffffff;border:2px solid #e3defa;border-radius:18px;box-shadow:0 30px 60px rgba(40,20,90,.16)}
+body.mu-canva .ui .bar{background:#f3f0ff;border-bottom:2px solid #e3defa;color:#5b5378;font-family:SpaceG;font-weight:700;letter-spacing:.06em}
+body.mu-canva .ui .bar b{color:#7b3ff2}
+body.mu-canva.d3 .fila{background:#ffffff !important;border:2px solid #e3defa !important;font-family:DMSans !important}
+body.mu-canva .disco{background:${cvURI(cvSello())} center/100% no-repeat;box-shadow:0 40px 110px rgba(8,0,30,.55)}
+body.mu-canva .disco::before{background:radial-gradient(circle,transparent 0 55%,rgba(255,200,61,.16) 55.5% 56.5%,transparent 57%)}
+body.mu-canva .disco .lab{left:32%;top:32%;width:36%;height:36%;background:#fff8ee ${cvURI(cvAa)} center/70% no-repeat;color:transparent;font-size:0;box-shadow:0 0 0 10px rgba(255,200,61,.22)}
+body.mu-canva .disco .lab::after{display:none}
+body.mu-canva .fuga{background:radial-gradient(closest-side,rgba(255,79,163,.28),transparent 70%)}
+body.mu-canva .velo{background:linear-gradient(90deg,rgba(26,15,46,.95) 0%,rgba(26,15,46,.86) 48%,rgba(26,15,46,.5) 100%)}
+body.mu-canva .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(26,15,46,.74),rgba(26,15,46,.95))}
+body.mu-canva .franjas{display:none}
+body.mu-canva.d5 .foto{filter:saturate(1.05) brightness(.92) !important}
+body.mu-canva .cita b{font-family:Caveat;font-size:40px;letter-spacing:0}
+body.mu-canva.d4 .btn{font-family:Outfit;font-weight:800;font-size:50px;letter-spacing:.01em}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal} = H, p = pal, cols = ['#8b5cf6', '#22d3ee', '#ff4fa3', '#ffc83d', '#34d399', '#ff7a59'];
+    if (DIR === 1) { // mesa de trabajo: puntos del lienzo, mesa de dibujo blanca, formas que entran y el cuadro de selección
+      bg.style.background = `radial-gradient(1000px 700px at 85% 20%,${rgba(p.a, .18)},transparent 65%),radial-gradient(800px 600px at 5% 95%,${rgba(p.c, .12)},transparent 70%),${p.bg}`;
+      capa(bg, '', `inset:0;background-image:radial-gradient(${rgba('#ffffff', .07)} 2px,transparent 2.5px);background-size:44px 44px`);
+      const hoja = capa(bg, '', `left:1380px;top:640px;width:620px;height:560px;border-radius:14px;background:#fbfaff;opacity:.13;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-6deg)`);
+      const fs = [['circulo', 150, cols[0], 80, 90], ['cuadro', 120, cols[1], 1700, 130], ['estrella', 130, cols[3], 120, 860], ['triangulo', 110, cols[2], 1560, 520], ['blob', 170, cols[4], 760, 960]]
+        .map(([t, s, col, x, y], j) => ({e: capa(bg, CV_ICO.forma(t, s, col), `left:${x}px;top:${y}px;opacity:.5`), j}));
+      const sel = CV_SEL(H, bg, 1690, 120, 140, 140, p.c); sel.style.opacity = '.55';
+      const cur = capa(bg, CV_ICO.cursor(44, p.b, 'Tú'), 'left:0;top:0;opacity:.75');
+      AMB.push((t) => { fs.forEach((f) => { f.e.style.transform = `translate(${Math.sin(t * .5 + f.j) * 18}px,${Math.cos(t * .4 + f.j * 2) * 16}px) rotate(${Math.sin(t * .3 + f.j) * 8}deg)`; });
+        const k = (Math.sin(t * .9) + 1) / 2; sel.style.transform = `scale(${1 + k * .12})`; hoja.style.transform = `rotate(${-6 + Math.sin(t * .4) * 1.5}deg)`;
+        cur.style.transform = `translate(${1580 + Math.sin(t * .7) * 90}px,${300 + Math.cos(t * .55) * 60}px)`; });
+    } else if (DIR === 2) { // kit de marca: muestras de color, tipografía y el sello de muestras que gira
+      bg.style.background = `radial-gradient(1100px 800px at 80% 20%,${rgba('#ff4fa3', .22)},transparent 62%),radial-gradient(900px 700px at 10% 90%,${rgba('#22d3ee', .16)},transparent 66%),linear-gradient(160deg,#3a1785,${p.bg} 70%)`;
+      const sello = capa(bg, `<div style="width:880px;height:880px;border-radius:50%;opacity:.25;background:${cvURI(cvSello())} center/100% no-repeat"></div>`, 'left:-300px;top:380px');
+      const mu = cols.map((c, j) => capa(bg, `<div style="width:76px;height:98px;border-radius:12px;background:#fff8ee;box-shadow:0 14px 30px rgba(10,2,30,.45);padding:7px"><div style="height:60px;border-radius:8px;background:${c}"></div><div style="margin-top:8px;height:8px;width:46px;border-radius:4px;background:#d9d3ee"></div></div>`, `left:${1400 + j * 84}px;top:${950 + (j % 2) * 14}px;opacity:.55`));
+      const aa = capa(bg, CV_ICO.aa(300, rgba('#fff8ee', .07), 'Fraunces'), 'left:60px;top:20px');
+      AMB.push((t) => { sello.style.transform = `rotate(${t * 9}deg)`; mu.forEach((e, j) => { e.style.transform = `translateY(${Math.sin(t * 1.1 + j * .8) * 12}px) rotate(${Math.sin(t * .6 + j) * 3}deg)`; });
+        aa.style.transform = `translateX(${Math.sin(t * .3) * 20}px)`; });
+    } else if (DIR === 3) { // editor claro: barra de herramientas, capas, cuadrícula y formas que se acomodan
+      bg.style.background = `radial-gradient(1200px 700px at 80% 0%,${rgba(p.a, .08)},transparent 70%),${p.bg}`;
+      capa(bg, '', `inset:0;background-image:radial-gradient(${rgba(p.a, .14)} 2px,transparent 2.5px);background-size:40px 40px`);
+      capa(bg, ['cuadro', 'circulo', 'estrella', 'triangulo', 'blob'].map((k, j) => `<div style="width:70px;height:70px;margin:16px 0;border-radius:16px;background:${j === 0 ? rgba(p.a, .14) : '#ffffff'};border:2px solid #e3defa;display:flex;align-items:center;justify-content:center">${CV_ICO.forma(k, 38, cols[j])}</div>`).join(''), 'left:16px;top:150px;opacity:.6');
+      const cap = Array.from({length: 4}, (_, j) => capa(bg, `<div style="width:220px;height:54px;border-radius:12px;background:#fff;border:2px solid #e3defa;display:flex;align-items:center;gap:12px;padding:0 14px"><i style="width:26px;height:26px;border-radius:7px;background:${cols[j]}"></i><b style="width:110px;height:10px;border-radius:5px;background:#e3defa"></b></div>`, `right:24px;top:${210 + j * 70}px;opacity:.6`));
+      const pluma = linea(bg, 'M200 1020C420 900 640 1060 900 960S1360 900 1700 1000', rgba(p.a, .35), 6, 9);
+      AMB.push((t) => { pluma(t); const n = Math.floor(t * 1.2) % 4; cap.forEach((e, j) => { e.style.transform = `translateX(${j === n ? -16 : 0}px)`; e.style.opacity = j === n ? '.9' : '.55'; }); });
+    } else if (DIR === 4) { // plantilla (se ve detrás de las plantillas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // feed publicado: celular con la cuadrícula que se llena y corazones que suben
+      bg.style.background = `radial-gradient(1100px 800px at 75% 40%,${rgba(p.b, .3)},transparent 65%),radial-gradient(900px 700px at 0% 100%,${rgba(p.a, .2)},transparent 70%),${p.bg}`;
+      const tel = capa(bg, CV_ICO.telefono(380, '#0e0820', cols), 'left:1500px;top:190px;opacity:.32;transform:rotate(8deg);filter:drop-shadow(0 40px 60px rgba(0,0,0,.5))');
+      const pp = tel.querySelectorAll('.pp');
+      const cz = Array.from({length: 9}, (_, j) => ({e: capa(bg, CV_ICO.corazon(40 + (j % 3) * 18, j % 2 ? p.a : '#ffc83d'), `left:${200 + j * 190}px;top:0;opacity:0`), j}));
+      const ps = [[60, 140, 0], [300, 760, 2], [1200, 40, 4]].map(([x, y, k]) => capa(bg, CV_ICO.post(170, cols[k], cols[(k + 1) % 6], cols[(k + 3) % 6]), `left:${x}px;top:${y}px;opacity:.3;transform:rotate(${k - 2}deg)`));
+      const f = H.$('<div class="fuga" style="left:-300px;top:-400px"></div>'); bg.appendChild(f);
+      AMB.push((t) => { const n = Math.floor(t * 2) % 15; pp.forEach((r, j) => { r.style.opacity = j < n ? '1' : '.15'; });
+        cz.forEach((c) => { const ff = ((t * .35 + c.j * .11) % 1); c.e.style.transform = `translate(${Math.sin(t * 2 + c.j) * 30}px,${1100 - ff * 1250}px) scale(${.7 + ff * .5})`; c.e.style.opacity = String(Math.sin(ff * Math.PI) * .55); });
+        ps.forEach((e, j) => { e.style.transform = `translateY(${Math.sin(t * .8 + j * 2) * 14}px) rotate(${j * 2 - 2 + Math.sin(t * .5 + j) * 2}deg)`; });
+        f.style.transform = `translate(${Math.sin(t * .2) * 500 + 700}px,${Math.cos(t * .15) * 160}px)`; f.style.opacity = .5 + .4 * Math.sin(t * .7); });
+    }
+  },
+  // director 1: guías de alineación rosas (rectas y punteadas) que se trazan detrás del texto (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const {pal} = H, G = [['M-20 210H1940', pal.b], ['M-20 880H1940', pal.b], ['M330 -20V1100', pal.c], ['M1590 -20V1100', pal.c]];
+    G.forEach(([d, col], i) => {
+      const e = H.$(`<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"><path d="${d}" fill="none" stroke="${rgba(col, .6)}" stroke-width="3" stroke-dasharray="14 10"/><path d="${d}" fill="none" stroke="${rgba(col, .9)}" stroke-width="3" pathLength="1" stroke-dasharray="1 1"/></svg>`);
+      c.cam.insertBefore(e, c.cam.firstChild);
+      const ps = e.querySelectorAll('path');
+      c.tl.fromTo(ps[1], {strokeDashoffset: inverso ? -1 : 1}, {strokeDashoffset: 0, duration: .9, ease: 'power2.inOut'}, .05 + i * .16);
+      c.tl.fromTo(ps[0], {opacity: 0}, {opacity: 1, duration: .4}, .5 + i * .16);
+    });
+  },
+  // director 3: el trazo de la pluma con sus nodos (o las interacciones en barras) dentro de la ventana (en DJ era la onda de audio)
+  onda(c, o, H) {
+    const {pal} = H, w = o.w, h = o.h;
+    if (o.b) {
+      const n = Math.max(8, Math.floor(w / 80)), bw = w / n * .56;
+      const bars = Array.from({length: n}, (_, j) => { const v = .3 + .65 * (j / (n - 1)) * (.7 + .3 * Math.abs(Math.sin(j * 1.9))); return `<rect x="${(j * w / n + (w / n - bw) / 2).toFixed(1)}" y="${(h - v * h).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v * h).toFixed(1)}" rx="10" fill="${j % 3 === 2 ? pal.b : j % 3 === 1 ? pal.c : pal.a}"/>`; }).join('');
+      const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${bars}</svg></div>`);
+      (o.en || c.cam).appendChild(e);
+      c.tl.from(e.querySelectorAll('rect'), {scaleY: 0, transformOrigin: '50% 100%', duration: .6, stagger: .04, ease: 'back.out(1.6)'}, .3);
+      return e;
+    }
+    const pts = [[.02, .6], [.22, .15], [.42, .8], [.62, .25], [.82, .7], [.98, .35]].map(([x, y]) => [x * w, y * h]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`; for (let j = 1; j < pts.length; j++) { const [x0, y0] = pts[j - 1], [x1, y1] = pts[j], mx = (x0 + x1) / 2; d += `C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`; }
+    const nod = pts.map(([x, y]) => `<rect class="nd" x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3" fill="#fff" stroke="${pal.a}" stroke-width="3"/>`).join('');
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible"><path d="${d}" fill="none" stroke="${pal.a}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>${nod}</svg></div>`);
+    (o.en || c.cam).appendChild(e);
+    c.tl.fromTo(e.querySelector('path'), {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 1.3, ease: 'power1.inOut'}, .3);
+    c.tl.from(e.querySelectorAll('.nd'), {scale: 0, transformOrigin: '50% 50%', duration: .3, stagger: .2, ease: 'back.out(2)'}, .3);
+    return e;
+  },
+  // cortes propios: cuadro de selección que barre (1), la plantilla que gira como tarjeta (4) y un brillo rosa (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:0;border:6px dashed #22d3ee;box-sizing:border-box;background:rgba(139,92,246,.14)"></div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .32); M.fromTo(b, {clipPath: 'inset(50% 50% 50% 50%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .3, ease: 'power2.out'}, t - .32); M.to(b, {opacity: 0, duration: .2}, t - .02);
+      M.fromTo(el, {scale: .94, opacity: 0}, {scale: 1, opacity: 1, duration: .35, ease: 'power2.out'}, t - .1);
+      return {on: t - .1, off: t + .25, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) {
+      M.fromTo(pv, {rotationY: 0, transformOrigin: '50% 50%', transformPerspective: 2000}, {rotationY: -90, duration: .25, ease: 'power2.in'}, t - .3);
+      M.fromTo(el, {rotationY: 90, transformOrigin: '50% 50%', transformPerspective: 2000}, {rotationY: 0, duration: .4, ease: 'back.out(1.2)'}, t - .05);
+      return {on: t - .05, off: t - .05, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#ffd1ea,#ff4fa3 35%,transparent 72%)"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .22, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 3 || DIR === 4 ? String(j + 1).padStart(2, '0') : String(j + 1),
+  chip: {bg: '#1d1535', ink: '#fff7ec', font: 'Outfit', tt: 'none'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB, canva: CANVA};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : /\bcanva\b/.test(t) ? 'canva' : ''; };
 window.MKT_RGBA = rgba;
 })();
