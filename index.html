@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08060f">
+<title>¡Gracias por tu compra! · Master Educativo</title>
+<!--
+  PÁGINA DE GRACIAS GENÉRICA · MASTER EDUCATIVO · Versión aprobada (V5 Aurora y recibo)
+  Sirve para TODOS los productos. Opcional: agrega ?curso=Nombre-del-curso a la dirección
+  (por ejemplo en la etapa de gracias del embudo) y el nombre aparece en la página.
+  Generada con paginas/gracias/build.mjs del panel. Un solo archivo: index.html
+
+  22 nov 2026 (Christian: «sí, cámbialo»): si el comprador viene de un producto que ya está en la
+  plataforma de alumnos (hoy solo DJ), el botón y los 3 pasos llevan a alumnos.mastereducativo.com.
+  Los demás productos ven la página igual que antes (Hotmart «Mis compras»).
+  Cómo se reconoce el producto: la página anterior del embudo (eventos-dj / superpack-dj) o, si no se
+  sabe, la marca que deja la página del upsell en este equipo al mostrar la oferta (vsl-eventos-dj-oferta).
+  Si llega desde otra página de mastereducativo.com (el upsell de otro producto), se queda la versión de Hotmart.
+  Para probar: ?plataforma=dj (fuerza la versión de la plataforma) o ?plataforma=no (versión de Hotmart).
+  Para agregar otro producto: súmalo a PLATAFORMA (abajo) con su nombre, las carpetas de su upsell/downsell y su marca.
+  Respaldo de la versión anterior: pagina-de-gracias/respaldo-2026-11-22/index.html
+  23 nov 2026 (Claude): se agregó Mecánica (superpack-mecanica-automotriz / superpack-mecanica). Su página del upsell
+  guardaba la marca genérica «vsl-upsell-oferta» (la comparten otras páginas): se cambió su recordarComo a
+  «superpack-mecanica-automotriz», así deja la marca propia vsl-superpack-mecanica-automotriz-oferta. Ojo: el «No» y el «Sí»
+  del widget llegan aquí con referrer pay.hotmart.com, así que la marca es lo que reconoce el producto.
+  Respaldo: pagina-de-gracias/respaldo-2026-11-23-mecanica/index.html
+  23 nov 2026, 21:00 (Claude): se agregaron Dibujo y Programación (los dos ya están en la plataforma de alumnos).
+  Sus páginas del upsell pasaron de recordarComo «upsell» a «superpack-dibujo» y «superpack-programacion»
+  (respaldos index.respaldo-202611232100-marca.html en cada carpeta).
+  Respaldo de esta página: pagina-de-gracias/index.respaldo-202611232100-dibujo-programacion.html
+  25 nov 2026 (Claude): se agregó Abogados (superpack-abogados / superpack-abogados-downsell). Su página del upsell pasó de
+  recordarComo «upsell» a «superpack-abogados» (respaldo superpack-abogados/index.respaldo-202611251433-nombre.html).
+  Respaldo de esta página: pagina-de-gracias/respaldo-2026-11-25-abogados/index.html
+  25 nov 2026, noche (Claude): se agregó Matemáticas (superpack-matematicas / superpack-matematicas-downsell). Su página del
+  upsell pasó de recordarComo «upsell» a «superpack-matematicas» (respaldo: archivo superpack-matematicas/respaldo-2026-11-25-nombre).
+  Respaldo de esta página: archivo pagina-de-gracias/respaldo-2026-11-25-matematicas
+  2 dic 2026 (Claude): se agregó Ajedrez (superpack-ajedrez / superpack-ajedrez-downsell). Su página del upsell pasó de
+  recordarComo «upsell» a «superpack-ajedrez» (respaldo: archivo superpack-ajedrez/respaldo-2026-12-02-nombre).
+  Respaldo de esta página: archivo pagina-de-gracias/respaldo-2026-12-02-ajedrez
+  2 dic 2026, tarde (Claude): se agregó Recetas para bebés (superpack-recetas-bebe / superpack-recetas-bebes). Su página del
+  upsell ya guardaba su marca propia (recordarComo «superpack-recetas-bebe» → vsl-superpack-recetas-bebe-oferta).
+  Respaldo de esta página: pagina-de-gracias/respaldo-2026-12-02-recetas/index.html
+  9 dic 2026, noche (Claude): se agregó Física (superpack-fisica / superpack-fisica-downsell). Su página del upsell ya
+  guardaba su marca propia (recordarComo «superpack-fisica» → vsl-superpack-fisica-oferta).
+  Respaldo de esta página: archivo pagina-de-gracias/respaldo-2026-12-09-fisica
+  9 dic 2026, 23:00 (Claude): se agregó Air b&b (superpack-negocio-airbnb / superpack-air-b-b). Su página del upsell ya
+  guardaba su marca propia (recordarComo «superpack-negocio-airbnb» → vsl-superpack-negocio-airbnb-oferta).
+  Respaldo de esta página: pagina-de-gracias/respaldo-2026-12-09-airbnb/index.html
+  9 dic 2026, 23:05 (Claude): se agregó Ruso (superpack-ruso / superpack-ruso-downsell). Su página del upsell ya
+  guardaba su marca propia (recordarComo «superpack-ruso» → vsl-superpack-ruso-oferta).
+  Respaldo de esta página: pagina-de-gracias/respaldo-2026-12-09-ruso/index.html
+  20 dic 2026, 16:30 (Claude, con el «SI» de Christian): se agregó Canva (superpack-canva / superpack-canva-downsell). Su página del
+  upsell ya guardaba su marca propia (recordarComo «superpack-canva» → vsl-superpack-canva-oferta).
+
+  21 dic 2026 (Claude): se agregó Guitarra (superpack-guitarra / superpack-guitarra-downsell). Su página del upsell ya
+  guardaba su marca propia (recordarComo «superpack-guitarra» → vsl-superpack-guitarra-oferta).
+  Respaldo de esta página: pagina-de-gracias/respaldo-2026-12-20-canva/index.html
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 "Montserrat",system-ui,sans-serif;color:var(--texto);background:var(--fondo);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+b{font-weight:800}
+.wrap{position:relative;max-width:820px;margin:0 auto;padding:22px 16px 40px}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.pasos{list-style:none;display:flex;width:max-content;max-width:100%;margin:0 auto 26px;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--linea);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:700;color:var(--suave)}
+.pasos li{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(6px);animation:entra .5s cubic-bezier(.2,.8,.2,1) forwards}
+.pasos li:nth-child(2){animation-delay:.18s}.pasos li:nth-child(3){animation-delay:.36s}
+.pasos li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:rgba(255,255,255,.1)}
+.pasos .ok{color:#d3fbe4}.pasos .ok i{background:#2bd576;color:#04210f}
+.pasos .actual{color:var(--actual-txt);background:var(--actual-bg);box-shadow:var(--actual-sombra)}
+.pasos .actual i{background:var(--actual-txt);color:var(--actual-num)}
+@keyframes entra{to{opacity:1;transform:none}}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rev.si{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.02em;border-radius:16px;padding:18px 26px;font-size:clamp(15px,4vw,17px);position:relative;overflow:hidden;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease;width:100%;max-width:440px}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:destello 3.4s ease-in-out infinite;z-index:-1}
+@keyframes destello{55%,100%{left:130%}}
+.cta{text-align:center;margin:26px 0 8px}
+.cta small{display:block;margin-top:10px;color:var(--tenue);font-size:12.5px}
+.ayuda{margin:30px auto 0;max-width:640px;border:1px solid var(--linea);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
+.ayuda summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-weight:800;font-size:15px}
+.ayuda summary::-webkit-details-marker{display:none}
+.ayuda summary span{font-size:20px;transition:transform .3s}
+.ayuda[open] summary span{transform:rotate(45deg)}
+.ayuda summary span.tit{font-size:inherit;transition:none}
+.ayuda[open] summary span.tit{transform:none}
+.ayuda ul{padding:0 18px 16px 36px;color:var(--suave);font-size:14px;display:grid;gap:8px}
+.ayuda a{color:var(--acento);font-weight:700}
+.pie{text-align:center;color:var(--tenue);font-size:12.5px;margin-top:38px;display:grid;gap:4px}
+.pie a{color:var(--suave)}
+.pie .marca{margin-top:8px;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.ck-c{fill:none;stroke:currentColor;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:trazo .7s .25s cubic-bezier(.65,0,.45,1) forwards}
+.ck-p{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:trazo .45s .85s cubic-bezier(.65,0,.45,1) forwards}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@media (max-width:520px){.pasos{font-size:10.2px;gap:1px;padding:3px}.pasos li{padding:6px 7px;gap:4px}.pasos li i{width:16px;height:16px;font-size:9.5px}}
+@media (max-width:360px){.pasos{font-size:9px}.pasos li{padding:5px 5px;gap:3px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.rev{opacity:1;transform:none}}
+:root{--fondo:#070714;--linea:rgba(255,255,255,.12);--texto:#f5f5ff;--suave:#b4b6d4;--tenue:#7c7fa3;--acento:#c4b5fd;
+  --actual-txt:#160b3a;--actual-num:#c4b5fd;--actual-bg:linear-gradient(90deg,#c4b5fd,#93c5fd);--actual-sombra:0 6px 24px -6px rgba(147,197,253,.8)}
+.aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(70px);opacity:.75;pointer-events:none}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;mix-blend-mode:screen;animation:deriva 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#5b21b6;left:5%;top:0}
+.aurora i:nth-child(2){background:#1d4ed8;right:0;top:10%;animation-duration:22s;animation-delay:-6s}
+.aurora i:nth-child(3){background:#be185d;left:30%;top:35%;opacity:.55;animation-duration:26s;animation-delay:-12s}
+@keyframes deriva{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,8vh) scale(1.15)}100%{transform:translate(-8vw,14vh) scale(.95)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,7,20,.15),rgba(7,7,20,.75) 70%)}
+.heroe{text-align:center}
+h1{font-size:clamp(32px,8.6vw,56px);font-weight:900;line-height:1.04;letter-spacing:-.025em}
+h1 span{background:linear-gradient(90deg,#c4b5fd,#93c5fd,#f9a8d4,#c4b5fd);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluye 6s linear infinite}
+@keyframes fluye{to{background-position:300% 0}}
+.sub{color:var(--suave);max-width:540px;margin:12px auto 0;font-size:clamp(15px,4vw,18px)}
+.ranura{position:relative;max-width:420px;margin:30px auto 0;padding-top:12px}
+.ranura::before{content:"";position:absolute;left:-8px;right:-8px;top:0;height:14px;border-radius:999px;background:#05050d;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12);z-index:2}
+.corte{overflow:hidden;position:relative;z-index:1;padding:0 0 18px}
+.recibo{position:relative;margin:0 10px;padding:22px 22px 30px;color:#1a1a2e;background:#fbfbff;border-radius:0 0 6px 6px;transform:translateY(-102%);animation:imprime 1.9s .5s cubic-bezier(.3,.7,.2,1) forwards;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 8px -2px,transparent 8px,#fbfbff 8.5px) 0 0/16px 12px repeat-x}
+@keyframes imprime{to{transform:none}}
+.recibo .tope{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px dashed #d8d8ea}
+.recibo .tope svg{width:36px;height:36px;color:#16a34a;flex:none}
+.recibo .tope b{font-size:17px}.recibo .tope small{display:block;font-size:12px;color:#6b6b88}
+.recibo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:16px 0;font-size:14px}
+.recibo dt{color:#6b6b88}.recibo dd{text-align:right;font-weight:700}
+.recibo .ok{display:inline-block;padding:2px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-size:12.5px}
+.recibo .gracias{text-align:center;padding-top:14px;border-top:1.5px dashed #d8d8ea;font-weight:900;letter-spacing:.18em;font-size:12px;color:#4c1d95}
+h2{text-align:center;font-size:clamp(19px,5vw,24px);font-weight:900;margin:44px 0 16px}
+.vidrios{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vid{position:relative;padding:20px 16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--linea);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
+.vid::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(196,181,253,.7),transparent 40%,rgba(147,197,253,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.vid .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;font-weight:900;background:linear-gradient(135deg,#c4b5fd,#93c5fd);color:#160b3a;margin-bottom:12px}
+.vid h3{font-size:16px;font-weight:800;margin-bottom:6px}.vid p{font-size:13.5px;color:var(--suave)}
+.btn-amigo{color:#fff;border-radius:999px;padding:17px 30px;font-size:clamp(16px,4.4vw,18px);letter-spacing:.01em;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 14px 34px -12px rgba(34,197,94,.8),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12);animation:late 2.6s ease-in-out infinite}
+.btn-amigo .ico{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22)}
+.btn-amigo .ico svg{width:14px;height:14px;margin-left:2px}
+.btn-amigo .flecha{transition:transform .25s}.btn-amigo:hover .flecha{transform:translateX(4px)}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.valor{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.val{display:grid;gap:2px;text-align:center;padding:16px 8px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--linea);font-size:12.5px;color:var(--suave)}
+.val b{color:#fff;font-size:14px}.val .emo{font-size:22px}
+@media (max-width:700px){.vidrios{grid-template-columns:1fr}.valor{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="wrap">
+  <ol class="pasos" aria-label="Tu avance">
+      <li class="ok"><i>✓</i>Compra confirmada</li>
+      <li class="ok"><i>✓</i>Tenemos algo para ti</li>
+      <li class="actual"><i>3</i>Tu curso</li>
+    </ol>
+  <section class="heroe">
+    <h1>¡Gracias por tu compra!<br><span>Hoy empieza algo grande.</span></h1>
+    <p class="sub" id="gSub">Aquí está tu comprobante. Tu acceso ya va en camino a tu correo.</p>
+  </section>
+  <div class="ranura"><div class="corte"><div class="recibo">
+    <div class="tope"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ck-c" cx="26" cy="26" r="24"/><path class="ck-p" d="M15 27.5l7 7 15-16"/></svg><div><b>Compra confirmada</b><small>Master Educativo</small></div></div>
+    <dl>
+      <dt>Curso</dt><dd data-curso>Tu curso</dd>
+      <dt>Fecha</dt><dd data-hoy></dd>
+      <dt>Estado</dt><dd><span class="ok">Confirmada</span></dd>
+      <dt>Entrega</dt><dd id="gEntrega">A tu correo, por Hotmart</dd>
+    </dl>
+    <p class="gracias">GRACIAS POR APRENDER CON NOSOTROS</p>
+  </div></div></div>
+  <h2>Entra a tu curso en 3 pasos</h2>
+  <ol class="vidrios" id="gPasos">
+      <li class="vid rev" style="transition-delay:0ms"><span class="num">1</span><h3>Abre tu correo</h3><p>Busca el mensaje de Hotmart <b>«¡Compra aprobada: todo listo para acceder a tu producto!»</b>. Llega al mismo correo que usaste al pagar.</p></li>
+      <li class="vid rev" style="transition-delay:120ms"><span class="num">2</span><h3>Presiona «Acceder a mi producto»</h3><p>Si es tu primera compra en Hotmart, te pedirá crear una contraseña. Es tu llave para entrar cuando quieras.</p></li>
+      <li class="vid rev" style="transition-delay:240ms"><span class="num">3</span><h3>Entra a «Mis compras»</h3><p>Ahí está tu curso, listo para empezar desde tu celular, tablet o computadora.</p></li>
+  </ol>
+  <div class="cta rev"><a class="btn btn-amigo" id="gBoton" href="https://consumer.hotmart.com" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></span><span id="gBotonTxt">Entrar a mi curso</span> <span class="flecha" aria-hidden="true">→</span></a><small id="gBotonNota">Te lleva a Hotmart: entra con el correo que usaste al pagar</small></div>
+  <details class="ayuda rev">
+      <summary><span class="tit" id="gAyudaTit">¿No te llegó el correo?</span> <span aria-hidden="true">+</span></summary>
+      <ul id="gAyuda"><li>Revisa las carpetas <b>Spam</b>, <b>Correo no deseado</b> y <b>Promociones</b>. Busca la palabra «Hotmart».</li><li>Entra a Hotmart con el <b>mismo correo</b> que escribiste al pagar. Si usas varios, prueba con cada uno.</li><li>Si pagaste en efectivo o por transferencia, el correo llega cuando se acredita el pago.</li>
+        <li>¿Sigue sin llegar? Escríbenos a <a href="mailto:mastereducativoo@gmail.com">mastereducativoo@gmail.com</a> y te ayudamos.</li></ul>
+    </details>
+  <footer class="pie">
+    <p>🔒 Compra procesada de forma segura por Hotmart</p>
+    <p>Soporte: <a href="mailto:mastereducativoo@gmail.com">mastereducativoo@gmail.com</a></p>
+    <p class="marca">Master Educativo © <span data-anio>2026</span></p>
+  </footer>
+</main>
+<script>
+/* ===== Productos que ya están en la plataforma de alumnos (22 nov 2026; Mecánica 23 nov; Dibujo y Programación 23 nov, 21:00; Abogados 25 nov; Matemáticas 25 nov, noche; Ajedrez y Recetas para bebés 2 dic; Física, Air b&b y Ruso 9 dic; Canva 20 dic; Guitarra 21 dic) ===== */
+(function(){
+  var PLATAFORMA = {
+    dj: { nombre: 'DJ Profesional', paginas: ['eventos-dj', 'superpack-dj'], marca: 'vsl-eventos-dj-oferta' },
+    mecanica: { nombre: 'Mecánica Automotriz Completa', paginas: ['superpack-mecanica-automotriz', 'superpack-mecanica'], marca: 'vsl-superpack-mecanica-automotriz-oferta' },
+    dibujo: { nombre: 'Aprende Dibujo Profesional desde Cero', paginas: ['superpack-dibujo', 'superpack-dibujo-downsell'], marca: 'vsl-superpack-dibujo-oferta' },
+    programacion: { nombre: 'Curso de Programación Completo de Cero a Experto', paginas: ['superpack-programacion', 'superpack-programacion-downsell'], marca: 'vsl-superpack-programacion-oferta' },
+    abogados: { nombre: 'Megapack para Abogados', paginas: ['superpack-abogados', 'superpack-abogados-downsell'], marca: 'vsl-superpack-abogados-oferta' },
+    matematicas: { nombre: 'Matemáticas de Cero a Experto', paginas: ['superpack-matematicas', 'superpack-matematicas-downsell'], marca: 'vsl-superpack-matematicas-oferta' },
+    ajedrez: { nombre: 'Megapack de Ajedrez', paginas: ['superpack-ajedrez', 'superpack-ajedrez-downsell'], marca: 'vsl-superpack-ajedrez-oferta' },
+    'recetas-bebes': { nombre: 'Recetas para Bebés', paginas: ['superpack-recetas-bebe', 'superpack-recetas-bebes'], marca: 'vsl-superpack-recetas-bebe-oferta' },
+    fisica: { nombre: 'Curso de Física de Cero a Experto', paginas: ['superpack-fisica', 'superpack-fisica-downsell'], marca: 'vsl-superpack-fisica-oferta' },
+    'air-b-b': { nombre: 'Bienes Raíces: Método Airbnb', paginas: ['superpack-negocio-airbnb', 'superpack-air-b-b'], marca: 'vsl-superpack-negocio-airbnb-oferta' },
+    ruso: { nombre: 'Curso de Ruso en 90 Días', paginas: ['superpack-ruso', 'superpack-ruso-downsell'], marca: 'vsl-superpack-ruso-oferta' },
+    canva: { nombre: 'Megapack de Canva', paginas: ['superpack-canva', 'superpack-canva-downsell'], marca: 'vsl-superpack-canva-oferta' },
+    guitarra: { nombre: 'Guitarra Profesional', paginas: ['superpack-guitarra', 'superpack-guitarra-downsell'], marca: 'vsl-superpack-guitarra-oferta' }
+  };
+  var q = new URLSearchParams(location.search), forzado = (q.get('plataforma') || '').toLowerCase(), prod = null, k;
+  if (forzado === 'no') return;
+  if (PLATAFORMA[forzado]) prod = forzado;
+  if (!prod) {
+    var ref = '', otraPagina = false;
+    try {
+      var r = new URL(document.referrer);
+      ref = r.pathname.split('/')[1] || '';
+      var mismoSitio = r.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '');
+      otraPagina = mismoSitio && ref !== '' && ref !== 'pagina-de-gracias';
+    } catch (e) {}
+    for (k in PLATAFORMA) { if (PLATAFORMA[k].paginas.indexOf(ref) > -1) prod = k; }
+    // Si viene de otra página de este sitio (el upsell de otro producto), se queda la versión de Hotmart.
+    if (!prod && !otraPagina) {
+      for (k in PLATAFORMA) { try { if (localStorage.getItem(PLATAFORMA[k].marca) === '1') prod = k; } catch (e) {} }
+    }
+  }
+  if (!prod) return;
+  var P = PLATAFORMA[prod], $ = function (id) { return document.getElementById(id); };
+  var enlace = 'https://alumnos.mastereducativo.com/?src=gracias-' + prod;
+  $('gSub').textContent = 'Aquí está tu comprobante. Tu curso ya te espera en tu plataforma de alumnos.';
+  $('gEntrega').textContent = 'En tu plataforma de alumnos';
+  if (!q.get('curso') && !q.get('producto')) [].forEach.call(document.querySelectorAll('[data-curso]'), function (e) { e.textContent = P.nombre; });
+  var pasos = [
+    ['Toca «Entrar a mi plataforma»', 'Está aquí abajo. Te lleva a tu plataforma de alumnos de Master Educativo.'],
+    ['Escribe tu correo', 'El mismo que usaste al pagar. Entras al momento, sin contraseña.'],
+    ['Abre tu curso', 'Ahí está todo lo que compraste, listo en tu celular, tablet o computadora.']
+  ];
+  [].forEach.call($('gPasos').children, function (li, i) { li.querySelector('h3').textContent = pasos[i][0]; li.querySelector('p').textContent = pasos[i][1]; });
+  $('gBoton').href = enlace;
+  $('gBotonTxt').textContent = 'Entrar a mi plataforma';
+  $('gBotonNota').textContent = 'Si pagaste en efectivo (OXXO), tu acceso se activa cuando se acredite el pago.';
+  $('gAyudaTit').textContent = '¿No puedes entrar?';
+  $('gAyuda').innerHTML = '<li>Escribe el <b>mismo correo</b> que usaste al pagar. Si usas varios, prueba con cada uno.</li>'
+    + '<li>Si pagaste en efectivo o por transferencia, tu acceso se activa cuando se acredita el pago.</li>'
+    + '<li>Tu acceso también llega en el correo de Hotmart «Compra aprobada»: ahí viene el botón <b>«Entrar a la plataforma»</b>.</li>'
+    + '<li>¿Sigue sin funcionar? Escríbenos a <a href="mailto:mastereducativoo@gmail.com">mastereducativoo@gmail.com</a> y te ayudamos.</li>';
+})();
+</script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), curso=(q.get('curso')||q.get('producto')||'').replace(/[-_+]/g,' ').trim().slice(0,70);
+  if(curso){document.querySelectorAll('[data-curso]').forEach(function(e){e.textContent=curso});document.title='¡Gracias! Tu acceso a '+curso};
+  document.querySelectorAll('[data-anio]').forEach(function(e){e.textContent=new Date().getFullYear()});
+  document.querySelectorAll('[data-hoy]').forEach(function(e){e.textContent=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})});
+  var rev=document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}})},{threshold:.12});rev.forEach(function(e){io.observe(e)})}else rev.forEach(function(e){e.classList.add('si')});
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv=document.getElementById('confeti');if(!cv||quieto)return;var cx=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+  function tam(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}tam();addEventListener('resize',tam);
+  var col=["#a78bfa","#60a5fa","#f472b6","#fde68a","#ffffff","#34d399"],ps=[];
+  function rafaga(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*dpr;ps.push({x:x*W,y:y*H,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7*dpr,g:.32*dpr,r:(3+Math.random()*5)*dpr,c:col[i%col.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,f:Math.random()<.5,vida:1})}}
+  function cuadro(){cx.clearRect(0,0,W,H);ps=ps.filter(function(p){return p.vida>0&&p.y<H+40});
+    ps.forEach(function(p){p.vx*=.985;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.vida-=.0055;cx.save();cx.globalAlpha=Math.max(0,Math.min(1,p.vida*1.6));cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;
+      if(p.f)cx.fillRect(-p.r,-p.r*.45,p.r*2,p.r*.9);else{cx.beginPath();cx.arc(0,0,p.r*.6,0,7);cx.fill()}cx.restore()});
+    if(ps.length)requestAnimationFrame(cuadro)}
+  setTimeout(function(){rafaga(.5,.28,110);requestAnimationFrame(cuadro)},900);
+  setTimeout(function(){rafaga(.15,.45,45);rafaga(.85,.45,45);if(ps.length<120)requestAnimationFrame(cuadro)},1500);
+})();
+</script>
+
+</body>
+</html>
