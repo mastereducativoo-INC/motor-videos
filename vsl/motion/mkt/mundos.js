@@ -1445,6 +1445,8 @@ body.mu-plomeria .fuga{background:radial-gradient(closest-side,rgba(47,183,232,.
 body.mu-plomeria .velo{background:linear-gradient(90deg,rgba(13,43,46,.95) 0%,rgba(13,43,46,.86) 48%,rgba(13,43,46,.5) 100%)}
 body.mu-plomeria .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(13,43,46,.74),rgba(13,43,46,.95))}
 body.mu-plomeria .franjas{display:none}
+body.mu-plomeria.d1 .T .w{padding-top:.24em;margin-top:-.2em}
+body.mu-plomeria.d1 .T .k .wi{padding-top:.24em;margin-top:-.24em}
 body.mu-plomeria.d5 .T .w,body.mu-plomeria.d5 .P .w{padding-right:.16em;margin-right:-.08em}
 body.mu-plomeria.d5 .T .k .wi,body.mu-plomeria.d5 .P .wi{padding-right:.14em;margin-right:-.14em}
 body.mu-plomeria.d5 .foto{filter:saturate(1.05) brightness(.92) !important}
@@ -1466,19 +1468,18 @@ body.mu-plomeria.d4 .btn{font-family:Oswald;font-weight:700;font-size:50px;lette
     } else if (DIR === 2) { // rojo profundo: volante de llave de paso y manómetros cuyas agujas suben
       bg.style.background = `radial-gradient(1100px 800px at 80% 20%,${rgba('#e63b2e', .22)},transparent 62%),radial-gradient(900px 700px at 10% 90%,${rgba('#f2c14e', .1)},transparent 66%),linear-gradient(160deg,#4a1318,${p.bg} 70%)`;
       const vol = capa(bg, `<div style="width:900px;height:900px;opacity:.22;background:${plURI(plVolante())} center/100% no-repeat"></div>`, 'left:-320px;top:360px');
-      const ms = [[1560, 120, 170], [1720, 380, 120], [1440, 820, 140]].map(([x, y, s]) => capa(bg, PL_ICO.mano(s, '#c9d3db', '#fff6ef'), `left:${x}px;top:${y}px;opacity:.55`));
+      const ms = [[1790, 905, 100], [36, 915, 90]].map(([x, y, s]) => capa(bg, PL_ICO.mano(s, '#c9d3db', '#fff6ef'), `left:${x}px;top:${y}px;opacity:.32`));
       const ags = ms.map((e) => e.querySelector('.ag'));
-      capa(bg, `<svg width="1920" height="1080"><path d="M1640 290V390M1780 500V600" stroke="${rgba('#c9d3db', .4)}" stroke-width="18"/><path d="M0 1010H1920" stroke="${rgba('#c9d3db', .18)}" stroke-width="26"/></svg>`, 'inset:0');
+      capa(bg, `<svg width="1920" height="1080"><path d="M0 1010H1920" stroke="${rgba('#c9d3db', .18)}" stroke-width="26"/></svg>`, 'inset:0');
       AMB.push((t) => { vol.style.transform = `rotate(${t * 14}deg)`; ags.forEach((a, j) => { if (a) a.style.transform = `rotate(${-120 + 150 * (.5 + .5 * Math.sin(t * .8 + j * 1.7))}deg)`; });
         ms.forEach((e, j) => { e.style.transform = `translateY(${Math.sin(t * .7 + j) * 8}px)`; }); });
     } else if (DIR === 3) { // hoja de plano: cuadrícula, cotas, lista de materiales y una ruta isométrica que se traza
       bg.style.background = `radial-gradient(1200px 700px at 80% 0%,${rgba(p.a, .08)},transparent 70%),${p.bg}`;
       capa(bg, '', `inset:0;background-image:linear-gradient(${rgba(p.a, .10)} 1.5px,transparent 1.5px),linear-gradient(90deg,${rgba(p.a, .10)} 1.5px,transparent 1.5px),linear-gradient(${rgba(p.a, .2)} 2px,transparent 2px),linear-gradient(90deg,${rgba(p.a, .2)} 2px,transparent 2px);background-size:30px 30px,30px 30px,150px 150px,150px 150px`);
       capa(bg, `<svg width="1920" height="1080"><g stroke="${rgba(p.ink, .35)}" stroke-width="2" fill="none"><path d="M120 1000H560M120 990V1010M560 990V1010"/><path d="M1840 140V520M1830 140H1850M1830 520H1850"/></g><g font-family="JetBrains" font-size="22" fill="${rgba(p.ink, .45)}"><text x="300" y="985">3.20 m</text><text x="1790" y="340" transform="rotate(-90 1790 340)">1.80 m</text></g><rect x="1500" y="900" width="380" height="140" fill="none" stroke="${rgba(p.ink, .35)}" stroke-width="2"/><g font-family="JetBrains" font-size="20" fill="${rgba(p.ink, .5)}"><text x="1520" y="940">PLANO HIDRÁULICO · BAÑO</text><text x="1520" y="975">ESC 1:50</text><text x="1520" y="1010">AGUA FRÍA / CALIENTE</text></g></svg>`, 'inset:0;opacity:.8');
-      const mat = ['TUBO CPVC ½"', 'CODO 90°', 'TEE ½"', 'LLAVE DE PASO', 'TEFLÓN'].map((k, j) => capa(bg, `<div style="width:230px;height:48px;border-radius:6px;background:#fff;border:2px solid #cfe0ec;display:flex;align-items:center;gap:12px;padding:0 14px;font-family:JetBrains;font-weight:700;font-size:16px;color:${p.mut}"><i style="width:14px;height:14px;border-radius:50%;background:${[p.a, p.b, p.c, '#e63b2e', p.a][j]}"></i>${k}</div>`, `right:28px;top:${200 + j * 62}px;opacity:.6`));
-      const ruta = linea(bg, 'M140 760L420 600L700 760L980 600L980 420L1260 260', rgba(p.a, .4), 10, 7);
-      const ruta2 = linea(bg, 'M140 800L420 640L700 800L980 640L980 460L1260 300', rgba('#e63b2e', .3), 8, 7, .4);
-      AMB.push((t) => { ruta(t); ruta2(t); const n = Math.floor(t * 1.1) % 5; mat.forEach((e, j) => { e.style.transform = `translateX(${j === n ? -14 : 0}px)`; e.style.opacity = j === n ? '.92' : '.55'; }); });
+      const ruta = linea(bg, 'M140 760L420 600L700 760L980 600L980 420L1260 260', rgba(p.a, .28), 10, 7);
+      const ruta2 = linea(bg, 'M140 800L420 640L700 800L980 640L980 460L1260 300', rgba('#e63b2e', .2), 8, 7, .4);
+      AMB.push((t) => { ruta(t); ruta2(t); });
     } else if (DIR === 4) { // hoja de orden de trabajo (se ve detrás de las hojas de cada escena)
       bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
     } else { // baño terminado: azulejos, regadera que cae y vapor que sube
