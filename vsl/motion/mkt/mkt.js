@@ -56,7 +56,8 @@ const tiene = (k) => !!(IM[k] && IM[k].ok);
 const img = (k, st = '') => (tiene(k) ? `<img class="img" src="${IM[k].src}" style="${st}">` : '');
 const mods = () => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => 'm' + i).filter(tiene);
 const fotos = () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => 'x' + i).filter(tiene);
-const recortes = () => [0, 1, 2, 3, 4, 5].map((i) => 'c' + i).filter(tiene);
+// 21 dic 2026 (Guitarra): MU.sinRecortes = los recortes de esa página no son personas con un problema (salen contentas)
+const recortes = () => MU && MU.sinRecortes ? [] : [0, 1, 2, 3, 4, 5].map((i) => 'c' + i).filter(tiene);
 
 // ---------- piezas ----------
 const fit = (el, maxH, min = 34) => { let fs = parseFloat(getComputedStyle(el).fontSize), n = 0; while ((el.offsetHeight > maxH || el.scrollWidth > el.clientWidth + 2) && fs > min && n++ < 50) { fs *= .94; el.style.fontSize = fs + 'px'; } };
@@ -138,6 +139,7 @@ function onda(c, o) {
 }
 // el disco de vinilo (director 2)
 function disco(c, o) {
+  if (MU && MU.disco) return MU.disco(c, o, H);  // 21 dic 2026 (Guitarra): un mundo puede traer su propia pieza en vez del disco que gira
   const d = $(`<div class="disco" style="left:${o.x}px;top:${o.y}px;width:${o.s}px;height:${o.s}px"><div class="lab">${esc(o.lab || '')}</div></div>`);
   c.cam.appendChild(d);
   c.tl.from(d, {x: o.desde || 600, autoAlpha: 0, duration: 1.2, ease: 'expo.out'}, o.at || 0);
@@ -321,7 +323,7 @@ S.k_logros = (c) => {
   let fs = 44, n = 0; while (b.offsetHeight > 540 && fs > 30 && n++ < 20) { fs *= .94; b.querySelectorAll('.fila').forEach((x) => { x.style.fontSize = fs + 'px'; }); }
   // el curso al lado: el logo con los módulos detrás
   const cx = der ? 1150 : 120;
-  M.slice(0, 4).forEach((k, j) => objeto(c, k, {x: cx + 10 + j * 165, y: 470 + Math.abs(j - 1.5) * 24, w: 250, h: 345, at: .3 + j * .12, halo: false, sfx: false, rot: (j - 1.5) * 5, dir: der ? 1 : -1}));
+  M.slice(0, 4).forEach((k, j) => objeto(c, k, {x: cx + 10 + j * 145, y: 470 + Math.abs(j - 1.5) * 24, w: 230, h: 318, at: .3 + j * .12, halo: false, sfx: false, rot: (j - 1.5) * 5, dir: der ? 1 : -1}));
   objeto(c, 'logo', {x: cx + 70, y: 110, w: 560, h: 320, at: .2, halo: DIR !== 3});
 };
 
@@ -409,7 +411,7 @@ S.k_cta = (c) => {
   const kx = 160, k = M[0] || 'logo';
   objeto(c, tiene('logo') ? 'logo' : k, {x: kx, y: 200, w: 640, h: 420, at: .2, halo: DIR !== 3});
   if (M.length) M.slice(0, 4).forEach((m, j) => objeto(c, m, {x: kx + 20 + j * 150, y: 640, w: 170, h: 240, at: .6 + j * .12, halo: false, sfx: false}));
-  texto(c, {x: 900, y: 120, w: 900, k: sc.k, t: sc.t, size: DIR === 4 ? 110 : 84, maxH: 300});
+  texto(c, {x: 900, y: 120, w: 900, k: sc.k, t: sc.t, size: DIR === 4 ? (MU && MU.cta4) || 110 : 84, maxH: 300});
   puntos(c, items, {x: 900, y: 450, w: 900, size: 40, gap: 18, maxH: 330});
   const bt = $(`<div class="abs" style="left:900px;top:860px"><div class="btn">${esc(sc.boton || 'Comprar ahora')}</div></div>`); c.cam.appendChild(bt);
   const ab = c.cue(sc.boton || 'comprar', .7, 1.6);

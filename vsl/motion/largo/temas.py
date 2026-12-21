@@ -200,6 +200,10 @@ MKT_MUNDOS = {
     # música de metales y batería con empuje que ningún otro producto usa (Mixkit, gratuita; se baja sola con musica/catalogo.json)
     'plomeria': dict(nombres=['Tubería maestra', 'Llave de paso', 'Plano hidráulico', 'Orden de trabajo', 'Baño terminado'],
                      musica=['bopper-from-memphis', 'on-parole', 'what-about-action', 'shoot-the-devil-tonight', 'mi-gente']),
+    # 21 dic 2026 (Guitarra): mundo hecho desde cero (cuerdas, guitarra acústica, tablatura, cancionero, fogata);
+    # música del kit de Guitarra, que ningún otro producto usa (Mixkit, gratuita; se baja sola con musica/catalogo.json)
+    'guitarra': dict(nombres=['Escenario íntimo', 'Guitarra acústica', 'Tablatura', 'Cancionero', 'Noche de fogata'],
+                     musica=['carry-on', 'wind-leaves', 'super-strong', 'summer-fun', 'our-ups-and-downs']),
 }
 
 

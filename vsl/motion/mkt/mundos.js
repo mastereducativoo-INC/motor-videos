@@ -1552,9 +1552,187 @@ body.mu-plomeria.d4 .btn{font-family:Oswald;font-weight:700;font-size:50px;lette
   chip: {bg: '#1b2430', ink: '#f6f1e7', font: 'Oswald', tt: 'uppercase'},
 };
 
-window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB, canva: CANVA, plomeria: PLOMERIA};
+// ======================= GUITARRA (21 dic 2026) =======================
+// Guitarra Profesional desde Cero. Mundo hecho desde cero para quien aprende guitarra (cuerdas que vibran, guitarra acústica
+// sunburst, tablatura, cancionero, fogata), con los colores de su página (azul noche, naranja sunburst, dorado y crema).
+// Nada de DJ ni de otro nicho; el director 2 trae su propia pieza (MU.disco): una guitarra que se mece, no un disco que gira.
+// 1 Escenario íntimo: duela de madera, luz cálida de foco y las 6 cuerdas que se tensan y vibran detrás del texto (en DJ, láseres).
+// 2 Guitarra acústica: taller de madera clara con la guitarra completa que se mece y sus cuerdas vibrando.
+// 3 Tablatura: hoja clara de tablatura con números que avanzan, diagramas de acordes y un metrónomo (en DJ eran los decks).
+// 4 Cancionero: cada escena es otra página del cancionero, con franja DO · RE · MI · FA · SOL · LA · SI.
+// 5 Noche de fogata: cielo con estrellas, fogata que sube chispas y silueta de guitarra.
+const GT_N = '<path d="M34 78V18L74 8V66" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><ellipse cx="22" cy="80" rx="15" ry="11" fill="currentColor" transform="rotate(-18 22 80)"/><ellipse cx="62" cy="69" rx="15" ry="11" fill="currentColor" transform="rotate(-18 62 69)"/>';
+const GT_ICO = {
+  // guitarra acústica completa vista de frente (.cu = las 6 cuerdas)
+  acustica: (h, id = 'g') => svg(h * .42, h, `<defs><radialGradient id="${id}b" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#ffb84a"/><stop offset=".45" stop-color="#e0761b"/><stop offset=".8" stop-color="#7a2f0c"/><stop offset="1" stop-color="#34120a"/></radialGradient><linearGradient id="${id}n" x1="0" x2="1"><stop offset="0" stop-color="#2a1610"/><stop offset=".5" stop-color="#4a2a1c"/><stop offset="1" stop-color="#22110b"/></linearGradient></defs>
+<path d="M200 470C272 452 334 482 334 552C334 602 306 626 306 666C306 708 376 732 376 828C376 924 302 978 200 978C98 978 24 924 24 828C24 732 94 708 94 666C94 626 66 602 66 552C66 482 128 452 200 470Z" fill="url(#${id}b)" stroke="#f3d9a4" stroke-width="7"/>
+<path d="M268 640C318 650 330 720 306 770C286 800 262 760 262 716Z" fill="#2b0f0a" opacity=".85"/>
+<circle cx="200" cy="640" r="66" fill="none" stroke="#f3d9a4" stroke-width="5"/><circle cx="200" cy="640" r="58" fill="none" stroke="#1a0c08" stroke-width="7" stroke-dasharray="7 5"/><circle cx="200" cy="640" r="50" fill="#140906"/>
+<path d="M174 120H226L230 588H170Z" fill="url(#${id}n)"/>${Array.from({length: 14}, (_, k) => { const y = 590 - 460 * (1 - Math.pow(.94387, 14 - k)) / (1 - Math.pow(.94387, 14)); return `<path d="M172 ${y.toFixed(1)}H228" stroke="#d8c7a3" stroke-width="3"/>`; }).join('')}
+${[3, 5, 7, 9].map((k) => `<circle cx="200" cy="${(130 + k * 46)}" r="5" fill="#f6ecd6"/>`).join('')}
+<path d="M168 120L158 22Q200 2 242 22L232 120Z" fill="#3a1d12" stroke="#f3d9a4" stroke-width="3"/>${[36, 64, 92].map((y) => `<circle cx="146" cy="${y}" r="9" fill="#d9b45c"/><circle cx="254" cy="${y}" r="9" fill="#d9b45c"/>`).join('')}<rect x="172" y="116" width="56" height="7" fill="#f6ecd6"/>
+<path d="M118 812H282L272 846H128Z" fill="#2a1209"/><rect x="146" y="818" width="108" height="6" fill="#f6ecd6"/>
+${Array.from({length: 6}, (_, k) => `<path class="cu" d="M${180 + k * 8} 122L${164 + k * 14.4} 822" stroke="${k < 3 ? '#e2c58a' : '#f4f0e6'}" stroke-width="${(3 - k * .35).toFixed(1)}"/>`).join('')}`, '', '0 0 400 990'),
+  nota: (s, col) => `<div style="color:${col}">${svg(s, s, GT_N, '', '0 0 84 96')}</div>`,
+  pua: (s, col, l = '') => svg(s, s * 1.1, `<path d="M50 106C30 92 4 50 4 28C4 10 24 4 50 4S96 10 96 28C96 50 70 92 50 106Z" fill="${col}"/><path d="M14 24C20 12 36 10 50 10" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="5" stroke-linecap="round"/><text x="50" y="56" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="rgba(255,255,255,.85)">${l}</text>`, '', '0 0 100 110'),
+  // diagrama de acorde: nombre, 6 cuerdas, 4 trastes y los dedos [cuerda 0-5, traste 1-4, dedo]
+  acorde: (s, nom, dedos, tinta, col, fondo) => svg(s, s * 1.3, `<rect x="0" y="0" width="200" height="260" rx="18" fill="${fondo}"/><text x="100" y="46" text-anchor="middle" font-family="Arial" font-weight="800" font-size="36" fill="${tinta}">${nom}</text><rect x="30" y="66" width="140" height="8" fill="${tinta}"/>${Array.from({length: 6}, (_, k) => `<path d="M${30 + k * 28} 70V240" stroke="${tinta}" stroke-width="3"/>`).join('')}${Array.from({length: 4}, (_, k) => `<path d="M30 ${112 + k * 42}H170" stroke="${tinta}" stroke-width="3"/>`).join('')}${dedos.map(([c, t, d]) => `<g class="de"><circle cx="${30 + c * 28}" cy="${49 + t * 42}" r="14" fill="${col}"/><text x="${30 + c * 28}" y="${56 + t * 42}" text-anchor="middle" font-family="Arial" font-weight="800" font-size="19" fill="#fff">${d}</text></g>`).join('')}`, '', '0 0 200 260'),
+  // metrónomo de madera (.pe = péndulo)
+  metronomo: (s) => svg(s * .72, s, `<path d="M52 6H92L136 190H8Z" fill="#7a3b16" stroke="#4a210b" stroke-width="4"/><path d="M58 22H86L112 140H32Z" fill="#fff3d9"/>${[0, 1, 2, 3, 4, 5].map((k) => `<path d="M64 ${38 + k * 16}H80" stroke="#7a3b16" stroke-width="2.5"/>`).join('')}<g class="pe" style="transform-origin:72px 146px"><path d="M72 146V20" stroke="#1d2a44" stroke-width="4"/><path d="M62 52H82L78 70H66Z" fill="#e8791c"/></g><rect x="4" y="186" width="136" height="16" rx="5" fill="#4a210b"/>`, '', '0 0 144 204'),
+};
+const GT_AC = [['Do', [[1, 3, 3], [2, 2, 2], [4, 1, 1]]], ['Sol', [[0, 3, 2], [1, 2, 1], [5, 3, 3]]], ['Lam', [[2, 2, 2], [3, 2, 3], [4, 1, 1]]], ['Mim', [[1, 2, 2], [2, 2, 3]]], ['Re', [[3, 2, 1], [4, 3, 3], [5, 2, 2]]]];
+const gtURI = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const gtFranja = `<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="100"><g font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="42" fill="#fff4dc">${['DO', 'RE', 'MI', 'FA', 'SOL', 'LA', 'SI'].map((n, k) => `<text x="${30 + k * 170}" y="65">${n}</text><circle cx="${148 + k * 170}" cy="50" r="7" fill="#ffc44d"/>`).join('')}</g></svg>`;
+// cuerdas horizontales que se tensan y vibran; devuelve fn(t)
+const gtCuerdas = (L, H, o) => { const e = H.capa(L, `<svg width="1920" height="1080" style="overflow:visible">${Array.from({length: 6}, (_, k) => `<path d="" fill="none" stroke="${o.col[k % o.col.length]}" stroke-width="${(o.g - k * o.g * .1).toFixed(1)}" stroke-linecap="round" opacity="${o.op}"/>`).join('')}</svg>`, 'inset:0'), ps = [...e.querySelectorAll('path')];
+  return (t) => ps.forEach((p, k) => { const y = o.y + k * o.sep, f = (t * .55 + k * .16) % 1, a = o.amp * Math.pow(1 - f, 2.2) * Math.sin(t * (26 + k * 3)); p.setAttribute('d', `M-20 ${y}Q480 ${(y + a * 2).toFixed(1)} 960 ${y}T1940 ${y}`); }); };
+const GUITARRA = {
+  nombres: ['Escenario íntimo', 'Guitarra acústica', 'Tablatura', 'Cancionero', 'Noche de fogata'],
+  cta4: 74,  // título del cierre en el director 4: Rubik 900 es ancha y en 3 renglones tapaba la lista
+  sinRecortes: true, // los recortes de esta página son una alumna contenta («tú vas a poder»), no personas con un problema
+  pal: [
+    P('#160b07', '#fff6e6', '#e7cfae', '#ff9d2e', '#e2571e', '#ffd166', '#1b0c04', 'rgba(255,246,230,.07)', 'rgba(255,157,46,.5)', 'rgba(0,0,0,.6)', 'Bricolage', 800, 'Outfit', 'Outfit', 'none', '-.02em', '16px'),
+    P('#f3e2c3', '#2a150c', '#5d4030', '#c4530d', '#8f2d12', '#e09a2b', '#fff6e6', '#fffaf0', 'rgba(143,69,20,.4)', 'rgba(90,45,15,.28)', 'Fraunces', 800, 'DMSans', 'DMSans', 'none', '-.015em', '999px'),
+    P('#f5f8fc', '#13233f', '#4b5d7c', '#e8691c', '#c8371f', '#1e5fbf', '#ffffff', '#ffffff', 'rgba(30,95,191,.3)', 'rgba(20,45,90,.16)', 'Sora', 800, 'Manrope', 'Sora', 'none', '-.03em', '12px'),
+    P('#fff4dc', '#13233f', '#33435f', '#d9540f', '#13233f', '#ffc44d', '#ffffff', '#13233f', '#13233f', 'rgba(19,35,63,.28)', 'Rubik', 900, 'Outfit', 'Rubik', 'none', '-.02em', '10px'),
+    P('#0b1428', '#fff3df', '#d5cbbd', '#ffb347', '#ff7a2f', '#ffd98a', '#1a0d04', 'rgba(255,243,223,.07)', 'rgba(255,179,71,.45)', 'rgba(2,6,16,.65)', 'Playfair', 700, 'Outfit', 'Outfit', 'none', '-.01em', '18px'),
+  ],
+  musica: ['carry-on', 'wind-leaves', 'super-strong', 'summer-fun', 'our-ups-and-downs'],
+  txt: {deck: (i) => 'COMPÁS ' + (i + 1), bpm: '4/4 · 90 BPM', error: (j) => 'NOTA FALSA ' + (j + 1), registro: 'LO QUE NO SUENA', biblioteca: 'MIS NIVELES', nuevas: 'MI REPERTORIO', desbloq: 'LISTAS', cert: 'CERTIFICADO', modulo: 'NIVEL'},
+  // director 4: cada escena es otra página del cancionero
+  cartel: [['#fff4dc', '#13233f', '#d9540f'], ['#13233f', '#fff4dc', '#ffc44d'], ['#ffc44d', '#13233f', '#b23a0c'], ['#d9540f', '#fff8ea', '#ffe08a'], ['#cfe3f7', '#13233f', '#c8460b']],
+  barras: ['#13233f', '#d9540f', '#ffc44d'],
+  css: `
+body.mu-guitarra .trama{background-image:repeating-linear-gradient(transparent 0 26px,rgba(19,35,63,.13) 26px 28px);background-size:100% 100%;-webkit-mask-image:repeating-linear-gradient(#000 0 168px,transparent 168px 270px);mask-image:repeating-linear-gradient(#000 0 168px,transparent 168px 270px);opacity:1}
+body.mu-guitarra .franja{height:100px;background:#13233f ${gtURI(gtFranja)} 0 0/1190px 100px repeat-x;opacity:1}
+body.mu-guitarra .ui{background:#ffffff;border:2px solid #d4e0ef;border-radius:14px;box-shadow:0 30px 60px rgba(20,45,90,.14)}
+body.mu-guitarra .ui .bar{background:#eaf1fa;border-bottom:2px solid #d4e0ef;color:#4b5d7c;font-family:Sora;font-weight:700;letter-spacing:.04em}
+body.mu-guitarra .ui .bar b{color:#e8691c}
+body.mu-guitarra.d3 .fila{background:#ffffff !important;border:2px solid #d4e0ef !important;font-family:Manrope !important}
+body.mu-guitarra .fuga{background:radial-gradient(closest-side,rgba(255,122,47,.3),transparent 70%)}
+body.mu-guitarra .velo{background:linear-gradient(90deg,rgba(11,20,40,.82) 0%,rgba(11,20,40,.6) 48%,rgba(11,20,40,.12) 100%)}
+body.mu-guitarra .velo.c{background:radial-gradient(1200px 700px at 50% 50%,rgba(11,20,40,.5),rgba(11,20,40,.3))}
+body.mu-guitarra .foto[style*="blur"]{opacity:.16}
+body.mu-guitarra .ui{opacity:1 !important;visibility:inherit !important}
+body.mu-guitarra.d1 .fila,body.mu-guitarra.d3 .fila,body.mu-guitarra.d4 .fila{padding-top:10px !important;padding-bottom:10px !important}
+body.mu-guitarra.d1 .fila .n,body.mu-guitarra.d3 .fila .n,body.mu-guitarra.d4 .fila .n{height:48px;min-width:48px;font-size:24px;border-radius:10px}
+body.mu-guitarra.d4 .fila .n{background:#ffc44d;color:#13233f}
+body.mu-guitarra .abs.ctr[style*="top:430px;width:190px"]>div:first-child{color:inherit !important;opacity:.8}
+body.mu-guitarra.d5 .T .w,body.mu-guitarra.d2 .T .w{padding-bottom:.26em;margin-bottom:-.26em}
+body.mu-guitarra.d5 .T .k .wi,body.mu-guitarra.d2 .T .k .wi{padding-bottom:.22em;margin-bottom:-.22em}
+body.mu-guitarra .franjas{display:none}
+body.mu-guitarra.d2 .fila .n{border-radius:50%}
+body.mu-guitarra.d5 .T .w,body.mu-guitarra.d5 .P .w{padding-right:.16em;margin-right:-.08em}
+body.mu-guitarra.d5 .T .k .wi,body.mu-guitarra.d5 .P .wi{padding-right:.14em;margin-right:-.14em}
+body.mu-guitarra .cita b{font-family:Kalam;font-size:40px;letter-spacing:0}
+body.mu-guitarra .btn{text-transform:none;font-weight:800}
+body.mu-guitarra.d4 .btn{font-family:Rubik;font-weight:900;font-size:50px;letter-spacing:0}`,
+  fondo(DIR, bg, AMB, H) {
+    const {capa, linea, pal: p} = H;
+    if (DIR === 1) { // duela de madera, foco cálido, cuerdas de lado a lado y notas que suben
+      bg.style.background = `radial-gradient(900px 760px at 50% 8%,${rgba('#ff9d2e', .34)},transparent 68%),radial-gradient(900px 500px at 12% 100%,${rgba(p.b, .22)},transparent 70%),linear-gradient(#1c0d07,#0d0604)`;
+      capa(bg, '', `left:-200px;right:-200px;bottom:-60px;height:330px;transform:perspective(900px) rotateX(58deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,#6b3414 0 150px,#3c1a09 150px 154px,#7b3d18 154px 300px,#3c1a09 300px 304px,#5e2c10 304px 470px,#3c1a09 470px 474px);opacity:.75`);
+      const foco = capa(bg, '', `left:460px;top:-140px;width:1000px;height:1200px;background:linear-gradient(${rgba('#ffd28a', .26)},transparent 82%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(14px);transform-origin:50% 0`);
+      const cu = gtCuerdas(bg, H, {y: 1002, sep: 13, g: 4.5, amp: 7, op: .55, col: ['#d9a75a', '#ffd9a0', '#f0c480']});
+      const ns = Array.from({length: 8}, (_, j) => ({e: capa(bg, GT_ICO.nota(46 + (j % 3) * 16, j % 2 ? '#ffd166' : '#ff9d2e'), `left:${90 + j * 245}px;top:0;opacity:0`), j}));
+      AMB.push((t) => { cu(t); foco.style.transform = `rotate(${Math.sin(t * .35) * 5}deg)`;
+        ns.forEach((n) => { const f = (t * .12 + n.j * .137) % 1; n.e.style.transform = `translate(${Math.sin(t * 1.1 + n.j) * 26}px,${980 - f * 1060}px) rotate(${Math.sin(t + n.j) * 12}deg)`; n.e.style.opacity = String(Math.sin(f * Math.PI) * .2); }); });
+    } else if (DIR === 2) { // taller claro: veta de madera, púas que flotan y cuerdas en vertical
+      bg.style.background = `radial-gradient(1200px 900px at 78% 30%,#fff3d8,transparent 65%),linear-gradient(120deg,#f6e7ca,#e6c795)`;
+      capa(bg, `<svg width="1920" height="1080">${Array.from({length: 15}, (_, k) => `<path d="M-20 ${k * 78 + 20}C500 ${k * 78 - 26} 900 ${k * 78 + 66} 1300 ${k * 78 + 16}S1700 ${k * 78 - 14} 1940 ${k * 78 + 34}" fill="none" stroke="rgba(150,88,34,.16)" stroke-width="${2 + (k % 3) * 2}"/>`).join('')}</svg>`, 'inset:0');
+      const pu = [['#c4530d', 'E', 14, 968], ['#1e5fbf', 'A', 1806, 16], ['#8f2d12', 'D', 1800, 960], ['#e09a2b', 'G', 8, 10]].map(([c, l, x, y], j) => ({e: capa(bg, GT_ICO.pua(84, c, l), `left:${x}px;top:${y}px;opacity:.6;filter:drop-shadow(0 14px 18px rgba(90,45,15,.3))`), j}));
+      AMB.push((t) => pu.forEach((q) => { q.e.style.transform = `translate(${Math.sin(t * .6 + q.j * 2) * 16}px,${Math.cos(t * .5 + q.j) * 16}px) rotate(${Math.sin(t * .4 + q.j) * 16}deg)`; }));
+    } else if (DIR === 3) { // hoja de tablatura: 2 pentagramas de 6 líneas con números que avanzan, acordes y metrónomo
+      bg.style.background = `radial-gradient(1200px 700px at 85% 0%,${rgba(p.c, .1)},transparent 70%),${p.bg}`;
+      const tab = (top, sem, op) => { const nums = Array.from({length: 40}, (_, k) => `<text x="${k * 96 + 30}" y="${(Math.floor(Math.abs(Math.sin(k * 2.7 + sem)) * 6) * 30 + 9)}" font-family="Arial" font-weight="800" font-size="27" fill="${k % 4 ? '#1e5fbf' : '#e8691c'}">${[0, 2, 3, 2, 0, 1, 3, 5][(k + sem) % 8]}</text>`).join('');
+        const l = capa(bg, `<svg width="1920" height="170" style="overflow:visible">${Array.from({length: 6}, (_, k) => `<path d="M0 ${k * 30}H1920" stroke="#9fb4cf" stroke-width="2"/>`).join('')}<g class="nu">${nums}</g></svg>`, `left:0;top:${top}px;opacity:${op}`); return l.querySelector('.nu'); };
+      const a = tab(16, 1, .4), b = tab(905, 4, .5);
+      const me = capa(bg, GT_ICO.metronomo(136), 'right:8px;top:470px;opacity:.7'), pe = me.querySelector('.pe');
+      AMB.push((t) => { a.style.transform = `translateX(${-((t * 70) % 768)}px)`; b.style.transform = `translateX(${-((t * 90) % 768)}px)`; pe.style.transform = `rotate(${Math.sin(t * Math.PI * 1.5) * 22}deg)`; });
+    } else if (DIR === 4) { // cancionero (detrás de las páginas de cada escena)
+      bg.style.background = p.bg; bg.appendChild(H.$('<div class="trama"></div>'));
+    } else { // noche de fogata: estrellas, fogata con chispas y la guitarra apoyada
+      bg.style.background = `radial-gradient(900px 620px at 84% 104%,${rgba('#ff7a2f', .5)},transparent 70%),linear-gradient(#0a1226,#101b38 55%,#1d1a2c)`;
+      const es = capa(bg, `<svg width="1920" height="700">${Array.from({length: 90}, (_, k) => `<circle class="s" cx="${(k * 397) % 1920}" cy="${(k * 211) % 640}" r="${1 + (k % 4) * .7}" fill="#fff3df"/>`).join('')}</svg>`, 'left:0;top:0'), ss = es.querySelectorAll('.s');
+      const gu = capa(bg, GT_ICO.acustica(760, 'fo'), 'left:1500px;top:250px;opacity:.42;transform:rotate(14deg);filter:brightness(.8)');
+      const fu = capa(bg, svg(300, 300, '<path class="l1" d="M150 270C80 270 60 210 90 160C104 136 108 110 104 80C140 100 150 130 152 150C168 130 172 100 164 60C214 96 250 160 232 212C222 250 190 270 150 270Z" fill="#ff7a2f"/><path class="l2" d="M150 270C112 270 104 232 122 204C134 186 140 170 138 150C166 172 196 206 190 236C186 258 172 270 150 270Z" fill="#ffd166"/><rect x="60" y="262" width="180" height="20" rx="10" fill="#4a2412" transform="rotate(6 150 272)"/><rect x="60" y="262" width="180" height="20" rx="10" fill="#6b3414" transform="rotate(-7 150 272)"/>', '', '0 0 300 300'), 'left:1330px;top:800px;opacity:.75');
+      const [l1, l2] = [fu.querySelector('.l1'), fu.querySelector('.l2')]; [l1, l2].forEach((e) => { e.style.transformOrigin = '150px 270px'; });
+      const ch = Array.from({length: 22}, (_, j) => ({e: capa(bg, '', `left:${1430 + (j * 37) % 110}px;top:0;width:${5 + j % 4}px;height:${5 + j % 4}px;border-radius:50%;background:${j % 2 ? '#ffd166' : '#ff9d2e'};box-shadow:0 0 12px #ff9d2e`), j}));
+      AMB.push((t) => { ss.forEach((s, j) => { s.style.opacity = String(.25 + .5 * Math.abs(Math.sin(t * .8 + j))); }); gu.style.transform = `rotate(${14 + Math.sin(t * .5) * 1}deg)`;
+        l1.style.transform = `scale(${1 + Math.sin(t * 9) * .04},${1 + Math.sin(t * 7) * .09})`; l2.style.transform = `scale(${1 + Math.sin(t * 11 + 1) * .06},${1 + Math.cos(t * 8) * .1})`;
+        ch.forEach((c) => { const f = (t * .28 + c.j * .061) % 1; c.e.style.transform = `translate(${Math.sin(t * 1.6 + c.j * 2) * 60 * f - 260 * f}px,${900 - f * 860}px)`; c.e.style.opacity = String(Math.sin(f * Math.PI) * .85); }); });
+    }
+  },
+  // director 1: las 6 cuerdas se tensan de lado a lado y quedan vibrando detrás del texto (en DJ eran láseres)
+  rayos(c, H, inverso) {
+    const e = H.$(`<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible;opacity:.5">${Array.from({length: 6}, (_, k) => `<path d="M-20 ${20 + k * 14}H1940" fill="none" stroke="${k % 2 ? '#ffd9a0' : '#d9a75a'}" stroke-width="${(5 - k * .5).toFixed(1)}" pathLength="1" stroke-dasharray="1 1"/>`).join('')}</svg>`);
+    c.cam.insertBefore(e, c.cam.firstChild);
+    [...e.children].forEach((p, k) => { c.tl.fromTo(p, {strokeDashoffset: inverso ? -1 : 1}, {strokeDashoffset: 0, duration: .55, ease: 'power3.inOut'}, .05 + k * .07);
+      const y = 20 + k * 14, o = {a: 20 - k * 2, f: 0}; c.tl.to(o, {a: 0, f: 40, duration: 2.6, ease: 'power2.out', onUpdate: () => p.setAttribute('d', `M-20 ${y}Q960 ${(y + o.a * Math.sin(o.f)).toFixed(1)} 1940 ${y}`)}, .6 + k * .07); });
+  },
+  // director 2: la guitarra acústica completa, inclinada, que se mece; sus cuerdas vibran (en lugar de un disco que gira)
+  disco(c, o, H) {
+    const h = o.s * 1.24, d = H.$(`<div class="abs" style="left:${o.x + o.s / 2 - h * .21}px;top:${o.y + o.s / 2 - h / 2}px;width:${h * .42}px;height:${h}px;filter:drop-shadow(0 40px 50px rgba(90,45,15,.4))">${GT_ICO.acustica(h, 'd' + Math.round(c.i * 7 + o.x + 999))}</div>`);
+    if (!o.lab) d.style.opacity = '.3'; // detrás de portadas o listas: tenue para no competir
+    c.cam.appendChild(d);
+    const r = o.x > 700 ? 16 : -16;
+    c.tl.fromTo(d, {x: o.desde || 600, rotation: r * 2.2, autoAlpha: 0}, {x: 0, rotation: r, autoAlpha: o.lab ? 1 : .3, duration: 1.2, ease: 'expo.out'}, o.at || 0);
+    c.tl.to(d, {rotation: r + 4, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: Math.ceil(c.D / 2.4) + 1}, 1.3);
+    d.querySelectorAll('.cu').forEach((q, k) => c.tl.fromTo(q, {x: 0}, {x: k % 2 ? 2.4 : -2.4, duration: .06, yoyo: true, repeat: Math.ceil(c.D / .06), ease: 'none'}, .9 + k * .05));
+    return d;
+  },
+  // director 3: dentro de la ventana, un compás de tablatura que se escribe (o los acordes de la canción)
+  onda(c, o, H) {
+    const w = o.w, h = o.h;
+    if (o.b) { // progresión de acordes: cuadros que se encienden al compás
+      const n = Math.max(4, Math.floor(w / 210)), nm = ['Sol', 'Re', 'Mim', 'Do', 'Lam', 'Re7'];
+      const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px;display:flex;gap:16px">${Array.from({length: n}, (_, k) => `<div class="ac" style="flex:1;border-radius:14px;border:3px solid #c9d8ea;background:#f4f8fd;color:#13233f;font-family:Sora;font-weight:800;font-size:${Math.min(46, h * .42)}px;display:flex;align-items:center;justify-content:center">${nm[k % 6]}</div>`).join('')}</div>`);
+      (o.en || c.cam).appendChild(e);
+      e.querySelectorAll('.ac').forEach((q, k) => { c.tl.from(q, {autoAlpha: 0, y: 24, duration: .35}, .2 + k * .06); c.tl.to(q, {backgroundColor: '#e8691c', color: '#ffffff', borderColor: '#e8691c', duration: .15}, .8 + k * .45); c.tl.to(q, {backgroundColor: '#ffe3cc', color: '#13233f', borderColor: '#f0b184', duration: .3}, 1.25 + k * .45); });
+      return e;
+    }
+    const s = h / 5.4, N = Math.floor(w / 84), dig = [0, 2, 2, 1, 0, 3, 2, 0, 1, 3], lin = [5, 3, 2, 1, 2, 4, 3, 1, 0, 2];
+    const e = H.$(`<div class="abs" style="left:${o.x}px;top:${o.y}px;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="overflow:visible">${Array.from({length: 6}, (_, k) => `<path class="li" d="M0 ${(k * s + 6).toFixed(1)}H${w}" stroke="#9fb4cf" stroke-width="2.5"/>`).join('')}${Array.from({length: N}, (_, k) => { const x = 40 + k * 84, y = lin[k % 10] * s + 6; return `<g class="nm"><circle cx="${x}" cy="${y.toFixed(1)}" r="${(s * .72).toFixed(1)}" fill="#fff"/><text x="${x}" y="${(y + s * .38).toFixed(1)}" text-anchor="middle" font-family="Arial" font-weight="800" font-size="${(s * 1.15).toFixed(1)}" fill="${k % 4 ? '#1e5fbf' : '#e8691c'}">${dig[k % 10]}</text></g>`; }).join('')}</svg></div>`);
+    (o.en || c.cam).appendChild(e);
+    c.tl.from(e.querySelectorAll('.li'), {scaleX: 0, transformOrigin: '0 50%', duration: .6, stagger: .05, ease: 'power2.out'}, .15);
+    c.tl.from(e.querySelectorAll('.nm'), {scale: 0, transformOrigin: '50% 50%', duration: .25, stagger: .07, ease: 'back.out(2)'}, .5);
+    return e;
+  },
+  // cortes propios: rasgueo de luz por las cuerdas (1), se abre desde la boca de la guitarra (2), se pasa la página (4) y resplandor de fogata (5)
+  corte(DIR, k) {
+    const {M, el, pv, t, FX, $, i} = k;
+    if (DIR === 1) {
+      const b = $(`<div class="abs" style="inset:0;opacity:0">${Array.from({length: 6}, (_, j) => `<i style="position:absolute;left:0;top:${90 + j * 170}px;width:1920px;height:${26 - j * 3}px;background:linear-gradient(90deg,transparent,#ffb347,#fff3d6,#ffb347,transparent)"></i>`).join('')}</div>`); FX.appendChild(b);
+      M.set(b, {opacity: 1}, t - .34); [...b.children].forEach((q, j) => M.fromTo(q, {x: j % 2 ? 1920 : -1920}, {x: j % 2 ? -1920 : 1920, duration: .5, ease: 'power1.inOut'}, t - .34 + j * .02)); M.set(b, {opacity: 0}, t + .3);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .28}, t - .12);
+      return {on: t - .12, off: t + .16, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 2) {
+      M.fromTo(el, {clipPath: 'circle(0% at 50% 50%)'}, {clipPath: 'circle(80% at 50% 50%)', duration: .6, ease: 'power2.inOut'}, t - .3); M.set(el, {clipPath: 'none'}, t + .32);
+      const a = $('<div class="abs" style="left:960px;top:540px;width:0;height:0"><i style="position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;border:14px solid #8f2d12;outline:5px dashed #e09a2b;outline-offset:8px"></i></div>'); FX.appendChild(a);
+      M.set(a, {opacity: 0}, 0); M.set(a, {opacity: 1}, t - .3); M.fromTo(a, {scale: 0}, {scale: 11.5, duration: .6, ease: 'power2.inOut'}, t - .3); M.set(a, {opacity: 0}, t + .32);
+      return {on: t - .3, off: t + .32, sfx: i % 2 ? '' : 'whoosh'};
+    }
+    if (DIR === 4) { // la página se pasa hacia la izquierda
+      M.set(pv, {zIndex: 5}, t - .4); M.fromTo(pv, {rotationY: 0, transformOrigin: '0% 50%', transformPerspective: 2200}, {rotationY: -96, duration: .55, ease: 'power2.in'}, t - .4); M.set(pv, {zIndex: 0}, t + .16);
+      M.fromTo(el, {filter: 'brightness(.7)'}, {filter: 'brightness(1)', duration: .5}, t - .4);
+      return {on: t - .4, off: t + .16, sfx: 'whoosh'};
+    }
+    if (DIR === 5) {
+      const f = $('<div class="abs" style="inset:0;opacity:0;background:radial-gradient(circle at 78% 90%,#fff0c9,#ff7a2f 38%,transparent 75%)"></div>'); FX.appendChild(f);
+      M.fromTo(el, {opacity: 0}, {opacity: 1, duration: .8, ease: 'sine.inOut'}, t - .4);
+      M.fromTo(f, {opacity: 0}, {opacity: .26, duration: .4, yoyo: true, repeat: 1}, t - .4);
+      return {on: t - .4, off: t + .4, sfx: i % 3 ? '' : 'whoosh'};
+    }
+    return null;
+  },
+  num: (DIR, j) => DIR === 3 || DIR === 4 ? String(j + 1).padStart(2, '0') : String(j + 1),
+  chip: {bg: '#13233f', ink: '#fff4dc', font: 'Outfit', tt: 'none'},
+};
+
+window.MKT_MUNDOS = {dibujo: DIBUJO, mecanica: MECANICA, canto: CANTO, ajedrez: AJEDREZ, legal: LEGAL, bebes: BEBES, matematicas: MATEMATICAS, ruso: RUSO, fisica: FISICA, airbnb: AIRBNB, canva: CANVA, plomeria: PLOMERIA, guitarra: GUITARRA};
 // el nicho del curso por su nombre (igual que temas.kit_de en Python)
 window.MKT_NICHO_DE = (txt) => { const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : /\bcanva\b/.test(t) ? 'canva' : /plomer|fontaner/.test(t) ? 'plomeria' : ''; };
+  return /\bdj\b|disc ?jockey/.test(t) ? 'dj' : /mecanic|automotr|motocicl|\bmotos?\b/.test(t) ? 'mecanica' : /dibuj|ilustrac|boceto|acuarel/.test(t) ? 'dibujo' : /\bcanto\b|aprende a cantar|\bcantar\b|tecnica vocal|afinando voces/.test(t) ? 'canto' : /ajedrez|\bchess\b/.test(t) ? 'ajedrez' : /abogad|\bderecho\b|juridic|\bleyes\b|litigac|notari/.test(t) ? 'legal' : /recetas?( para| de)? beb|papillas?|alimentacion (infantil|complementaria)|comida para beb/.test(t) ? 'bebes' : /matematic|algebra|geometri|aritmetic|trigonometr|calculo diferencial/.test(t) ? 'matematicas' : /\bruso\b|\brusa\b|idioma ruso|cirilic/.test(t) ? 'ruso' : /\bfisica\b|mega ?pack de fisica/.test(t) ? 'fisica' : /air ?b ?(&|n)? ?b|airbnb|rentas? vacacional|anfitrion/.test(t) ? 'airbnb' : /\bcanva\b/.test(t) ? 'canva' : /plomer|fontaner/.test(t) ? 'plomeria' : /guitarr/.test(t) ? 'guitarra' : ''; };
 window.MKT_RGBA = rgba;
 })();
